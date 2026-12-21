@@ -1,3 +1,9 @@
+/* Base UI keeps the outgoing panel mounted to check for exit animations.
+   The fill is on the tab, so the panel can give up its grid row immediately. */
+:where(.cr-tabs[data-sketch-in] > .cr-tab-panel[data-ending-style]) {
+  display: none;
+}
+
 /* The empty pseudo-element keeps a starting position between selections.
    Only the incoming color moves. Text, outlines and checkmarks stay put. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
