@@ -1,0 +1,87 @@
+.cr-icon,
+.cr-sticker {
+  display: inline-block;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.15em;
+  pointer-events: none;
+  user-select: none;
+}
+.cr-icon {
+  font-size: 1em;
+  color: inherit;
+  background: currentColor;
+  mask: url("../assets/icons.webp") var(--cr-position) / var(--cr-grid) no-repeat;
+}
+.cr-icon[data-crayon] {
+  color: var(--cr-paint);
+}
+.cr-sticker {
+  font-size: 3rem;
+  background: url("../assets/stickers.webp") var(--cr-position) / var(--cr-grid) no-repeat;
+}
+.cr-spin {
+  animation: cr-spin 1s linear infinite;
+}
+@keyframes cr-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.cr-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.14rem;
+  align-items: end;
+  padding-block: 0.5rem 0.35rem;
+}
+.cr-crayon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-block-end: 0.5rem;
+  border-radius: 0.36rem;
+  touch-action: manipulation;
+  min-inline-size: 1.75rem;
+}
+.cr-crayon:not([data-disabled], [data-readonly]) {
+  cursor: pointer;
+}
+.cr-wrapper {
+  display: block;
+  position: relative;
+  inline-size: var(--cr-crayon-size, 2rem);
+  aspect-ratio: 64/143;
+  background: var(--cr-paint) var(--cr-wax) center / 172px;
+  mask: url("../assets/crayon-fill.webp") center / contain no-repeat;
+  transition:
+    translate 0.15s ease-out,
+    rotate 0.15s ease-out;
+  pointer-events: none;
+}
+.cr-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/crayon.webp") center / contain no-repeat;
+}
+.cr-crayon[data-checked] .cr-wrapper {
+  translate: 0 -0.48rem;
+  rotate: -5deg;
+}
+.cr-crayon[data-checked]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.17rem;
+  block-size: 0.63rem;
+  background: var(--cr-paint) var(--cr-wax);
+  mask: var(--cr-mark) center / 100% 100% no-repeat;
+  rotate: -6deg;
+}
+@media (hover: hover) {
+  .cr-crayon:not([data-disabled], [data-readonly], [data-checked]):hover .cr-wrapper {
+    translate: 0 -0.24rem;
+    rotate: 5deg;
+  }
+}

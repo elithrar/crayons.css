@@ -1,0 +1,57 @@
+.cr-command {
+  inline-size: min(35rem, 100%);
+  padding: clamp(0.68rem, 3vw, 1.25rem);
+  margin-block: min(14dvh, 6.5rem) auto;
+}
+.cr-command-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-block-end: 0.55rem;
+}
+.cr-command-search {
+  position: relative;
+  margin-block-end: 0.6rem;
+}
+.cr-command-search .cr-icon {
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  inset-block: 0;
+  margin-block: auto;
+  pointer-events: none;
+  color: var(--cr-accent);
+}
+.cr-command-search .cr-input {
+  padding-inline-start: 2.35rem;
+}
+.cr-command-list {
+  inline-size: 100%;
+  max-block-size: clamp(6rem, 65dvh - 7rem, 23rem);
+  overscroll-behavior: contain;
+  overflow: auto;
+  scroll-padding-block: 0.5rem;
+}
+.cr-command-list:empty {
+  display: none;
+}
+.cr-command-list [role="option"] {
+  font: 700 1.17rem/1.24 var(--cr-marker);
+  padding: 0.58rem 0.85rem;
+}
+.cr-command-list [role="option"] > span {
+  min-inline-size: 0;
+}
+.cr-command-list [role="option"] .cr-icon {
+  flex: none;
+  font-size: 1.3em;
+}
+.cr-command-list small {
+  display: block;
+  font: 400 1.1rem/1.18 var(--cr-hand);
+}
+@media (max-height: 32rem) {
+  .cr-command {
+    margin-block-start: 0;
+  }
+}

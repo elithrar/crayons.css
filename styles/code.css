@@ -1,0 +1,111 @@
+.cr-code {
+  background: var(--cr-sheet);
+  color: var(--cr-ink);
+  border: 0.39rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 1rem / 0.1rem stretch;
+  border-radius: 0.78rem 0.85rem 0.61rem 0.71rem;
+  background-clip: padding-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.cr-code-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.42rem 0.46rem 0 0;
+  padding: 0.58rem 1rem;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--cr-fill) 35%, var(--cr-sheet)) var(--cr-wax) center / 156px;
+  font: 700 1.14rem/1.2 var(--cr-marker);
+}
+.cr-code-heading .cr-button {
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+}
+.cr-code pre {
+  overflow: auto;
+  padding: 1rem;
+  margin: 0;
+  max-block-size: 70vh;
+  color-scheme: light;
+  white-space: pre;
+  text-align: start;
+  direction: ltr;
+  tab-size: 2;
+  font:
+    0.98rem/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.cr-code pre:focus-visible {
+  outline: 3px dashed var(--cr-focus);
+  outline-offset: -5px;
+}
+.cr-code code {
+  font: inherit;
+}
+@media (forced-colors: active) {
+  .cr-code {
+    border: 2px solid CanvasText;
+    border-image: none;
+  }
+  .cr-code pre {
+    color-scheme: light dark;
+  }
+}
+
+.cr-clipboard {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.48rem 0.75rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.57rem 0.86rem;
+  border: 0.22rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 0.9rem / 0.16rem stretch;
+  border-radius: 0.73rem 0.84rem 0.63rem 0.91rem;
+  background: var(--cr-sheet);
+  color: var(--cr-ink);
+}
+.cr-clipboard code {
+  flex: 1 1 18ch;
+  min-inline-size: 0;
+  font:
+    1rem/1.45 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.cr-clipboard[data-inline] {
+  display: inline-flex;
+  vertical-align: middle;
+  gap: 0.18rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.cr-clipboard[data-inline] code {
+  flex-basis: auto;
+  position: relative;
+  isolation: isolate;
+  padding-inline: 0.2rem;
+}
+.cr-clipboard[data-inline] code::before {
+  content: "";
+  position: absolute;
+  inset: 12% 0 4%;
+  z-index: -1;
+  background: var(--cr-fill) var(--cr-wax) center / 161px;
+  mask: var(--cr-scrawl) center / 100% 100% no-repeat;
+  rotate: -2deg;
+}
+.cr-clipboard[data-inline] .cr-button {
+  color: var(--cr-accent);
+}

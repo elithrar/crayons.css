@@ -1,0 +1,218 @@
+.book-main:has(.reference) {
+  align-content: start;
+}
+.reference {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.ref-directory {
+  position: sticky;
+  top: 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  justify-items: start;
+}
+.ref-directory > a,
+.ref-neighbors,
+.ref-heading > a {
+  font: 700 1.12rem/1.4 var(--cr-marker);
+}
+.reference .cr-link .cr-icon {
+  vertical-align: -0.13em;
+}
+.ref-directory ul {
+  --height: max(11rem, 100svh - 17rem);
+  position: relative;
+  padding: 0.35rem 0.65rem;
+  margin: 0;
+  list-style: none;
+  max-height: var(--height);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cr-accent) transparent;
+}
+.ref-directory li a {
+  display: block;
+  padding-block: 0.36rem;
+  color: var(--cr-ink);
+  width: fit-content;
+  max-width: 100%;
+  font: 1.23rem/1.25 var(--cr-hand);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.ref-directory li a[aria-current] {
+  font-family: var(--cr-marker);
+  font-weight: 700;
+}
+.ref-directory li a:hover {
+  color: var(--cr-accent);
+  text-decoration: underline wavy;
+  text-underline-offset: 0.18em;
+}
+.ref-skip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: var(--cr-paper);
+  color: var(--cr-ink);
+  padding: 0.5rem;
+  font: inherit;
+}
+.ref-skip:focus-visible {
+  opacity: 1;
+}
+.ref-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.ref-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+}
+.ref-heading h1.cr-heading {
+  margin: 0;
+  font-size: 2.42rem;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ref-heading p {
+  width: 100%;
+  margin: 0;
+  color: var(--cr-muted);
+  font-size: 1.25rem;
+}
+.ref-preview.cr-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 12rem;
+  position: relative;
+  place-items: center;
+  padding: 2.9rem clamp(0.8rem, 3vw, 2rem) 2.3rem;
+}
+.ref-preview .ref-reset {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.58rem;
+}
+.ref-demo {
+  width: min(100%, 26rem);
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ref-demo:focus-visible {
+  outline: 3px dashed var(--cr-focus);
+  outline-offset: 0.35rem;
+}
+.ref-demo > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.ref-demo
+  > :is(
+    .cr-field,
+    .cr-slider,
+    .cr-player,
+    .cr-tabs,
+    .cr-accordion,
+    .cr-fold,
+    .cr-meter,
+    .cr-progress,
+    .cr-code,
+    form
+  ),
+.ref-demo:is(
+    [data-component="Crayons"],
+    [data-component="DirectionProvider"],
+    [data-component="InputGroup"]
+  )
+  > div {
+  width: 100%;
+}
+.ref-demo[data-component="Grid"],
+.ref-demo[data-component="CodeBlock"] {
+  width: min(100%, 34rem);
+}
+.ref-demo[data-component="ColorPicker"] {
+  text-align: center;
+}
+.ref-body > .cr-code pre {
+  font-size: 0.91rem;
+  line-height: 1.55;
+  max-height: 34rem;
+}
+.ref-props dl {
+  margin: 0.5rem 0 0;
+}
+.ref-props dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+  gap: 0.3rem 1rem;
+  align-items: baseline;
+  padding: 0.95rem 0.15rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--cr-ink) 36%, transparent);
+  overflow-wrap: anywhere;
+}
+.ref-props code {
+  font-size: 0.96rem;
+  color: var(--cr-accent);
+}
+.ref-props dd {
+  margin: 0;
+  font-size: 1.22rem;
+}
+.ref-neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.ref-neighbors [rel="next"] {
+  margin-inline-start: auto;
+}
+@container book (width < 51rem) {
+  .reference {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ref-directory {
+    position: static;
+  }
+  .ref-directory > :not(a) {
+    display: none;
+  }
+  .ref-heading h1.cr-heading {
+    font-size: 1.92rem;
+  }
+}
+@container book (width < 31rem) {
+  .ref-body > .cr-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ref-props dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ref-preview.cr-card {
+    padding-inline: 0.55rem;
+  }
+}
+@container book (width < 17rem) {
+  .ref-heading .cr-highlight::before {
+    inset-inline: -0.14em;
+  }
+}

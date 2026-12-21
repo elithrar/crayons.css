@@ -1,0 +1,205 @@
+.cr-paper {
+  position: relative;
+  color-scheme: light;
+  color: var(--cr-ink);
+  background: var(--cr-paper) var(--cr-grain) center / 360px;
+  font: 400 1.2rem/1.35 var(--cr-hand);
+}
+.cr-card {
+  position: relative;
+  color-scheme: light;
+  min-inline-size: 0;
+  padding: 1.2rem;
+  border: 0.38rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 1.1rem stretch;
+  border-radius: 0.87rem 0.65rem 0.8rem 0.77rem;
+  background: var(--cr-sheet);
+  font: 400 1.21rem/1.35 var(--cr-hand);
+  box-shadow: 0.18rem 0.22rem 0 var(--cr-ink);
+  color: var(--cr-ink);
+}
+.cr-card[data-tape]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.94rem;
+  inset-inline-start: 50%;
+  width: min(5.7rem, 55%);
+  height: 1.4rem;
+  transform: translateX(-50%) rotate(-4deg);
+  opacity: 0.78;
+  background: var(--cr-fill) var(--cr-wax) center / 132px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 15%,
+    99% 35%,
+    97% 50%,
+    100% 80%,
+    99% 100%,
+    0 98%,
+    3% 81%,
+    1% 60%,
+    3% 40%,
+    0 24%,
+    2% 12%
+  );
+  pointer-events: none;
+}
+.cr-card[data-tape]:dir(rtl)::before {
+  transform: translateX(50%) rotate(4deg);
+}
+.cr-heading {
+  font: 700 1.3rem/1.2 var(--cr-marker);
+  margin: 0;
+  color: var(--cr-ink);
+  overflow-wrap: anywhere;
+}
+h1.cr-heading {
+  font-size: clamp(2.2rem, 5vw, 3.42rem);
+}
+h2.cr-heading {
+  font-size: 2rem;
+}
+h3.cr-heading {
+  font-size: 1.62rem;
+}
+h4.cr-heading {
+  font-size: 1.4rem;
+}
+.cr-text {
+  margin: 0;
+  font: 400 1.24rem/1.4 var(--cr-hand);
+  color: var(--cr-ink);
+}
+.cr-text[data-crayon],
+.cr-heading[data-crayon] {
+  color: var(--cr-accent);
+}
+.cr-highlight {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+}
+.cr-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 26% max(-6%, -0.28em) 2%;
+  z-index: -1;
+  background: var(--cr-fill);
+  mask: var(--cr-mark) center / 100% 100% no-repeat;
+  rotate: -1.3deg;
+  pointer-events: none;
+}
+.cr-link {
+  font: inherit;
+  color: var(--cr-accent);
+  text-decoration: underline 0.11em;
+  text-underline-offset: 0.17em;
+}
+.cr-link:hover {
+  text-decoration-style: wavy;
+}
+.cr-badge,
+.cr-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: 0.27em;
+  min-block-size: 1.62rem;
+  border: 1.65px solid var(--cr-ink);
+  background: var(--cr-fill) var(--cr-wax) center / 152px;
+  border-radius: 0.52rem 0.68rem 0.55rem 0.49rem / 0.62rem 0.48rem 0.55rem 0.69rem;
+  color: var(--cr-ink);
+  padding: 0.17rem 0.52rem 0.07rem;
+  font: 700 0.95rem/1.14 var(--cr-marker);
+}
+.cr-kbd {
+  min-inline-size: 1.7rem;
+  padding: 0.17rem 0.34rem 0.09rem;
+  background: var(--cr-sheet);
+  border-radius: 0.41rem 0.29rem 0.38rem 0.36rem;
+  box-shadow: 1px 2px 0 var(--cr-ink);
+}
+.cr-avatar {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 3rem;
+  height: 1em;
+  width: 1em;
+  background: var(--cr-fill) var(--cr-wax) center / 158px;
+  border: 2.5px solid var(--cr-ink);
+  border-radius: 50% 44% 48% 46%;
+  vertical-align: middle;
+}
+.cr-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-avatar-fallback {
+  font: 700 0.44em/1 var(--cr-marker);
+  translate: 0 0.08em;
+}
+.cr-separator {
+  flex-shrink: 0;
+  background: var(--cr-ink);
+  block-size: 0.8rem;
+  mask: var(--cr-rail) center / 100% 100% no-repeat;
+}
+.cr-separator[data-crayon] {
+  background: var(--cr-paint);
+}
+.cr-separator[aria-orientation="vertical"] {
+  min-block-size: 1.6rem;
+  block-size: auto;
+  align-self: stretch;
+  inline-size: 0.16rem;
+  border-radius: 99px;
+  mask: none;
+  background-image: var(--cr-wax);
+  background-size: 150px;
+  rotate: 1deg;
+}
+.cr-table-scroll {
+  overflow-x: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border-radius: 0.75rem;
+}
+.cr-table {
+  inline-size: 100%;
+  border-spacing: 0;
+  font: 400 1.17rem/1.23 var(--cr-hand);
+  text-align: start;
+  color: var(--cr-ink);
+}
+.cr-table caption {
+  text-align: start;
+  font: 700 1.4rem/1.2 var(--cr-marker);
+  padding: 0.35rem 0 0.65rem;
+}
+.cr-table th,
+.cr-table td {
+  text-align: start;
+  padding: 0.57rem 0.79rem;
+  border-block-end: 1px dashed color-mix(in srgb, var(--cr-ink) 47%, transparent);
+}
+.cr-table th {
+  font: 700 1.08rem/1.14 var(--cr-marker);
+}
+.cr-table thead th {
+  border-block-end: 2px solid var(--cr-ink);
+  background: var(--cr-fill) var(--cr-wax) center / 171px;
+}
+.cr-table thead th:first-child {
+  border-start-start-radius: 0.7rem;
+}
+.cr-table thead th:last-child {
+  border-start-end-radius: 0.65rem;
+}

@@ -1,0 +1,21 @@
+---
+import Gallery from "../../../Gallery";
+import Shell from "../../layouts/Shell.astro";
+import { componentNames, componentSlug, directory, type ComponentName } from "../../../directory";
+
+export function getStaticPaths() {
+  return componentNames.map((name) => ({
+    params: { slug: componentSlug(name) },
+    props: { name },
+  }));
+}
+
+interface Props {
+  name: ComponentName;
+}
+const { name } = Astro.props;
+---
+
+<Shell title={name + " · Crayons"} description={directory[name][1]}>
+  <Gallery initialPage={name} client:load />
+</Shell>

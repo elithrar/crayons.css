@@ -1,0 +1,16 @@
+node_modules/
+.scratch/
+coverage/
+test-results/
+playwright-report/
+docs/dist/
+docs/public/radio/
+.astro/
+.DS_Store
+*.tsbuildinfo
+*.tgz
+*.log
+__pycache__/
+.venv/
+.ruff_cache/
+.cloudflare/

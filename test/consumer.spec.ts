@@ -1,0 +1,235 @@
+import { join } from "node:path";
+import type { PreviewServer } from "vite";
+import { expect, test } from "./browser.js";
+import { serveConsumer } from "./serve-consumer.js";
+
+let server: PreviewServer;
+let url: string;
+
+test.beforeAll(async ({ browserName }, worker) => {
+  const dir = join(worker.project.outputDir, "consumer-" + browserName + "-" + worker.workerIndex);
+  ({ server, url } = await serveConsumer(dir));
+});
+
+test.afterAll(async () => {
+  await server?.close();
+});
+
+test("nonmodal dialogs and drawers leave the page interactive", async ({ page }) => {
+  await page.goto(url + "#modeless");
+  let count = 0;
+  for (const name of ["Dialog", "Drawer"]) {
+    await page.getByRole("button", { name }).click();
+    const popup = page.getByRole("dialog", { name: "Song notes" });
+    await expect(popup).toBeVisible();
+    await page.getByRole("button", { name: "Score " + count }).click();
+    await expect(page.getByRole("button", { name: "Score " + ++count })).toBeVisible();
+    await expect(popup).toBeVisible();
+    await popup.getByRole("button", { name: "Done" }).click();
+    await expect(popup).toBeHidden();
+  }
+});
+
+test("a stack of notifications stays reachable at large text sizes", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 390 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(url + "#queue");
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const add = page.getByRole("button", { name: "Queue a take" });
+  for (let i = 0; i < 3; i++) await add.press("Enter");
+  const stack = page.locator(".cr-toasts");
+  await expect(stack.locator(".cr-toast")).toHaveCount(3);
+  await expect(stack).toBeInViewport({ ratio: 0.98 });
+  expect(await stack.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await page.keyboard.press("F6");
+  await expect
+    .poll(() => stack.evaluate((element) => element.contains(document.activeElement)))
+    .toBe(true);
+  for (const index of [1, 2, 3]) {
+    const message = stack.locator(".cr-toast").filter({ hasText: "Take " + index });
+    const dismiss = message.getByRole("button", { name: "Dismiss" });
+    await dismiss.focus();
+    await expect(dismiss).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press("Enter");
+    await expect(message).toBeHidden();
+  }
+});
+
+test("adding and removing a local color preserves the form and its portal", async ({ page }) => {
+  await page.goto(url);
+  const song = page.getByRole("textbox", { name: "Song" });
+  const beat = page.getByRole("checkbox", { name: "Keep the beat" });
+  const tempo = page.getByRole("slider", { name: "Tempo", exact: true });
+  await expect(song).toHaveAttribute("id", "title");
+  await expect(song).toHaveAccessibleDescription("Give your track a name");
+  await song.fill("Highway 9");
+  await tempo.press("End");
+  await beat.check();
+  for (const [action, color] of [
+    ["Use red", "red"],
+    ["Use green", "green"],
+    ["Inherit", "purple"],
+  ] as const) {
+    await page.getByRole("button", { name: action }).click();
+    await expect(song).toHaveAttribute("data-crayon", color);
+    await expect(song).toHaveValue("Highway 9");
+    await expect(tempo).toHaveAttribute("aria-valuenow", "160");
+    await expect(beat).toBeChecked();
+    await page.getByRole("button", { name: "Track" }).press("Enter");
+    await expect(page.getByRole("menu")).toHaveAttribute("data-crayon", color);
+    await expect(page.getByRole("menuitem", { name: "Solo" })).toBeDisabled();
+    await page.keyboard.press("Escape");
+  }
+  await page.getByRole("button", { name: "Focus song" }).click();
+  await expect(song).toBeFocused();
+});
+
+test("a form can submit named controls and restore defaults", async ({ page }) => {
+  await page.goto(url);
+  const data = () =>
+    page
+      .locator("form")
+      .evaluate((form: HTMLFormElement) => Object.fromEntries(new FormData(form)));
+  await page.getByRole("textbox", { name: "Song" }).fill("Whistle");
+  await page.getByRole("textbox", { name: "Notes" }).fill("Two parts");
+  await page.getByRole("button", { name: "Increase" }).click();
+  await expect(page.getByRole("button", { name: "Increase" })).toBeDisabled();
+  await page.getByRole("slider", { name: "Tempo", exact: true }).press("ArrowRight");
+  await page.getByRole("checkbox", { name: "Keep the beat" }).check();
+  await page.getByRole("switch", { name: "Monitor" }).click();
+  await page.getByRole("radio", { name: "Stereo" }).click();
+  await expect.poll(data).toEqual({
+    song: "Whistle",
+    notes: "Two parts",
+    takes: "3",
+    tempo: "81",
+    keep: "yes",
+    mix: "stereo",
+  });
+  const lock = page.getByRole("button", { name: "Lock reset" });
+  const reset = page.getByRole("button", { name: "Reset", exact: true });
+  await lock.click();
+  await reset.click();
+  await expect(page.getByRole("textbox", { name: "Song" })).toHaveValue("Whistle");
+  await expect(page.getByRole("slider", { name: "Tempo", exact: true })).toHaveAttribute(
+    "aria-valuenow",
+    "81",
+  );
+  await lock.click();
+  await reset.click();
+  await expect.poll(data).toEqual({
+    song: "",
+    notes: "",
+    takes: "2",
+    tempo: "80",
+    monitor: "yes",
+    mix: "mono",
+  });
+});
+
+test("trigger descriptions survive a tooltip's open and close", async ({ page }) => {
+  await page.goto(url);
+  const trigger = page.getByRole("button", { name: "Skip" });
+  await expect(trigger).toHaveAccessibleDescription("Wears out the tape.");
+  await trigger.focus();
+  await expect(trigger).toHaveAccessibleDescription("Wears out the tape. Fast forward");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAccessibleDescription("Wears out the tape.");
+});
+
+test("media failure is recoverable and a color change keeps the playing element", async ({
+  page,
+}) => {
+  await page.goto(url + "#audio");
+  const seek = page.getByRole("slider", { name: "Seek" });
+  await expect(page.getByRole("alert")).toContainText("retry");
+  await expect(seek).toBeDisabled();
+  await page.getByRole("button", { name: "Load recording" }).click();
+  await expect(page.getByRole("alert")).toBeHidden();
+  await expect(seek).toBeEnabled();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const media = await page.locator("audio").elementHandle();
+  const paused = () => media.evaluate((element: HTMLAudioElement) => element.paused);
+  await expect.poll(paused).toBe(false);
+  for (const state of ["blue", null]) {
+    await page.getByRole("button", { name: "Change color" }).click();
+    await expect.poll(() => page.locator(".cr-player").getAttribute("data-crayon")).toBe(state);
+    expect(await media.evaluate((element) => element.isConnected)).toBe(true);
+    expect(await paused()).toBe(false);
+  }
+  await page.getByRole("button", { name: "Remove" }).click();
+  await expect.poll(paused).toBe(true);
+});
+
+test("WebVTT captions follow native playback and seeking", async ({ page }) => {
+  await page.goto(url + "#audio");
+  await page.getByRole("button", { name: "Load recording" }).click();
+  const seek = page.getByRole("slider", { name: "Seek" });
+  await expect(seek).toBeEnabled();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const caption = page.locator(".cr-caption");
+  await expect(caption).toHaveAttribute("lang", "en");
+  await expect(caption).toHaveText("A mallet melody");
+  await page.getByRole("button", { name: "Pause" }).click();
+  await seek.press("PageUp");
+  await expect(caption).toHaveText("Here comes the bass");
+});
+
+test("translated player controls keep the portal language and signal a completed track", async ({
+  page,
+}) => {
+  await page.goto(url + "#fr");
+  await expect(page.getByRole("alert")).toHaveText("Lecture impossible.");
+  await page.getByRole("button", { name: "Load recording" }).click();
+  const seek = page.getByRole("slider", { name: "Position" });
+  await expect(seek).toBeEnabled();
+  await expect(seek).toHaveAttribute("aria-valuetext", "0 sur 16 s");
+  await page.getByRole("button", { name: "Volume sonore" }).click();
+  const volume = page.getByRole("dialog", { name: "Volume sonore" });
+  await expect(volume).toHaveAttribute("lang", "fr");
+  const mute = volume.getByRole("button", { name: "Couper le son" });
+  await mute.click();
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(volume).toBeHidden();
+  await expect(page.getByRole("button", { name: "Répéter" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  const play = page.getByRole("button", { name: "Lire" });
+  await play.click();
+  await expect(page.getByRole("button", { name: "Mettre en pause" })).toBeVisible();
+  // A play request can precede the first decoded audio frame on a cold device.
+  await expect
+    .poll(() => page.locator("audio").evaluate((audio: HTMLAudioElement) => audio.currentTime))
+    .toBeGreaterThan(0);
+  await seek.press("End");
+  await expect(page.getByRole("status", { name: "Tracks completed" })).toHaveText("1");
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+  await expect(page.locator("audio")).toHaveJSProperty("error", null);
+  await expect(play).toBeVisible();
+});
+
+test("a disabled fieldset disables native inputs and composite controls", async ({ page }) => {
+  await page.goto(url);
+  const fieldset = page.getByRole("group", { name: "Archived", exact: true });
+  await expect(fieldset).toHaveJSProperty("disabled", true);
+  for (const role of ["textbox", "checkbox", "switch", "radio", "slider", "combobox"] as const) {
+    await expect(fieldset.getByRole(role)).toBeDisabled({ timeout: 1800 });
+  }
+});
+
+test("RTL moves the slider's keyboard and visual position together", async ({ page }) => {
+  await page.goto(url + "#rtl");
+  const slider = page.getByRole("slider", { name: "Tempo", exact: true });
+  await expect(slider).toHaveAttribute("aria-valuenow", "80");
+  const x = () => slider.evaluate((el) => el.getBoundingClientRect().left);
+  const before = await x();
+  await slider.press("ArrowLeft");
+  await expect(slider).toHaveAttribute("aria-valuenow", "81");
+  await expect.poll(x).toBeLessThan(before);
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveAttribute("aria-valuenow", "80");
+});

@@ -1,0 +1,108 @@
+/* Only namespaced tokens live at the root. The page keeps its own layout and type. */
+:root {
+  --cr-ink: #171d2b;
+  --cr-muted: #48506a;
+  --cr-paper: #fffaf0;
+  --cr-sheet: #fffef8;
+  --cr-focus: #114bbd;
+  --cr-danger: #a01d39;
+  --cr-hand: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --cr-marker: "Kalam", var(--cr-hand);
+  --cr-grain: url("../assets/paper.webp");
+  --cr-wax: url("../assets/wax.webp");
+  --cr-mark: url("../assets/mark.webp");
+  --cr-scrawl: url("../assets/scrawl.webp");
+  --cr-scrawl-square: url("../assets/scrawl-square.webp");
+  --cr-rail: url("../assets/rail.webp");
+  --cr-vertical-rail: url("../assets/rail-vertical.webp");
+  --cr-fill: #ffda2b;
+  --cr-paint: #ee3344;
+  --cr-accent: #174eae;
+  --cr-on-paint: #fffef5;
+  --cr-layer: 100;
+}
+
+/* Fill for legible button text, paint for saturated drawings, accent for links. */
+[data-crayon="yellow"] {
+  --cr-fill: #ffda2b;
+  --cr-paint: #ffcb12;
+  --cr-accent: #765400;
+  --cr-on-paint: var(--cr-ink);
+}
+[data-crayon="orange"] {
+  --cr-fill: #ff9945;
+  --cr-paint: #ff7214;
+  --cr-accent: #993a00;
+  --cr-on-paint: var(--cr-ink);
+}
+[data-crayon="red"] {
+  --cr-fill: #ff686a;
+  --cr-paint: #ec273b;
+  --cr-accent: #aa1930;
+  --cr-on-paint: #fffef5;
+}
+[data-crayon="pink"] {
+  --cr-fill: #ff87bb;
+  --cr-paint: #ff4095;
+  --cr-accent: #a31559;
+  --cr-on-paint: var(--cr-ink);
+}
+[data-crayon="purple"] {
+  --cr-fill: #be9bff;
+  --cr-paint: #7838cd;
+  --cr-accent: #6723a9;
+  --cr-on-paint: #fffef5;
+}
+[data-crayon="blue"] {
+  --cr-fill: #72b3ff;
+  --cr-paint: #105edc;
+  --cr-accent: #174eae;
+  --cr-on-paint: #fffef5;
+}
+[data-crayon="teal"] {
+  --cr-fill: #43daca;
+  --cr-paint: #00b7a3;
+  --cr-accent: #00665c;
+  --cr-on-paint: var(--cr-ink);
+}
+[data-crayon="green"] {
+  --cr-fill: #68db8b;
+  --cr-paint: #15bc65;
+  --cr-accent: #006833;
+  --cr-on-paint: var(--cr-ink);
+}
+[data-crayon="graphite"] {
+  --cr-fill: #a8b2c6;
+  --cr-paint: #273048;
+  --cr-accent: #273048;
+  --cr-on-paint: #fffef5;
+}
+
+.cr,
+.cr::before,
+.cr::after {
+  box-sizing: border-box;
+}
+:where(.cr) {
+  font: 400 1.2rem/1.3 var(--cr-hand);
+  color: var(--cr-ink);
+}
+:where(.cr:disabled, .cr[data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+:where(.cr[data-disabled]) :where(.cr[data-disabled], .cr:disabled) {
+  opacity: 1;
+}
+.cr:focus-visible {
+  outline: 3px dashed var(--cr-focus);
+  outline-offset: 4px;
+}
+.cr-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

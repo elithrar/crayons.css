@@ -1,0 +1,96 @@
+.book-main[data-page="catalog"] {
+  align-content: start;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 2rem 4rem;
+}
+.catalog-tools {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.catalog-tools h1.cr-heading {
+  font-size: 2.38rem;
+}
+.catalog-tools .cr-code pre {
+  white-space: pre-wrap;
+  min-block-size: 6.5rem;
+  max-block-size: 11rem;
+  overflow-wrap: anywhere;
+}
+.catalog p {
+  margin: 0;
+  color: var(--cr-muted);
+  text-wrap: pretty;
+}
+.catalog-status {
+  min-block-size: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.08rem;
+}
+.catalog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.35rem 2.2rem;
+}
+.catalog-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.catalog-list a {
+  font: 700 1.28rem/1.4 var(--cr-marker);
+  text-decoration: none;
+}
+.catalog-list a:is(:hover, :focus-visible) {
+  text-decoration: underline wavy var(--cr-paint) 0.095em;
+  text-underline-offset: 0.14em;
+}
+.catalog-list .cr-icon[data-icon="arrow-right"] {
+  font-size: 0.88em;
+  color: var(--cr-accent);
+  vertical-align: middle;
+}
+.catalog-list p {
+  font-size: 1.12rem;
+}
+@container book (min-width: 48rem) {
+  @media (min-height: 42rem) {
+    .catalog-tools {
+      position: sticky;
+      inset-block-start: 1.4rem;
+    }
+  }
+}
+@container book (width < 63rem) {
+  .catalog {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+    column-gap: 2rem;
+  }
+}
+@container book (width < 48rem) {
+  .catalog {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    inline-size: min(100%, 37rem);
+    gap: 1.1rem;
+  }
+  .catalog-tools {
+    gap: 0.77rem;
+  }
+  .catalog-tools .cr-highlight::before {
+    inset-inline: -0.12em;
+  }
+}

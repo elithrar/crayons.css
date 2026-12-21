@@ -1,0 +1,157 @@
+@media (prefers-reduced-motion: reduce) {
+  .cr,
+  .cr::before,
+  .cr::after,
+  .cr-wrapper,
+  .cr-switch-thumb,
+  .cr-gauge-fill,
+  .cr-backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cr-button,
+  .cr-play,
+  .cr-wrapper {
+    rotate: none !important;
+    scale: none !important;
+  }
+}
+
+/* Textures are background images and would otherwise survive forced colors.
+   Preserve the actual color swatches and give selected controls a system outline. */
+@media (forced-colors: active) {
+  :root {
+    --cr-grain: none;
+    --cr-wax: none;
+    --cr-ink: CanvasText;
+    --cr-muted: CanvasText;
+    --cr-paper: Canvas;
+    --cr-sheet: Canvas;
+    --cr-focus: Highlight;
+    --cr-danger: CanvasText;
+  }
+  :root,
+  [data-crayon]:not(.cr-crayon) {
+    --cr-fill: ButtonFace;
+    --cr-accent: LinkText;
+    --cr-paint: Highlight;
+    --cr-on-paint: HighlightText;
+  }
+  .cr-paper,
+  .cr-card,
+  .cr-input {
+    color-scheme: light dark;
+  }
+  .cr-button,
+  .cr-play,
+  .cr-crayon,
+  .cr-check,
+  .cr-radio,
+  .cr-switch,
+  .cr-gauge-track,
+  .cr-input {
+    border: 2px solid ButtonText;
+    border-image: none;
+  }
+  .cr-button,
+  .cr-play,
+  .cr-icon-button:not([data-variant="ghost"]) {
+    background: ButtonFace;
+  }
+  .cr-icon,
+  .cr-sticker,
+  .cr-wrapper,
+  .cr-crayon::after {
+    forced-color-adjust: none;
+  }
+  .cr-icon,
+  .cr-icon[data-crayon] {
+    color: ButtonText;
+  }
+  .cr-crayon[data-checked],
+  .cr-button[aria-pressed="true"],
+  .cr-button[aria-current="page"],
+  .cr-tab[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .cr:focus-visible {
+    outline: 3px dashed Highlight;
+    outline-offset: 4px;
+  }
+  .cr-clipboard[data-inline] code::before,
+  .cr-banner::before,
+  .cr-card[data-tape]::before,
+  .cr-button::before,
+  .cr-button::after,
+  .cr-disc::before,
+  .cr-disc::after,
+  .cr-check::before,
+  .cr-check::after,
+  .cr-switch::before,
+  .cr-switch::after,
+  .cr-segment::before,
+  .cr-menu [role^="menuitem"]::before,
+  .cr-listbox [role="option"]::before,
+  .cr-selected::before,
+  .cr-highlight::before,
+  .cr-tab[data-active]::before {
+    display: none;
+  }
+  .cr-highlight,
+  .cr-segment[data-checked] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+  .cr-slider-track::before,
+  .cr-drawer-grip::before,
+  .cr-switch-thumb,
+  .cr-radio-dot,
+  .cr-fold::after,
+  .cr-separator,
+  .cr-skeleton {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .cr-radio-dot,
+  .cr-gauge-fill {
+    mask: none;
+  }
+  .cr-radio {
+    background: Canvas;
+  }
+  .cr-radio-dot {
+    border-radius: 50%;
+  }
+  .cr-slider-fill,
+  .cr-slider-thumb,
+  .cr-gauge-fill {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .cr-input::placeholder {
+    color: GrayText;
+  }
+  .cr-slider-thumb {
+    border: 2px solid ButtonText;
+  }
+  .cr-fieldset,
+  .cr-popup,
+  .cr-card,
+  .cr-callout,
+  .cr-flow-node,
+  .cr-flow-parallel,
+  .cr-banner,
+  .cr-clipboard:not([data-inline]),
+  .cr-toolbar,
+  .cr-segments {
+    border: 2px solid CanvasText;
+    border-image: none;
+  }
+  .cr-menu [role^="menuitem"][data-highlighted],
+  .cr-listbox [role="option"][data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -1,0 +1,184 @@
+/* A nine-slice border stretches just the middle of each textured edge. */
+.cr-button,
+.cr-play {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--cr-ink);
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition:
+    scale 0.16s ease-out,
+    rotate 0.16s ease-out;
+}
+.cr-button {
+  --cr-height: 2.75rem;
+  --cr-border: 1.375rem;
+  min-block-size: var(--cr-height);
+  min-inline-size: min(100%, var(--cr-height));
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 0.38em 1.09em 0.23em;
+  gap: 0.34em;
+  font: 700 1.21rem/1.15 var(--cr-marker);
+  text-decoration: none;
+}
+.cr-button[data-size="sm"] {
+  --cr-height: 2.25rem;
+  --cr-border: 1.125rem;
+  font-size: 1.04rem;
+}
+.cr-button[data-size="lg"] {
+  --cr-height: 3.4rem;
+  --cr-border: 1.7rem;
+  font-size: 1.45rem;
+}
+.cr-button:not([data-variant="ghost"])::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -0.24rem;
+  border-image: url("../assets/pill.webp") 26 62 / 0.76rem var(--cr-border) stretch;
+}
+.cr-button[data-variant="outline"] {
+  background-color: var(--cr-sheet);
+}
+.cr-button:is([data-variant="solid"], [data-popup-open]) {
+  background: var(--cr-fill) var(--cr-wax) center / 176px;
+}
+.cr-button:is([data-pressed], [aria-pressed="true"], [aria-current="page"]) {
+  isolation: isolate;
+  background: transparent;
+}
+.cr-button:is([data-pressed], [aria-pressed="true"], [aria-current="page"])::after {
+  content: "";
+  position: absolute;
+  inset: -5% 1%;
+  z-index: -1;
+  background: var(--cr-fill) var(--cr-wax) center / 171px;
+  mask: var(--cr-scrawl) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.cr-icon-button[aria-pressed="true"]::after,
+.cr-button[aria-current="page"]::after {
+  mask-image: var(--cr-scrawl-square);
+  rotate: -4deg;
+}
+.cr-button[data-variant="ghost"] {
+  padding-inline: 0.61em;
+}
+.cr-button > .cr-icon {
+  font-size: 1.28em;
+  translate: 0 -0.07em;
+}
+.cr-icon-button[data-size] {
+  padding: 0;
+  inline-size: var(--cr-height);
+  block-size: var(--cr-height);
+}
+.cr-icon-button > .cr-icon {
+  font-size: 1.47em;
+  translate: 0;
+}
+.cr-icon-button:not([data-variant="ghost"])::before {
+  border-image: none;
+  background: url("../assets/disc.webp") center / contain no-repeat;
+  inset: -9%;
+  z-index: -1;
+}
+.cr-icon-button:not([data-variant="ghost"]) {
+  isolation: isolate;
+  background: transparent;
+}
+.cr-icon-button:is([data-variant="solid"], [aria-pressed="true"]):not(
+    [data-variant="ghost"]
+  )::after {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  z-index: -1;
+  background: var(--cr-fill);
+  mask: url("../assets/disc-fill.webp") center / contain no-repeat;
+}
+.cr-disc {
+  position: relative;
+  background: url("../assets/disc.webp") center / contain no-repeat;
+  aspect-ratio: 1;
+  color: var(--cr-on-paint);
+}
+.cr-disc::before,
+.cr-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cr-disc::before {
+  background: var(--cr-paint);
+  mask: url("../assets/disc-fill.webp") center / contain no-repeat;
+}
+.cr-disc::after {
+  background: var(--cr-sheet);
+  mask: url("../assets/glint.webp") center / contain no-repeat;
+}
+.cr-play {
+  width: 4.9rem;
+}
+.cr-play[data-size="sm"] {
+  width: 3.3rem;
+}
+.cr-play[data-size="lg"] {
+  width: 6.5rem;
+}
+.cr-play > .cr-icon {
+  position: relative;
+  width: 44%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: 0 -4%;
+}
+.cr-play > .cr-icon[data-icon="play"] {
+  translate: 5% -4%;
+}
+.cr-button:disabled,
+.cr-play:disabled,
+.cr-button[data-disabled] {
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  :is(.cr-button, .cr-play):not(:disabled, [data-disabled], [aria-disabled="true"]):hover {
+    rotate: -2.4deg;
+    scale: 1.045;
+  }
+  .cr-button[data-variant="ghost"]:not(
+      :disabled,
+      [data-disabled],
+      [aria-pressed="true"],
+      [data-popup-open]
+    ):hover {
+    background-color: color-mix(in srgb, var(--cr-fill) 36%, transparent);
+  }
+}
+:is(.cr-button, .cr-play):not(:disabled, [data-disabled], [aria-disabled="true"]):active {
+  rotate: 1.7deg;
+  scale: 0.945;
+}
+.cr-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.cr-group[data-orientation="vertical"] {
+  flex-direction: column;
+}

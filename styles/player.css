@@ -1,0 +1,125 @@
+.cr-player {
+  min-inline-size: 0;
+  max-inline-size: 32rem;
+  text-align: center;
+  container-type: inline-size;
+}
+.cr-track-title {
+  font: 700 1.65rem/1.21 var(--cr-marker);
+  color: var(--cr-ink);
+  overflow-wrap: anywhere;
+  rotate: -0.7deg;
+}
+.cr-artist {
+  color: var(--cr-muted);
+  font-size: 1.15rem;
+  margin-top: 0.12rem;
+  overflow-wrap: anywhere;
+}
+.cr-timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.73rem;
+  margin: 0.55rem 0 0.21rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08rem;
+}
+.cr-transport {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.18rem, 2.7cqi, 1.42rem);
+}
+.cr-transport > .cr-play {
+  width: clamp(3.33rem, 24cqi, 6rem);
+}
+.cr-transport > .cr-icon-button {
+  --cr-height: clamp(2.28rem, 14cqi, 3.2rem);
+}
+.cr-player[data-crayon]
+  .cr-transport
+  > .cr-icon-button:not([aria-pressed="true"], [data-popup-open]),
+.cr-volume[data-crayon] > .cr-icon-button:not([aria-pressed="true"]) {
+  color: var(--cr-accent);
+}
+.cr-transport > .cr-icon-button .cr-icon {
+  font-size: clamp(1.55rem, 8.7cqi, 2.18rem);
+}
+.cr-caption {
+  min-block-size: 1.3em;
+  margin-block-start: 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cr-volume {
+  display: flex;
+  align-items: end;
+  gap: 0.58rem;
+  container-type: inline-size;
+  width: min(15rem, 90vw);
+  padding: 0.78rem;
+}
+.cr-volume .cr-slider-meta {
+  flex-wrap: wrap;
+  row-gap: 0.12rem;
+}
+@container (max-width: 11rem) {
+  /* Use the space above the mute button so enlarged labels stay readable. */
+  .cr-volume .cr-slider-meta {
+    inline-size: 100cqi;
+    column-gap: 0.3rem;
+  }
+  .cr-volume > .cr-icon-button {
+    --cr-height: min(2.75rem, 26cqi);
+    margin-block-end: max(0px, (2.65rem - var(--cr-height)) / 2);
+  }
+  .cr-volume > .cr-icon-button .cr-icon {
+    font-size: min(1.7rem, 19cqi);
+  }
+}
+@container (max-width: 15rem) {
+  .cr-transport {
+    gap: 0.12rem;
+  }
+  .cr-transport > .cr-icon-button {
+    --cr-height: 1.95rem;
+  }
+  .cr-transport > .cr-icon-button .cr-icon {
+    font-size: 1.42rem;
+  }
+  .cr-transport > .cr-play {
+    width: 3rem;
+  }
+}
+
+/* Keep the transport in a single row when text is enlarged. */
+@container (max-width:12rem) {
+  .cr-track-title .cr-highlight::before {
+    inset-inline: -0.12em;
+  }
+  .cr-timeline {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.18rem 0.6rem;
+  }
+  .cr-timeline > .cr-slider {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .cr-timeline > span:first-child {
+    justify-self: start;
+  }
+  .cr-timeline > span:last-child {
+    justify-self: end;
+  }
+  .cr-transport > .cr-icon-button {
+    --cr-height: clamp(28px, 16cqi, 1.95rem);
+  }
+  .cr-transport > .cr-icon-button .cr-icon {
+    font-size: min(1.42rem, 11.75cqi);
+  }
+  .cr-transport > .cr-play {
+    width: clamp(40px, 24cqi, 3rem);
+  }
+}

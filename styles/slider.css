@@ -1,0 +1,84 @@
+.cr-slider {
+  min-inline-size: 3rem;
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.cr-slider-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-block-size: 1.4rem;
+}
+.cr-slider-value {
+  margin-inline-start: auto;
+  font: 400 1.18rem/1.2 var(--cr-hand);
+  color: var(--cr-accent);
+}
+.cr-slider-control {
+  display: flex;
+  align-items: center;
+  block-size: 2.65rem;
+  margin-inline: 0.76rem;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.cr-slider-track {
+  flex: 1;
+  block-size: 1.98rem;
+}
+.cr-slider-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.4rem;
+  background: var(--cr-ink);
+  mask: var(--cr-rail) center / 100% 100% no-repeat;
+}
+.cr-slider-fill {
+  background: var(--cr-paint);
+  mask: var(--cr-rail) center / 100% 140% no-repeat;
+}
+.cr-slider-thumb {
+  inline-size: 1.87rem;
+  block-size: 1.87rem;
+  border-radius: 50%;
+  cursor: grab;
+}
+.cr-slider-thumb:has(:focus-visible) {
+  outline: 3px dashed var(--cr-focus);
+  outline-offset: 2px;
+}
+.cr-slider-thumb[data-dragging] {
+  cursor: grabbing;
+}
+.cr-slider[data-disabled] :is(.cr-slider-thumb, .cr-slider-control) {
+  cursor: not-allowed;
+}
+.cr-slider[data-orientation="vertical"] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  height: 12rem;
+  min-block-size: 6rem;
+}
+.cr-slider[data-orientation="vertical"] .cr-slider-control {
+  justify-content: center;
+  flex: 1;
+  margin: 0.75rem 0;
+  inline-size: 2.65rem;
+  touch-action: pan-x;
+}
+.cr-slider[data-orientation="vertical"] .cr-slider-track {
+  flex: none;
+  inline-size: 1.98rem;
+  block-size: 100%;
+}
+.cr-slider[data-orientation="vertical"] .cr-slider-track::before {
+  inset: -0.4rem 0;
+  mask-image: var(--cr-vertical-rail);
+}
+.cr-slider[data-orientation="vertical"] .cr-slider-fill {
+  mask: var(--cr-vertical-rail) center / 136% 100% no-repeat;
+}

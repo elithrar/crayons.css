@@ -1,0 +1,129 @@
+.cr-grid {
+  display: grid;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.cr-grid > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.cr-flow {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  color: var(--cr-ink);
+  text-align: center;
+  font: 700 1.16rem/1.22 var(--cr-marker);
+  overflow-wrap: anywhere;
+}
+.cr-flow-step {
+  font: inherit;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cr-flow-step:first-child > .cr-flow-arrow {
+  display: none;
+}
+.cr-flow-arrow {
+  font-size: 1.65rem;
+  margin-block: 0.12rem;
+  rotate: 91deg;
+  color: var(--cr-accent);
+}
+.cr-flow-step:nth-child(even) > .cr-flow-arrow {
+  rotate: 86deg;
+}
+.cr-flow-node {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  min-inline-size: min(9rem, 100%);
+  max-inline-size: 100%;
+  padding: 0.6rem 0.95rem 0.46rem;
+  background: color-mix(in srgb, var(--cr-fill) 54%, var(--cr-sheet)) var(--cr-wax) center / 164px;
+  border: 0.26rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 1rem / 0.12rem stretch;
+  border-radius: 0.7rem 0.8rem 0.56rem 0.72rem;
+}
+.cr-flow-node > .cr-icon {
+  align-self: center;
+  translate: 0 -0.09rem;
+}
+.cr-flow-parallel {
+  box-sizing: border-box;
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.63rem;
+  padding: 0.9rem;
+  background: var(--cr-sheet);
+  border: 0.22rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 0.76rem / 0.1rem stretch;
+  border-radius: 0.77rem 1rem 0.9rem 0.65rem;
+}
+
+.cr-layer {
+  padding: 0.38rem;
+  background: color-mix(in srgb, var(--cr-fill) 53%, var(--cr-sheet)) var(--cr-wax) center / 168px;
+  overflow-wrap: anywhere;
+}
+.cr-layer-heading,
+.cr-layer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.68rem;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  padding: 0.56rem 0.84rem 0.66rem;
+}
+.cr-layer-heading {
+  font: 700 1.3rem/1.24 var(--cr-marker);
+}
+.cr-layer[data-tape] .cr-layer-heading {
+  padding-block-start: 1rem;
+}
+.cr-layer-body {
+  padding: clamp(0.83rem, 3vw, 1.35rem);
+  box-shadow: none;
+}
+.cr-layer-footer {
+  margin: 0;
+  padding-block: 0.7rem 0.45rem;
+}
+.cr-layer-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(min(25dvh, 6rem), 1fr) auto;
+  inline-size: min(36rem, 100%);
+  max-block-size: calc(100dvh - min(2.5rem, 8vw));
+}
+.cr-layer-dialog .cr-layer-heading {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.cr-layer-dialog .cr-layer-heading > .cr-icon-button {
+  flex: none;
+}
+.cr-layer-dialog .cr-popup-description {
+  margin-block-end: 0;
+  font: 400 1.15rem/1.26 var(--cr-hand);
+}
+.cr-layer-dialog > .cr-layer-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cr-layer-dialog > .cr-layer-body:focus-visible {
+  outline-offset: -0.6rem;
+}
+.cr-layer-dialog > .cr-layer-footer {
+  justify-content: flex-end;
+}

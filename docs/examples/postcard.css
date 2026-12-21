@@ -1,0 +1,87 @@
+.postcard {
+  container: postcard / inline-size;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+.postcard-preview {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+}
+.postcard-paper {
+  position: relative;
+  width: 95%;
+  max-width: 37rem;
+  rotate: -3deg;
+  box-shadow:
+    1px 2px 1px #342d2736,
+    0 8px 16px #523e281c;
+  background: var(--cr-sheet);
+}
+.postcard-paper canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+}
+.postcard-paper::before {
+  content: "";
+  position: absolute;
+  left: 36%;
+  top: -4%;
+  width: 28%;
+  height: 9%;
+  rotate: 2deg;
+  background: #ffe792 var(--cr-wax);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 50%,
+    98% 75%,
+    100% 100%,
+    0 100%,
+    2% 75%,
+    0 50%,
+    2% 25%
+  );
+  opacity: 0.85;
+}
+.postcard-controls {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  width: min(100%, 23rem);
+  justify-self: center;
+}
+.postcard-controls .cr-group {
+  display: flex;
+  gap: 0;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+}
+.postcard-controls .cr-group .cr-button {
+  padding: 0.2rem;
+}
+.postcard-controls .cr-picker {
+  --cr-crayon-size: clamp(1.75rem, 9.7cqi, 2rem);
+  display: flex;
+  column-gap: 0;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+}
+@container postcard (width < 16.5rem) {
+  .postcard-controls :is(.cr-group, .cr-picker) {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
+@container postcard (min-width: 46rem) {
+  .postcard-controls {
+    grid-area: 1 / 2;
+    width: 21rem;
+    margin-inline: 1rem;
+  }
+}

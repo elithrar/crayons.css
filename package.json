@@ -1,0 +1,100 @@
+{
+  "name": "crayons.css",
+  "version": "0.1.0",
+  "description": "React components built for fun, with waxy buttons and paper textures.",
+  "keywords": [
+    "base-ui",
+    "components",
+    "crayons",
+    "css",
+    "paper",
+    "react"
+  ],
+  "homepage": "https://crayons.questionable.services/",
+  "bugs": {
+    "url": "https://github.com/elithrar/crayons.css/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elithrar/crayons.css.git"
+  },
+  "style": "./styles.css",
+  "files": [
+    "dist",
+    "styles.css",
+    "styles.d.ts",
+    "styles",
+    "assets"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./styles.css": {
+      "types": "./styles.d.ts",
+      "default": "./styles.css"
+    },
+    "./package.json": "./package.json",
+    "./assets/*": "./assets/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "astro dev --root docs",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:docs": "astro build --root docs",
+    "preview": "astro preview --root docs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "playwright test",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings src docs test scripts playwright.config.ts cloudflare.config.ts",
+    "pack:check": "npm pack --dry-run --json --ignore-scripts | node scripts/check-pack.mjs",
+    "check": "npm run format:check && npm run lint && npm run build:lib && npm run typecheck && npm test && npm run pack:check && npm run build:docs",
+    "build:cloudflare": "npm run build:docs && node scripts/build-cloudflare.mjs",
+    "deploy:docs": "npm run build:cloudflare && cf deploy --prebuilt",
+    "verify:docs": "npm run build:cloudflare && cf deploy --prebuilt --dry-run"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource/kalam": "^5.2.0",
+    "@fontsource/patrick-hand": "^5.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@axe-core/playwright": "^4.11.0",
+    "@cloudflare/build-output-utils": "1.0.4",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "astro": "^7.5.2",
+    "cf": "1.2.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

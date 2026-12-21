@@ -1,0 +1,429 @@
+.cr-positioner {
+  z-index: var(--cr-layer);
+  max-inline-size: min(var(--available-width, calc(100vw - 1rem)), calc(100vw - 1rem));
+}
+.cr-popup {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: min(var(--available-width, calc(100vw - 1rem)), calc(100vw - 1rem));
+  max-block-size: min(var(--available-height, 85dvh), 85dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  isolation: isolate;
+  border: 0.34rem solid transparent;
+  border-image: url("../assets/frame.webp") 42 / 1rem stretch;
+  border-radius: 0.8rem 0.75rem 1rem 0.85rem;
+  background: var(--cr-paper) var(--cr-grain) center / 360px;
+  box-shadow: 0.21rem 0.28rem 0 var(--cr-ink);
+  color: var(--cr-ink);
+  font: 400 1.19rem/1.25 var(--cr-hand);
+  transform-origin: var(--transform-origin, center);
+  transition:
+    scale 0.14s ease-out,
+    opacity 0.14s;
+}
+.cr-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: 0.968;
+}
+.cr-popup-title {
+  margin: 0;
+  font: 700 1.46rem/1.19 var(--cr-marker);
+  color: var(--cr-ink);
+}
+.cr-popup-description {
+  margin: 0.34rem 0 0;
+  color: var(--cr-ink);
+}
+.cr-popover {
+  width: min(19rem, 100%);
+  padding: 1rem;
+}
+.cr-popover.cr-help {
+  padding-inline-end: 2.65rem;
+}
+.cr-popover-close {
+  position: absolute;
+  inset-inline-end: 0.2rem;
+  inset-block-start: 0.25rem;
+}
+.cr-tooltip {
+  max-inline-size: min(19rem, var(--available-width, calc(100vw - 1rem)), calc(100vw - 1rem));
+  background: var(--cr-fill) var(--cr-wax) center / 172px;
+  padding: 0.21rem 0.57rem;
+  font-size: 1.08rem;
+  box-shadow: 0.12rem 0.17rem var(--cr-ink);
+}
+.cr-menu,
+.cr-listbox {
+  padding: 0.27rem;
+  inline-size: max-content;
+  scrollbar-width: thin;
+}
+.cr-menu {
+  /* The positioner also reserves a gutter. A larger minimum would win over
+     max-inline-size and push the right edge off screen at large text sizes. */
+  min-inline-size: min(11rem, var(--available-width, 100vw), calc(100vw - 1rem));
+}
+.cr-listbox[data-width="anchor"] {
+  inline-size: var(--anchor-width);
+}
+.cr-menu [role^="menuitem"],
+.cr-listbox [role="option"] {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.59rem;
+  padding: 0.37rem 0.62rem;
+  min-block-size: 2.3rem;
+  border-radius: 0.46rem;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--cr-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  box-sizing: border-box;
+}
+.cr-menu :is([role^="menuitem"][data-highlighted], [role^="menuitem"][data-popup-open])::before,
+.cr-listbox [role="option"][data-highlighted]::before,
+.cr-selected::before {
+  content: "";
+  position: absolute;
+  inset: -3% -1%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--cr-fill) var(--cr-wax) center / 167px;
+  mask: var(--cr-scrawl) center / 100% 100% no-repeat;
+}
+.cr-selected {
+  position: relative;
+  isolation: isolate;
+}
+.cr-selected::before {
+  inset: -14%;
+  mask-image: var(--cr-scrawl-square);
+}
+.cr-menu [role^="menuitem"][data-disabled],
+.cr-listbox [role="option"][data-disabled] {
+  opacity: 0.51;
+  cursor: not-allowed;
+}
+.cr-popup [role="separator"] {
+  margin: 0.12rem 0.31rem;
+  height: 0.47rem;
+  background: var(--cr-ink);
+  mask: var(--cr-rail) center / 100% 100% no-repeat;
+}
+.cr-group-label,
+.cr-options-empty:not(:empty) {
+  color: var(--cr-muted);
+  display: block;
+  padding: 0.29rem 0.6rem;
+  font-size: 1.05rem;
+}
+.cr-options-empty:empty {
+  display: none;
+}
+.cr-selected,
+.cr-submenu-chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: auto;
+  font-size: 1.09em;
+}
+.cr-submenu-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+.cr-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.78rem;
+  text-align: start;
+  cursor: pointer;
+}
+.cr-select > :first-child {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cr-select[data-placeholder] > :first-child {
+  color: var(--cr-muted);
+}
+.cr-select-icon {
+  display: inline-grid;
+  flex: none;
+  color: var(--cr-ink);
+  font-size: 1.09em;
+  place-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.cr-select[data-popup-open] .cr-select-icon,
+.cr-combobox .cr-select-icon[data-popup-open] {
+  rotate: 180deg;
+}
+.cr-combobox {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.cr-combobox > .cr-input {
+  padding-inline-end: 2.43rem;
+}
+.cr-combobox > .cr-select-icon {
+  position: absolute;
+  inset-inline-end: 0.42rem;
+  inset-block: 0.18rem;
+  width: 2.06rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.cr-select:disabled,
+.cr-combobox > .cr-select-icon:disabled {
+  cursor: not-allowed;
+}
+.cr-chips {
+  padding-inline: 0.48rem 2.48rem;
+}
+.cr-chips:has(.cr-chip-input:focus-visible) {
+  outline: 3px dashed var(--cr-focus);
+}
+.cr-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.37rem;
+}
+.cr-chip-input {
+  flex: 1 1 6.4rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding: 0.06rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+.cr-chip-input:focus-visible {
+  outline: none;
+}
+.cr-chip-input::placeholder {
+  color: var(--cr-muted);
+  opacity: 1;
+}
+.cr-chip {
+  max-inline-size: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1.7px solid var(--cr-ink);
+  border-radius: 0.64rem 0.5rem 0.55rem 0.7rem;
+  color: var(--cr-ink);
+  background: var(--cr-fill) var(--cr-wax) center / 149px;
+  font: 700 1rem/1.1 var(--cr-marker);
+  padding: 0.08rem 0.14rem 0.08rem 0.4rem;
+}
+.cr-chip > span {
+  padding-top: 0.12rem;
+  overflow-wrap: anywhere;
+}
+.cr-chip:focus-visible {
+  outline-offset: 1px;
+}
+.cr-chip-remove {
+  display: grid;
+  place-items: center;
+  inline-size: 1.52rem;
+  block-size: 1.52rem;
+  flex: none;
+  padding: 0;
+  font-size: 0.93rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.cr-chip-remove:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--cr-sheet) 66%, transparent);
+}
+.cr-chip[data-readonly] .cr-chip-remove {
+  display: none;
+}
+.cr-chip-remove:disabled {
+  cursor: not-allowed;
+}
+.cr-backdrop {
+  position: fixed;
+  z-index: var(--cr-layer);
+  inset: 0;
+  background: rgb(23 29 43 / 31%);
+  transition: opacity 0.15s;
+}
+.cr-backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+.cr-viewport {
+  position: fixed;
+  z-index: var(--cr-layer);
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: min(1.25rem, 4vw);
+}
+.cr-dialog {
+  /* Center short dialogs. When space runs out the margins collapse to zero,
+     so the beginning of a tall dialog remains reachable by scrolling. */
+  flex: none;
+  margin: auto;
+  padding: clamp(0.72rem, 4vw, 1.75rem);
+  inline-size: min(28rem, 100%);
+  max-inline-size: 100%;
+  max-block-size: none;
+}
+.cr-viewport[data-modal="false"],
+.cr-drawer-viewport[data-modal="false"] {
+  pointer-events: none;
+}
+:is(.cr-viewport, .cr-drawer-viewport)[data-modal="false"] > .cr-popup[data-open] {
+  pointer-events: auto;
+}
+:is(.cr-dialog, .cr-drawer) .cr-popup-title {
+  font-size: 1.78rem;
+}
+:is(.cr-dialog, .cr-drawer) .cr-popup-description {
+  margin-block-end: 1rem;
+}
+.cr-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-block-start: 1.35rem;
+}
+
+.cr-drawer-backdrop {
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+}
+.cr-drawer-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--cr-layer);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.cr-drawer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100dvh - 0.75rem);
+  max-inline-size: 100%;
+  inline-size: min(35rem, 100%);
+  overflow: hidden;
+  transform: translate3d(
+    var(--drawer-swipe-movement-x, 0px),
+    var(--drawer-swipe-movement-y, 0px),
+    0
+  );
+  transition:
+    transform calc(0.24s * var(--drawer-swipe-strength, 1)) ease-out,
+    opacity 0.15s;
+}
+.cr-drawer:is([data-starting-style], [data-ending-style]) {
+  transform: translate3d(var(--cr-dismiss-x, 0px), var(--cr-dismiss-y, 0px), 0);
+  scale: 1;
+}
+.cr-drawer:focus-visible {
+  /* Keep focus visible at the edge of the viewport. */
+  outline-offset: -0.55rem;
+}
+:is(.cr-drawer, .cr-drawer-backdrop)[data-swiping] {
+  transition: none;
+}
+.cr-drawer-grip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  block-size: 2.15rem;
+  touch-action: none;
+  cursor: grab;
+}
+.cr-drawer-grip:active {
+  cursor: grabbing;
+}
+.cr-drawer-grip::before {
+  content: "";
+  inline-size: 4.5rem;
+  block-size: 1.35rem;
+  background: var(--cr-ink);
+  mask: var(--cr-rail) center / 100% 100% no-repeat;
+}
+.cr-drawer-content {
+  flex: auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.72rem, 4vw, 1.5rem);
+}
+.cr-drawer:is([data-swipe-direction="up"], [data-swipe-direction="down"]) {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+.cr-drawer[data-swipe-direction="down"] {
+  bottom: 0;
+  --cr-dismiss-y: 100%;
+}
+.cr-drawer[data-swipe-direction="down"] .cr-drawer-content {
+  padding-top: 0.3rem;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+.cr-drawer[data-swipe-direction="up"] {
+  top: 0;
+  flex-direction: column-reverse;
+  --cr-dismiss-y: -100%;
+}
+.cr-drawer[data-swipe-direction="up"] .cr-drawer-content {
+  padding-bottom: 0.3rem;
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+.cr-drawer:is([data-swipe-direction="left"], [data-swipe-direction="right"]) {
+  flex-direction: row;
+  inset-block: 0;
+  inline-size: min(26rem, calc(100% - 0.75rem));
+  max-block-size: 100%;
+}
+.cr-drawer:is([data-swipe-direction="left"], [data-swipe-direction="right"]) .cr-drawer-grip {
+  inline-size: 2rem;
+  block-size: auto;
+}
+.cr-drawer:is([data-swipe-direction="left"], [data-swipe-direction="right"])
+  .cr-drawer-grip::before {
+  inline-size: 1.35rem;
+  block-size: 4.5rem;
+  mask-image: var(--cr-vertical-rail);
+}
+.cr-drawer[data-swipe-direction="left"] {
+  left: 0;
+  --cr-dismiss-x: -100%;
+}
+.cr-drawer[data-swipe-direction="right"] {
+  right: 0;
+  --cr-dismiss-x: 100%;
+}
+.cr-drawer[data-swipe-direction="left"]:dir(ltr),
+.cr-drawer[data-swipe-direction="right"]:dir(rtl) {
+  flex-direction: row-reverse;
+}

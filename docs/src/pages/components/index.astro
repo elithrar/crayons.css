@@ -1,0 +1,8 @@
+---
+import Gallery from "../../../Gallery";
+import Shell from "../../layouts/Shell.astro";
+---
+
+<Shell title="Component index · Crayons" description="Browse all the Crayons components and build a single import for the ones you need.">
+  <Gallery initialPage="catalog" client:load />
+</Shell>
