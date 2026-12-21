@@ -57,6 +57,24 @@ for (const [name, target, layer] of [
   });
 }
 
+test("switching equal-height sketch tabs never stacks the two panels", async ({ page }) => {
+  await page.setViewportSize({ width: 385, height: 760 });
+  const demo = await visitExample(page, "Tabs");
+  await page.evaluate(() => document.fonts.ready);
+  const heights = await demo.locator(".cr-tabs").evaluate(async (tabs: HTMLElement) => {
+    const sizes = [tabs.offsetHeight];
+    // Both panels can be mounted between a selection and the next frame.
+    const observer = new MutationObserver(() => sizes.push(tabs.offsetHeight));
+    observer.observe(tabs, { childList: true, subtree: true });
+    tabs.querySelector<HTMLElement>('[role="tab"][aria-selected="false"]')?.click();
+    await new Promise(requestAnimationFrame);
+    observer.disconnect();
+    return sizes;
+  });
+  await expect(demo.getByRole("tabpanel", { name: "Side B" })).toBeVisible();
+  expect([...new Set(heights)]).toHaveLength(1);
+});
+
 test("every public export has its own static demo, source and share image", async ({ request }) => {
   const slugs = new Set(componentNames.map(componentSlug));
   expect(slugs.size).toBe(componentNames.length);
