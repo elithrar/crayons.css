@@ -16,6 +16,8 @@ export * from "./components/tooltip.js";
 export * from "./components/dialog.js";
 export * from "./components/drawer.js";
 export * from "./components/content.js";
+export * from "./components/avatar-portrait.js";
+export * from "./components/avatar-builder.js";
 export * from "./components/feedback.js";
 export * from "./components/toast.js";
 export * from "./components/tabs.js";

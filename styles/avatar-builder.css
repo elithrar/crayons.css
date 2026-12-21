@@ -1,0 +1,274 @@
+.cr-avatar-portrait {
+  display: inline-block;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  block-size: auto;
+  vertical-align: middle;
+}
+
+/* Base the layout on the editor's available space, even inside a narrow drawer. */
+.cr-avatar-builder {
+  width: 100%;
+  min-inline-size: 0;
+  container: cr-builder / inline-size;
+}
+.cr-av-studio {
+  margin-inline: auto;
+  max-inline-size: 48rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1rem, 4cqi, 2.2rem);
+}
+.cr-av-drawing {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  min-inline-size: 0;
+}
+.cr-av-preview {
+  display: block;
+  inline-size: min(100%, 20rem);
+}
+.cr-av-actions,
+.cr-av-downloads {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.cr-av-actions > .cr-button {
+  padding-inline: 0.75em;
+}
+.cr-av-actions > .cr-icon-button {
+  padding: 0;
+}
+.cr-av-downloads {
+  gap: 0.9rem;
+}
+.cr-av-error {
+  color: var(--cr-danger);
+  font-size: 1rem;
+  text-align: center;
+}
+.cr-av-studio .cr-tabs {
+  container: cr-tools / inline-size;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+.cr-av-studio .cr-tab-list {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.cr-av-studio .cr-tab {
+  min-inline-size: 0;
+  padding-inline: 0.42em;
+  font-size: clamp(1rem, 5.6cqi, 1.35rem);
+}
+.cr-av-studio .cr-tab-panel[data-ending-style] {
+  display: none;
+}
+.cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
+  display: grid;
+  --cr-av-option-height: clamp(2.5rem, 15cqi, 3.25rem);
+  align-content: space-evenly;
+  gap: 0.75rem;
+  /* Reserve enough space for the extra row of hairstyles. */
+  min-block-size: calc(8.2rem + 5 * var(--cr-av-option-height));
+}
+.cr-av-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.12rem 0.5rem;
+  align-items: baseline;
+  font: 700 1.12rem/1.3 var(--cr-marker);
+}
+.cr-av-label > :last-child {
+  font: 400 1.12rem/1.3 var(--cr-hand);
+  color: var(--cr-muted);
+}
+.cr-av-choices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem 0.25rem;
+  margin-block-start: 0.3rem;
+}
+.cr-av-choices:is([data-trait="skinTone"], [data-trait="hairColor"], [data-trait="background"]) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cr-av-option {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  block-size: var(--cr-av-option-height);
+  border-radius: 0.5rem;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cr-av-option:not([data-disabled]) {
+  cursor: pointer;
+}
+.cr-av-option img {
+  inline-size: min(100%, 3.5rem);
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  pointer-events: none;
+  mask:
+    linear-gradient(#0007 0 0),
+    linear-gradient(#000 0 0),
+    var(--cr-wax, linear-gradient(transparent 0 0)) center / 160px;
+  mask-composite: add, exclude;
+}
+.cr-av-option::before {
+  content: "";
+  position: absolute;
+  inset: -4% 0;
+  background: var(--cr-fill) var(--cr-wax) center / 170px;
+  mask: var(--cr-scrawl-square) center / 100% 100% no-repeat;
+  z-index: -1;
+  opacity: 0;
+  rotate: -3deg;
+}
+.cr-av-option[data-checked]::before {
+  opacity: 1;
+}
+.cr-av-tick {
+  position: absolute;
+  inset-block-end: -0.12rem;
+  inset-inline-end: 0;
+  background: var(--cr-sheet);
+  border: 1.8px solid var(--cr-ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.87rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.cr-av-swatch {
+  inline-size: min(100%, 2.2rem);
+  aspect-ratio: 1;
+  background: url("../assets/disc.webp") center / contain no-repeat;
+}
+.cr-av-swatch::after {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+  background: currentColor var(--cr-wax) center / 150px;
+  mask: url("../assets/disc-fill.webp") center / contain no-repeat;
+}
+@media (hover: hover) {
+  .cr-av-option:not([data-disabled], [data-checked]):hover::before {
+    opacity: 0.43;
+  }
+}
+@media (forced-colors: active) {
+  .cr-av-option::before {
+    display: none;
+  }
+  .cr-av-option[data-checked] {
+    box-shadow: inset 0 0 0 2px Highlight;
+    forced-color-adjust: none;
+  }
+  .cr-av-swatch,
+  .cr-av-tick {
+    forced-color-adjust: none;
+  }
+}
+@container cr-tools (min-width: 24rem) {
+  .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
+    min-block-size: 22rem;
+  }
+  .cr-av-choices:is([data-trait="skinTone"], [data-trait="hairColor"], [data-trait="background"]) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+@container cr-tools (max-width: 18rem) {
+  .cr-av-studio .cr-tab {
+    padding-inline: 0.18em;
+  }
+  .cr-av-label,
+  .cr-av-label > :last-child {
+    font-size: 1rem;
+  }
+}
+@container cr-builder (max-width: 34rem) {
+  .cr-av-studio {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 26rem;
+  }
+  .cr-av-drawing {
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 36cqi, 7rem);
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+  }
+  .cr-av-preview {
+    grid-row: 1 / 3;
+    max-inline-size: 14rem;
+  }
+  .cr-av-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    align-self: end;
+    justify-items: center;
+  }
+  .cr-av-actions > .cr-button[data-variant="solid"] {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding-inline: 0.24em;
+    inline-size: 100%;
+    font-size: 1.04rem;
+  }
+  .cr-av-downloads {
+    flex-direction: column;
+    align-self: start;
+    gap: 0.65rem;
+  }
+  .cr-av-downloads .cr-button {
+    padding-inline: 0.7em;
+  }
+  .cr-av-error {
+    grid-column: 1 / -1;
+  }
+}
+@container cr-builder (max-width: 15rem) {
+  .cr-av-drawing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.44rem;
+  }
+  .cr-av-preview {
+    max-inline-size: 11.5rem;
+  }
+  .cr-av-actions {
+    display: flex;
+  }
+  .cr-av-actions > .cr-button[data-variant="solid"] {
+    inline-size: auto;
+  }
+  .cr-av-downloads {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@container cr-builder (max-width: 12rem) {
+  .cr-av-actions {
+    display: grid;
+  }
+  .cr-av-studio .cr-tab-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cr-av-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
+    min-block-size: 29rem;
+  }
+}

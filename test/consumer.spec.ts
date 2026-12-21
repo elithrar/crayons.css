@@ -15,6 +15,45 @@ test.afterAll(async () => {
   await server?.close();
 });
 
+test("controlled and uncontrolled avatar editors remain independent inside a form", async ({
+  page,
+}) => {
+  await page.goto(url + "#portraits");
+  const profile = page.getByRole("group", { name: "Profile", exact: true });
+  const guest = page.getByRole("group", { name: "Guest portrait", exact: true });
+  const saved = page.getByRole("img", { name: "Saved portrait" });
+  const preview = profile.getByRole("img", { name: "Avatar preview" });
+  await profile.getByRole("radio", { name: "Heart" }).click();
+  await expect(preview).toHaveAccessibleDescription(/Heart.*Buzz cut/);
+  await expect(saved).toHaveAttribute(
+    "src",
+    await preview.evaluate((el: HTMLImageElement) => el.src),
+  );
+  await page.evaluate(() => {
+    URL.createObjectURL = () => {
+      throw new Error("Object URLs unavailable");
+    };
+  });
+  await profile.getByRole("button", { name: "Download SVG" }).click();
+  await expect(page.getByRole("status", { name: "Failed format" })).toHaveText("svg");
+  await guest.getByRole("radio", { name: "Wide" }).click();
+  await expect(profile.getByRole("radio", { name: "Heart" })).toBeChecked();
+  await page.getByRole("button", { name: "Load another profile" }).click();
+  await expect(profile.getByRole("radio", { name: "Angular" })).toBeChecked();
+  await expect(profile.getByRole("button", { name: "Undo" })).toBeDisabled();
+  await page.getByRole("button", { name: "Lock guest" }).click();
+  await expect(guest.getByRole("button", { name: "Shuffle" })).toBeDisabled();
+  await expect(guest.getByRole("radio", { name: "Wide" })).toBeDisabled();
+  await expect(profile.getByRole("button", { name: "Shuffle" })).toBeEnabled();
+  await page.getByRole("button", { name: "Reset portraits" }).click();
+  await expect(guest.getByRole("radio", { name: "Square" })).toBeChecked();
+  await expect(profile.getByRole("radio", { name: "Angular" })).toBeChecked();
+  const data = page.getByRole("status", { name: "Form data" });
+  await expect(data).toBeEmpty();
+  await page.getByRole("button", { name: "Save form" }).click();
+  await expect(data).toHaveText("{}");
+});
+
 test("reset restores the default tags and clears a required error unless cancelled", async ({
   page,
 }) => {

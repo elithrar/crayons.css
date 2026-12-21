@@ -38,7 +38,11 @@ without a build step. Use `npm run build:lib` to regenerate them on their own.
 
 ## Changing the drawings
 
-The finished artwork ships in the package. To redraw it, edit
+The avatar builder assembles its SVG in `src/avatar`. The choice names in
+`design.ts` also define the public `AvatarDesign` type. Check new artwork in
+both the thumbnails and the exported portrait with `npm run test:browser -- avatar`.
+
+The finished icons, stickers and textures ship in the package. To redraw them, edit
 `scripts/draw.py` or `scripts/wax.py` and run from the repository root.
 
 ```sh

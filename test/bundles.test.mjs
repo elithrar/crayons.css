@@ -49,6 +49,8 @@ test("named imports tree-shake as well as direct component imports", async (t) =
     Slider: "slider",
     Menu: "menu",
     AudioPlayer: "audio-player",
+    AvatarPortrait: "avatar-portrait",
+    AvatarBuilder: "avatar-builder",
   };
   for (const [name, path] of Object.entries(components)) {
     const root = await bundle(name, "crayons.css");
@@ -57,6 +59,10 @@ test("named imports tree-shake as well as direct component imports", async (t) =
     // As in greyUI, allow small gzip variations from module order and minification.
     const slack = Math.max(128, Math.ceil(direct.bytes * 0.02));
     assert.ok(root.bytes <= direct.bytes + slack, name + " pulled in extra code through the root");
+    const editor = root.modules.some((id) => id.endsWith("/components/avatar-builder.js"));
+    assert.equal(editor, name === "AvatarBuilder", name + " editor inclusion");
+    const artwork = root.modules.some((id) => id.endsWith("/avatar/portrait.js"));
+    assert.equal(artwork, name.startsWith("Avatar"), name + " portrait inclusion");
     const player = root.modules.some((id) => id.endsWith("/components/audio-player.js"));
     assert.equal(player, name === "AudioPlayer", name + " audio player inclusion");
   }

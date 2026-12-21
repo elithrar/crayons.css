@@ -45,6 +45,35 @@ export const props = {
     ["size", "The diameter in pixels or any CSS length (3rem by default)."],
     ["color", "Sets the crayon behind the initials."],
   ],
+  AvatarBuilder: [
+    [
+      "defaultValue",
+      'Start with as much or as little as you like. Even { beard: "handlebar" } will do.',
+    ],
+    [
+      "value, onValueChange",
+      "Keep the portrait in React state. You get the full AvatarDesign back with each edit, including Undo and Redo.",
+    ],
+    [
+      "fileName",
+      "Defaults to avatar. The builder adds .png or .svg for you. The PNG is 1024 × 1024.",
+    ],
+    ["color", "Changes the controls. Pick the background for your portrait under Extras."],
+    ["sketchIn", "Color in the selected tab over 300 ms. Off by default."],
+    [
+      "onExportError",
+      "Get the browser error and the requested format if you need to log a failed export.",
+    ],
+    ["disabled", "Turn off editing and downloads."],
+  ],
+  AvatarPortrait: [
+    [
+      "value",
+      "Pass the AvatarDesign you got from AvatarBuilder, or just the parts you want to change.",
+    ],
+    ["alt", "Give the image a name, or use an empty string when it’s decorative."],
+    ["size", "Side length in pixels. The default is 128."],
+  ],
   Badge: [
     ["children", "A short label, optionally paired with an Icon."],
     ["color", "Use a palette name for the background. The text stays dark."],
