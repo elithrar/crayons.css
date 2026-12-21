@@ -13,8 +13,11 @@ export default function Install() {
         For now, you can install Crayons straight from the tip of <code>main</code> on GitHub.
         You’ll need React 19, React DOM 19 and a bundler that supports ES modules and CSS imports.
       </p>
-      <CodeBlock language="npm" source="npm install github:elithrar/crayons.css" />
-      <CodeBlock language="pnpm" source="pnpm add github:elithrar/crayons.css" />
+      <CodeBlock language="npm" source="npm install github:elithrar/crayons.css#main" />
+      <CodeBlock
+        language="pnpm"
+        source="pnpm add github:elithrar/crayons.css#main && pnpm up crayons.css"
+      />
       <h2>These go to 11</h2>
       <p>
         Here’s a volume slider with a shortcut for the impatient. Import{" "}

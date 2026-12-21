@@ -15,11 +15,11 @@ I got a little carried away with the buttons & sliders in Button Jam and ended u
 With React 19 and an ESM bundler that supports CSS imports, install from the tip of `main`.
 
 ```sh
-npm install github:elithrar/crayons.css
+npm install github:elithrar/crayons.css#main
 ```
 
 ```sh
-pnpm add github:elithrar/crayons.css
+pnpm add github:elithrar/crayons.css#main && pnpm up crayons.css
 ```
 
 Import the stylesheet once.
