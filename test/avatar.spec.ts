@@ -8,10 +8,10 @@ test("the two downloads match the customized preview, down to the crayon grain",
   const image = demo.getByRole("img", { name: "Avatar preview" });
   const original = await image.getAttribute("src");
   for (const [tab, ...options] of [
-    ["Face", "Heart", "Umber", "Stars"],
-    ["Hair", "Locs", "Ginger", "Full beard"],
-    ["Features", "Wink", "Pointy", "Smile"],
-    ["Extras", "Round", "Overalls", "Teal"],
+    ["Face", "Chiseled", "Umber", "Stars"],
+    ["Hair", "Side braid", "Ginger", "Pointed beard"],
+    ["Features", "Wink", "Angled", "Pointy", "Gap tooth"],
+    ["Extras", "Round", "Varsity jacket", "Teal"],
   ] as const) {
     await demo.getByRole("tab", { name: tab }).click();
     for (const name of options) {
@@ -22,7 +22,9 @@ test("the two downloads match the customized preview, down to the crayon grain",
       await expect(image).not.toHaveAttribute("src", before!);
     }
   }
-  await expect(image).toHaveAccessibleDescription(/Locs.*Ginger.*Full beard.*Wink.*Teal/);
+  await expect(image).toHaveAccessibleDescription(
+    /Chiseled.*Side braid.*Ginger.*Pointed beard.*Wink.*Angled.*Gap tooth.*Varsity jacket.*Teal/,
+  );
   const preview = await image.evaluate((img: HTMLImageElement) => img.src);
   expect(preview).not.toBe(original);
 
@@ -67,6 +69,36 @@ test("the two downloads match the customized preview, down to the crayon grain",
   });
   expect(result.opaque).toBe(1024 * 1024);
   expect(result.meanError).toBeLessThan(1);
+});
+
+test("every row of the expanded picker is available on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  const demo = await visitExample(page, "AvatarBuilder");
+  const preview = demo.getByRole("img", { name: "Avatar preview" });
+  const select = async (label: string, count: number, choice: string) => {
+    const group = demo.getByRole("radiogroup", { name: label, exact: true });
+    await expect(group.getByRole("radio")).toHaveCount(count);
+    const option = group.getByRole("radio", { name: choice, exact: true });
+    await option.click();
+    await expect(option).toBeChecked();
+  };
+  await select("Face shape", 9, "Broad jaw");
+  await demo.getByRole("tab", { name: "Hair" }).click();
+  await select("Hairstyle", 24, "Flat top");
+  await select("Facial hair", 10, "Mutton chops");
+  await demo.getByRole("tab", { name: "Features" }).click();
+  await select("Eyebrows", 6, "Straight");
+  await demo.getByRole("radio", { name: "Straight" }).press("ArrowRight");
+  const angled = demo.getByRole("radio", { name: "Angled" });
+  await expect(angled).toBeChecked();
+  await select("Eyes", 6, "Sleepy");
+  await expect(angled).toBeChecked();
+  await select("Mouth", 12, "Cat smile");
+  await demo.getByRole("tab", { name: "Extras" }).click();
+  await select("Shirt", 12, "Puffer jacket");
+  await expect(preview).toHaveAccessibleDescription(
+    /Broad jaw.*Flat top.*Mutton chops.*Sleepy.*Angled.*Cat smile.*Puffer jacket/,
+  );
 });
 
 test("undo, redo, palette changes and keyboard edits keep the right drawing", async ({ page }) => {
@@ -130,19 +162,21 @@ test("the skin swatches show their pigment and the portrait stays put between ta
       );
     }
   }
-  // A narrow embed still has to fit both history controls around Shuffle.
-  const clipped = await demo.locator(".cr-avatar-builder").evaluate((el: HTMLElement) => {
-    el.style.width = "200px";
-    const bounds = el.getBoundingClientRect();
-    // Gecko can report a shared edge a few hundred-thousandths of a pixel apart.
-    return Array.from(el.querySelectorAll("button"))
-      .filter((action) => {
-        const { left, right } = action.getBoundingClientRect();
-        return bounds.left - left > 0.01 || right - bounds.right > 0.01;
-      })
-      .map((button) => button.getAttribute("aria-label") ?? button.textContent);
-  });
-  expect(clipped).toEqual([]);
+  // Check the history controls in a narrow embed and on either side of the column break.
+  for (const width of [200, 545, 561]) {
+    const clipped = await demo.locator(".cr-avatar-builder").evaluate((el, width) => {
+      el.style.width = width + "px";
+      const bounds = el.getBoundingClientRect();
+      // Gecko can report a shared edge a few hundred-thousandths of a pixel apart.
+      return Array.from(el.querySelectorAll("button"))
+        .filter((action) => {
+          const { left, right } = action.getBoundingClientRect();
+          return bounds.left - left > 0.01 || right - bounds.right > 0.01;
+        })
+        .map((button) => button.getAttribute("aria-label") ?? button.textContent);
+    }, width);
+    expect(clipped, width + "px").toEqual([]);
+  }
 });
 
 test("PNG failure leaves the portrait editable and SVG available", async ({ page }) => {

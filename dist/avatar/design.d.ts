@@ -7,6 +7,9 @@ export declare const choices: {
         heart: string;
         wide: string;
         angular: string;
+        chiseled: string;
+        oblong: string;
+        broad: string;
     };
     skinTone: {
         porcelain: string;
@@ -41,6 +44,18 @@ export declare const choices: {
         braids: string;
         locs: string;
         mohawk: string;
+        pixie: string;
+        curtains: string;
+        ponytail: string;
+        pigtails: string;
+        topknot: string;
+        cornrows: string;
+        puffs: string;
+        mullet: string;
+        long: string;
+        undercut: string;
+        flatTop: string;
+        sideBraid: string;
     };
     hairColor: {
         black: string;
@@ -61,6 +76,10 @@ export declare const choices: {
         goatee: string;
         full: string;
         handlebar: string;
+        chops: string;
+        walrus: string;
+        soulPatch: string;
+        pointed: string;
     };
     eyes: {
         bright: string;
@@ -69,6 +88,14 @@ export declare const choices: {
         happy: string;
         sleepy: string;
         lashes: string;
+    };
+    brows: {
+        natural: string;
+        straight: string;
+        angled: string;
+        bold: string;
+        arched: string;
+        raised: string;
     };
     nose: {
         button: string;
@@ -85,6 +112,12 @@ export declare const choices: {
         tongue: string;
         surprised: string;
         frown: string;
+        gap: string;
+        kiss: string;
+        squiggle: string;
+        braces: string;
+        fangs: string;
+        cat: string;
     };
     glasses: {
         none: string;
@@ -101,6 +134,12 @@ export declare const choices: {
         hoodie: string;
         collar: string;
         scarf: string;
+        bowTie: string;
+        varsity: string;
+        sailor: string;
+        floral: string;
+        biker: string;
+        puffer: string;
     };
     background: {
         paper: string;
@@ -115,13 +154,17 @@ export declare const choices: {
         graphite: string;
     };
 };
-export type AvatarDesign = {
+export type ResolvedDesign = {
     [K in keyof typeof choices]: keyof (typeof choices)[K] & string;
 };
+/** Earlier portraits have no brow choice. Natural follows the eye expression. */
+export type AvatarDesign = Omit<ResolvedDesign, "brows"> & {
+    brows?: ResolvedDesign["brows"];
+};
 export type Trait = keyof AvatarDesign;
-export declare const initial: AvatarDesign;
+export declare const initial: ResolvedDesign;
 export declare function keys<T extends object>(record: T): (keyof T)[];
-export declare function optionLabel<K extends Trait>(key: K, value: AvatarDesign[K]): string;
-export declare function designFrom(value?: Partial<AvatarDesign>): AvatarDesign;
-export declare function shuffled(): AvatarDesign;
-export declare function optionsFor<K extends Trait>(key: K): AvatarDesign[K][];
+export declare function optionLabel<K extends Trait>(key: K, value: ResolvedDesign[K]): string;
+export declare function designFrom(value?: Partial<ResolvedDesign>): ResolvedDesign;
+export declare function shuffled(): ResolvedDesign;
+export declare function optionsFor<K extends Trait>(key: K): ResolvedDesign[K][];

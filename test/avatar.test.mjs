@@ -28,6 +28,7 @@ test("every avatar choice produces distinct, self-contained vector artwork", () 
 test("invalid stored choices fall back individually and cannot add markup to SVG", () => {
   const value = {
     eyes: "wink",
+    brows: "toString",
     hair: "__proto__",
     skinTone: "constructor",
     shirt: '"><script>alert(1)</script>',
@@ -36,6 +37,33 @@ test("invalid stored choices fall back individually and cannot add markup to SVG
   };
   assert.equal(artwork(value), artwork({ eyes: "wink" }));
   assert.notEqual(artwork(value), artwork());
+});
+
+test("saved faces keep their original expression until a brow style is selected", () => {
+  for (const eyes of Object.keys(choices.eyes)) {
+    const saved = { eyes, face: "oval", hair: "bob", hairColor: "ginger" };
+    assert.equal(artwork(saved), artwork({ ...saved, brows: "natural" }));
+    const variants = Object.keys(choices.brows).map((brows) => artwork({ ...saved, brows }));
+    assert.equal(new Set(variants).size, Object.keys(choices.brows).length, eyes);
+  }
+});
+
+function layer(svg, id, next) {
+  const start = svg.indexOf(`<g id="${id}">`);
+  const end = svg.indexOf(`<g id="${next}">`);
+  assert.ok(start >= 0 && end > start, id);
+  return svg.slice(start, end);
+}
+
+test("a full beard follows each jaw and leaves the mouth drawing alone", () => {
+  const beards = new Set();
+  for (const face of Object.keys(choices.face)) {
+    const value = { face, mouth: "fangs" };
+    const svg = artwork({ ...value, beard: "full" });
+    assert.equal(layer(svg, "mouth", "glasses"), layer(artwork(value), "mouth", "glasses"));
+    beards.add(layer(svg, "beard", "nose"));
+  }
+  assert.equal(beards.size, Object.keys(choices.face).length);
 });
 
 test("an untouched editor is deterministic, including its preview and initial controls", () => {

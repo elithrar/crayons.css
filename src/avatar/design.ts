@@ -7,6 +7,9 @@ export const choices = {
     heart: "Heart",
     wide: "Wide",
     angular: "Angular",
+    chiseled: "Chiseled",
+    oblong: "Oblong",
+    broad: "Broad jaw",
   },
   skinTone: {
     porcelain: "Porcelain",
@@ -41,6 +44,18 @@ export const choices = {
     braids: "Braids",
     locs: "Locs",
     mohawk: "Mohawk",
+    pixie: "Pixie cut",
+    curtains: "Curtains",
+    ponytail: "High ponytail",
+    pigtails: "Pigtails",
+    topknot: "Top knot",
+    cornrows: "Cornrows",
+    puffs: "Puffs",
+    mullet: "Mullet",
+    long: "Long and straight",
+    undercut: "Undercut",
+    flatTop: "Flat top",
+    sideBraid: "Side braid",
   },
   hairColor: {
     black: "Black",
@@ -61,6 +76,10 @@ export const choices = {
     goatee: "Goatee",
     full: "Full beard",
     handlebar: "Handlebar",
+    chops: "Mutton chops",
+    walrus: "Walrus",
+    soulPatch: "Soul patch",
+    pointed: "Pointed beard",
   },
   eyes: {
     bright: "Bright",
@@ -69,6 +88,14 @@ export const choices = {
     happy: "Happy",
     sleepy: "Sleepy",
     lashes: "Lashes",
+  },
+  brows: {
+    natural: "Natural",
+    straight: "Straight",
+    angled: "Angled",
+    bold: "Bold",
+    arched: "Arched",
+    raised: "One raised",
   },
   nose: {
     button: "Button",
@@ -85,6 +112,12 @@ export const choices = {
     tongue: "Tongue out",
     surprised: "Surprised",
     frown: "Frown",
+    gap: "Gap tooth",
+    kiss: "Kiss",
+    squiggle: "Squiggle",
+    braces: "Braces",
+    fangs: "Fangs",
+    cat: "Cat smile",
   },
   glasses: {
     none: "None",
@@ -101,6 +134,12 @@ export const choices = {
     hoodie: "Hoodie",
     collar: "Collar",
     scarf: "Scarf",
+    bowTie: "Bow tie",
+    varsity: "Varsity jacket",
+    sailor: "Sailor",
+    floral: "Flower shirt",
+    biker: "Biker jacket",
+    puffer: "Puffer jacket",
   },
   background: {
     paper: "Paper",
@@ -116,10 +155,12 @@ export const choices = {
   },
 };
 
-export type AvatarDesign = { [K in keyof typeof choices]: keyof (typeof choices)[K] & string };
+export type ResolvedDesign = { [K in keyof typeof choices]: keyof (typeof choices)[K] & string };
+/** Earlier portraits have no brow choice. Natural follows the eye expression. */
+export type AvatarDesign = Omit<ResolvedDesign, "brows"> & { brows?: ResolvedDesign["brows"] };
 export type Trait = keyof AvatarDesign;
 
-export const initial: AvatarDesign = {
+export const initial: ResolvedDesign = {
   face: "round",
   skinTone: "tan",
   cheeks: "rosy",
@@ -127,6 +168,7 @@ export const initial: AvatarDesign = {
   hairColor: "espresso",
   beard: "none",
   eyes: "bright",
+  brows: "natural",
   nose: "button",
   mouth: "grin",
   glasses: "none",
@@ -139,12 +181,12 @@ export function keys<T extends object>(record: T) {
   return Object.keys(record) as (keyof T)[];
 }
 
-export function optionLabel<K extends Trait>(key: K, value: AvatarDesign[K]) {
+export function optionLabel<K extends Trait>(key: K, value: ResolvedDesign[K]) {
   return String(choices[key][value]);
 }
 
-export function designFrom(value?: Partial<AvatarDesign>): AvatarDesign {
-  const result: AvatarDesign = { ...initial };
+export function designFrom(value?: Partial<ResolvedDesign>): ResolvedDesign {
+  const result: ResolvedDesign = { ...initial };
   function read<K extends Trait>(key: K) {
     const option = value?.[key];
     if (typeof option === "string" && Object.hasOwn(choices[key], option)) result[key] = option;
@@ -153,8 +195,8 @@ export function designFrom(value?: Partial<AvatarDesign>): AvatarDesign {
   return result;
 }
 
-export function shuffled(): AvatarDesign {
-  const result: AvatarDesign = { ...initial };
+export function shuffled(): ResolvedDesign {
+  const result: ResolvedDesign = { ...initial };
   function draw<K extends Trait>(key: K) {
     const options = optionsFor(key);
     result[key] = options[Math.floor(Math.random() * options.length)] ?? initial[key];
@@ -167,6 +209,6 @@ export function shuffled(): AvatarDesign {
 }
 
 export function optionsFor<K extends Trait>(key: K) {
-  // AvatarDesign maps this same key to the literal keys of its choice record.
-  return Object.keys(choices[key]) as AvatarDesign[K][];
+  // ResolvedDesign maps this same key to the literal keys of its choice record.
+  return Object.keys(choices[key]) as ResolvedDesign[K][];
 }

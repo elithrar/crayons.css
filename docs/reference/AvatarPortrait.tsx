@@ -7,11 +7,12 @@ export default function BassPlayer() {
       alt="Kara, our bass player"
       value={{
         skinTone: "umber",
-        hair: "buns",
+        hair: "puffs",
         hairColor: "black",
+        brows: "raised",
         glasses: "round",
-        mouth: "smile",
-        shirt: "overalls",
+        mouth: "braces",
+        shirt: "floral",
         background: "teal",
       }}
       size={224}

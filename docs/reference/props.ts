@@ -48,7 +48,7 @@ export const props = {
   AvatarBuilder: [
     [
       "defaultValue",
-      'Start with as much or as little as you like. Even { beard: "handlebar" } will do.',
+      'Try { hair: "mullet", shirt: "bowTie" } if you’ve got somewhere fancy to be.',
     ],
     [
       "value, onValueChange",
@@ -69,7 +69,7 @@ export const props = {
   AvatarPortrait: [
     [
       "value",
-      "Pass the AvatarDesign you got from AvatarBuilder, or just the parts you want to change.",
+      'Pass the AvatarDesign you got from AvatarBuilder, or just the parts you want. Leave out brows to follow the eyes, or try { face: "chiseled", brows: "angled" }.',
     ],
     ["alt", "Give the image a name, or use an empty string when it’s decorative."],
     ["size", "Side length in pixels. The default is 128."],

@@ -85,17 +85,40 @@ export default function Content() {
           <AvatarPortrait
             alt="Maxine"
             size={88}
-            value={{ hair: "mohawk", hairColor: "pink", shirt: "tee", background: "blue" }}
+            value={{
+              hair: "mohawk",
+              hairColor: "pink",
+              shirt: "biker",
+              mouth: "fangs",
+              background: "blue",
+            }}
           />
           <AvatarPortrait
             alt="Kara"
             size={88}
-            value={{ skinTone: "umber", hair: "buns", glasses: "round", background: "teal" }}
+            value={{
+              skinTone: "umber",
+              hair: "puffs",
+              hairColor: "black",
+              brows: "raised",
+              glasses: "round",
+              mouth: "braces",
+              shirt: "floral",
+              background: "teal",
+            }}
           />
           <AvatarPortrait
             alt="Lou"
             size={88}
-            value={{ hair: "quiff", hairColor: "ginger", beard: "full", background: "purple" }}
+            value={{
+              face: "chiseled",
+              hair: "curtains",
+              hairColor: "ginger",
+              brows: "angled",
+              beard: "walrus",
+              shirt: "bowTie",
+              background: "purple",
+            }}
           />
         </div>
       </section>

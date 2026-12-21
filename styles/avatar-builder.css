@@ -72,11 +72,11 @@
 }
 .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
   display: grid;
-  --cr-av-option-height: clamp(2.5rem, 15cqi, 3.25rem);
+  --cr-av-option-height: clamp(2.5rem, 13.5cqi, 2.75rem);
   align-content: space-evenly;
   gap: 0.75rem;
-  /* Reserve enough space for the extra row of hairstyles. */
-  min-block-size: calc(8.2rem + 5 * var(--cr-av-option-height));
+  /* The tallest tab is Hair on phones and Features in wider editors. */
+  min-block-size: calc(9.5rem + 8 * var(--cr-av-option-height));
 }
 .cr-av-label {
   display: flex;
@@ -92,18 +92,25 @@
 }
 .cr-av-choices {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cr-av-columns, 6), minmax(0, 1fr));
   gap: 0.4rem 0.25rem;
   margin-block-start: 0.3rem;
 }
-.cr-av-choices:is([data-trait="skinTone"], [data-trait="hairColor"], [data-trait="background"]) {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+.cr-av-choices:is(
+  [data-trait="skinTone"],
+  [data-trait="hairColor"],
+  [data-trait="background"],
+  [data-trait="beard"]
+) {
+  --cr-av-columns: var(--cr-av-strip, 5);
 }
 .cr-av-option {
   display: grid;
   position: relative;
   isolation: isolate;
   place-items: center;
+  justify-self: center;
+  inline-size: min(100%, 4.25rem);
   block-size: var(--cr-av-option-height);
   border-radius: 0.5rem;
   touch-action: manipulation;
@@ -114,7 +121,7 @@
   cursor: pointer;
 }
 .cr-av-option img {
-  inline-size: min(100%, 3.5rem);
+  inline-size: min(100%, 3.75rem);
   block-size: 100%;
   min-block-size: 0;
   object-fit: contain;
@@ -181,12 +188,31 @@
     forced-color-adjust: none;
   }
 }
-@container cr-tools (min-width: 24rem) {
-  .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
-    min-block-size: 22rem;
+@container cr-tools (width < 23rem) {
+  .cr-av-choices:is(
+    [data-trait="face"],
+    [data-trait="cheeks"],
+    [data-trait="nose"],
+    [data-trait="glasses"]
+  ) {
+    --cr-av-columns: 3;
+    --cr-av-option-height: clamp(2.85rem, 16cqi, 3.3rem);
   }
-  .cr-av-choices:is([data-trait="skinTone"], [data-trait="hairColor"], [data-trait="background"]) {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+  .cr-av-choices:is([data-trait="shirt"], [data-trait="mouth"]) {
+    --cr-av-columns: 4;
+  }
+}
+@container cr-tools (min-width: 23rem) {
+  .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
+    --cr-av-option-height: clamp(2.8rem, 12cqi, 3.25rem);
+    --cr-av-strip: 10;
+    min-block-size: calc(10.25rem + 5 * var(--cr-av-option-height));
+  }
+  .cr-av-choices[data-trait="face"] {
+    --cr-av-columns: 9;
+  }
+  .cr-av-choices[data-trait="hair"] {
+    --cr-av-columns: 8;
   }
 }
 @container cr-tools (max-width: 18rem) {
@@ -198,7 +224,7 @@
     font-size: 1rem;
   }
 }
-@container cr-builder (max-width: 34rem) {
+@container cr-builder (max-width: 35rem) {
   .cr-av-studio {
     grid-template-columns: minmax(0, 1fr);
     max-inline-size: 26rem;
@@ -257,6 +283,17 @@
     flex-wrap: wrap;
   }
 }
+@container cr-tools (width < 15.5rem) {
+  .cr-av-choices[data-trait="hair"] {
+    --cr-av-columns: 4;
+  }
+  .cr-av-choices:is([data-trait="eyes"], [data-trait="brows"]) {
+    --cr-av-columns: 3;
+  }
+  .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
+    min-block-size: 35.5rem;
+  }
+}
 @container cr-builder (max-width: 12rem) {
   .cr-av-actions {
     display: grid;
@@ -265,10 +302,10 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  .cr-av-choices {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .cr-av-label {
+    display: grid;
   }
   .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
-    min-block-size: 29rem;
+    min-block-size: 39.75rem;
   }
 }

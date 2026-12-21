@@ -1,5 +1,5 @@
 import type { AvatarDesign } from "./design.js";
-import { cheeks, eyes, glasses, head, mouth, nose } from "./face.js";
+import { cheeks, eyebrows, eyes, glasses, head, mouth, nose } from "./face.js";
 import { shirt } from "./clothes.js";
 import { facialHair, styleHair } from "./hair.js";
 import {
@@ -24,9 +24,35 @@ export function dataUrl(svg: string) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+// Fit the margin doodles around the silhouette. Flared tips need the bottom corners.
+function doodles(cut: AvatarDesign["hair"]) {
+  const close = cut === "cornrows" || cut === "sideBraid" || cut === "long";
+  const long = close || ["waves", "locs", "braids", "bob"].includes(cut);
+  const full = ["afro", "buns", "puffs", "ponytail", "flatTop"].includes(cut);
+  let left;
+  if (cut === "mullet" || cut === "pigtails") left = star(48, 59, 0.84, paper);
+  else if (close) left = star(41, 179, 0.68, paper);
+  else if (long) left = star(47, 190, 0.72, paper);
+  else left = group("rotate(-9 53 267)", star(53, 267, 0.96, paper));
+  let right;
+  if (cut === "puffs") right = star(354, 174, 0.68, red);
+  else if (full) right = star(350, 44, 0.68, red);
+  else right = group("rotate(12 350 81)", star(350, 81, 0.78, red));
+  let rays;
+  if (cut === "ponytail" || cut === "pigtails") {
+    rays = line("M324 313L339 295M336 326L366 314M339 341L360 346", 5, blue);
+  } else if (long || cut === "mullet") {
+    rays = line("M341 171L357 162M342 187L368 186M346 202L362 209", 5, blue);
+  } else {
+    rays = line("M333 256L349 241M341 272L365 267M340 288L356 296", 6, blue);
+  }
+  const ticks = full
+    ? line("M39 191L28 179M39 205L25 206", 5)
+    : line("M42 125L30 115M41 141L27 143", 5);
+  return left + right + rays + ticks;
+}
+
 function backdrop({ background, hair: cut }: AvatarDesign) {
-  const long = ["waves", "locs", "braids", "bob"].includes(cut);
-  const full = cut === "afro" || cut === "buns";
   const d =
     "M25 32L49 23L129 20L135 26L258 16L242 25L368 19L374 36L371 69L380 54L374 154L384 141L376 201L382 190L378 280L371 302L380 325L375 370L352 364L343 377L38 379L44 372L20 374L27 280L19 286L22 222L17 233L26 134L18 145L22 104L16 117L26 60L20 64Z";
   const color = sky[background];
@@ -45,12 +71,7 @@ function backdrop({ background, hair: cut }: AvatarDesign) {
       color,
       0.8,
     ) +
-    (long ? star(47, 190, 0.72, paper) : group("rotate(-9 53 267)", star(53, 267, 0.96, paper))) +
-    (full ? star(350, 44, 0.68, red) : group("rotate(12 350 81)", star(350, 81, 0.78, red))) +
-    (long
-      ? line("M341 171L357 162M342 187L368 186M346 202L362 209", 5, blue)
-      : line("M333 256L349 241M341 272L365 267M340 288L356 296", 6, blue)) +
-    (full ? line("M39 191L28 179M39 205L25 206", 5) : line("M42 125L30 115M41 141L27 143", 5))
+    doodles(cut)
   );
 }
 
@@ -80,7 +101,7 @@ export function portrait(design: AvatarDesign) {
         <g id="face">${head(design.face, tone)}</g>
         <g id="hair">${locks.front}</g>
         <g id="cheeks">${design.glasses === "none" ? flush : group("translate(0 8)", flush)}</g>
-        <g id="eyes">${eyes(design.eyes, dark, color.base)}</g>
+        <g id="eyes">${eyebrows(design.brows, design.eyes, dark, color.base)}${eyes(design.eyes, dark)}</g>
         <g id="beard">${facialHair(design.beard, design.face, color)}</g>
         <g id="nose">${nose(design.nose, tone)}</g>
         <g id="mouth">${mouth(design.mouth, dark)}</g>
