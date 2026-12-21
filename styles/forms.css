@@ -36,11 +36,18 @@
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 2.92rem;
-  padding: 0.28rem 0.67rem;
+  padding: 0.28rem 0.67rem 0.5rem;
   border: 0.28rem solid transparent;
   border-image: url("../assets/frame.webp") 42 / 0.84rem stretch;
   border-radius: 0.77rem 0.65rem 0.73rem 0.62rem;
-  background: var(--cr-sheet);
+  /* The white rail inverts the paper to ink. Screen tints that ink without
+     covering the paper or needing a pseudo-element on a native input. */
+  background-color: var(--cr-sheet);
+  background-image: var(--cr-field-line, none);
+  background-position: center bottom;
+  background-size: calc(100% - 1rem) 0.5rem;
+  background-repeat: no-repeat;
+  background-blend-mode: screen, difference;
   color: var(--cr-ink);
   font: 400 1.19rem/1.28 var(--cr-hand);
   color-scheme: light;
@@ -50,13 +57,14 @@
   color: #64697a;
   opacity: 1;
 }
-.cr-input:is(:focus-visible, :focus-within, [data-popup-open]) {
+.cr-input:is(:focus-within, [data-popup-open]) {
+  --cr-field-line: linear-gradient(var(--cr-fill) 0 0), var(--cr-rail);
   outline-offset: 2px;
-  box-shadow: inset 0.08rem -0.38rem 0 color-mix(in srgb, var(--cr-fill) 65%, transparent);
 }
 .cr-input:is([aria-invalid="true"], [data-invalid]),
-.cr-input-group:has(> .cr-input:is([aria-invalid="true"], [data-invalid])) {
-  box-shadow: inset 0 -0.32rem var(--cr-danger);
+.cr-input-group:has(> .cr-input:is([aria-invalid="true"], [data-invalid])),
+.cr-chips:has(.cr-chip-input[aria-invalid="true"]) {
+  --cr-field-line: linear-gradient(var(--cr-danger) 0 0), var(--cr-rail);
 }
 .cr-input-group {
   display: flex;
@@ -76,7 +84,6 @@
   padding: 0;
   background: transparent;
   outline: 0;
-  box-shadow: none;
 }
 .cr-input-group > .cr-button {
   margin-block: -0.16rem;
@@ -303,8 +310,11 @@
   font-size: 1rem;
   margin-inline-start: auto;
 }
+.cr-sensitive > .cr-button[aria-pressed="true"]::after {
+  inset-block: 0.1rem;
+}
 .cr-tags .cr-input.cr-chips {
-  padding: 0.37rem 0.55rem;
+  padding-inline: 0.55rem;
 }
 .cr-tags .cr-chip {
   min-height: 1.9rem;

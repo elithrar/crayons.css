@@ -253,6 +253,36 @@ test("a toast undo action restores the originating state", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeHidden();
 });
 
+test("the lineup underline has room below one or more rows of chips", async ({ page }) => {
+  const main = await visit(page, "forms");
+  const input = main.getByRole("combobox", { name: "Band lineup" });
+  const frame = main.locator(".cr-chips");
+  await page.getByRole("radio", { name: "Pink" }).click();
+  for (const width of [402, 320]) {
+    await page.setViewportSize({ width, height: 820 });
+    await expect(frame).toHaveCSS("background-image", "none");
+    const closedHeight = await frame.evaluate((element) => element.clientHeight);
+    await input.press("ArrowDown");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await expect(frame).toHaveCSS("box-shadow", "none");
+    await expect(frame).not.toHaveCSS("background-image", "none");
+    await expect(frame).toHaveCSS("outline-style", "dashed");
+    const clearance = await frame.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const edge = element.getBoundingClientRect().bottom - parseFloat(style.borderBottomWidth);
+      const content = element.querySelectorAll(".cr-chip, .cr-chip-input");
+      const bottom = Math.max(
+        ...Array.from(content, (item) => item.getBoundingClientRect().bottom),
+      );
+      return (edge - bottom) / parseFloat(getComputedStyle(document.documentElement).fontSize);
+    });
+    expect(clearance).toBeGreaterThanOrEqual(0.49);
+    await expect(frame).toHaveJSProperty("clientHeight", closedHeight);
+    await input.press("Escape");
+    await input.press("Tab");
+  }
+});
+
 test("a multiselect combobox supports selection, chip navigation and removal", async ({ page }) => {
   const main = await visit(page, "forms");
   const input = main.getByRole("combobox", { name: "Band lineup" });

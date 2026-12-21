@@ -7,7 +7,7 @@ export type FormProps<Values extends object = Record<string, unknown>> = BaseFor
     color?: CrayonColor;
     ref?: Ref<HTMLFormElement>;
 };
-export declare function Form<Values extends object = Record<string, unknown>>({ color, children, onReset, onFormSubmit, ...props }: FormProps<Values>): import("react").JSX.Element;
+export declare function Form<Values extends object = Record<string, unknown>>({ color, children, onReset, onSubmitCapture, onFormSubmit, ...props }: FormProps<Values>): import("react").JSX.Element;
 export type FieldProps = Painted<ComponentPropsWithRef<typeof BaseField.Root>> & {
     label: ReactNode;
     description?: ReactNode;

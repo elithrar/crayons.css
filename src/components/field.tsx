@@ -17,6 +17,7 @@ export function Form<Values extends object = Record<string, unknown>>({
   color,
   children,
   onReset,
+  onSubmitCapture,
   onFormSubmit,
   ...props
 }: FormProps<Values>) {
@@ -26,6 +27,24 @@ export function Form<Values extends object = Record<string, unknown>>({
       <BaseForm<Values>
         {...props}
         data-crayon={useCrayon(color)}
+        onSubmitCapture={(event) => {
+          onSubmitCapture?.(event);
+          const form = event.currentTarget;
+          if (!form.id) return;
+          // An external TagInput belongs to form.elements but has no React
+          // field registration. Check it before Base UI dispatches either submit callback.
+          for (const control of form.elements) {
+            if (
+              control instanceof HTMLInputElement &&
+              control.matches("[data-cr-tags][form]:invalid")
+            ) {
+              event.preventDefault();
+              event.stopPropagation();
+              control.reportValidity();
+              return;
+            }
+          }
+        }}
         onFormSubmit={
           onFormSubmit &&
           ((values, details) => {

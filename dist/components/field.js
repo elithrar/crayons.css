@@ -7,9 +7,25 @@ import { FormRevision, FieldsetDisabled, useDisabled, useFormControl } from "../
 import { cx, part } from "../shared.js";
 import { Scope } from "../scope.js";
 import { useCrayon } from "./palette.js";
-export function Form({ color, children, onReset, onFormSubmit, ...props }) {
+export function Form({ color, children, onReset, onSubmitCapture, onFormSubmit, ...props }) {
     const [revision, setRevision] = useState(0);
-    return (_jsx(Scope, { color: color, children: _jsx(BaseForm, { ...props, "data-crayon": useCrayon(color), onFormSubmit: onFormSubmit &&
+    return (_jsx(Scope, { color: color, children: _jsx(BaseForm, { ...props, "data-crayon": useCrayon(color), onSubmitCapture: (event) => {
+                onSubmitCapture?.(event);
+                const form = event.currentTarget;
+                if (!form.id)
+                    return;
+                // An external TagInput belongs to form.elements but has no React
+                // field registration. Check it before Base UI dispatches either submit callback.
+                for (const control of form.elements) {
+                    if (control instanceof HTMLInputElement &&
+                        control.matches("[data-cr-tags][form]:invalid")) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        control.reportValidity();
+                        return;
+                    }
+                }
+            }, onFormSubmit: onFormSubmit &&
                 ((values, details) => {
                     // Field.Control registers a single string. TagInput submits repeated
                     // entries, including tags associated with this form by ID.

@@ -15,6 +15,29 @@ test.afterAll(async () => {
   await server?.close();
 });
 
+test("reset restores the default tags and clears a required error unless cancelled", async ({
+  page,
+}) => {
+  await page.goto(url + "?inline#extra-fields");
+  const input = page.getByRole("textbox", { name: "Extras" });
+  const reset = page.getByRole("button", { name: "Clear fields" });
+  const remove = page.getByRole("button", { name: "Remove Oats" });
+  await remove.click();
+  await page.getByRole("button", { name: "Save order" }).click();
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await reset.click();
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(remove).toHaveCount(0);
+  await page.getByRole("button", { name: "Allow reset" }).click();
+  await reset.click();
+  await expect(remove).toBeVisible();
+  await expect(input).not.toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator(".cr-error")).toHaveCount(0);
+  await remove.click();
+  await reset.click();
+  await expect(remove).toBeVisible();
+});
+
 test("nonmodal dialogs and drawers leave the page interactive", async ({ page }) => {
   await page.goto(url + "#modeless");
   let count = 0;

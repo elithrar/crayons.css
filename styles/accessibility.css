@@ -42,6 +42,9 @@
   .cr-input {
     color-scheme: light dark;
   }
+  .cr-input {
+    background-image: none;
+  }
   .cr-button,
   .cr-play,
   .cr-crayon,

@@ -5,6 +5,17 @@ export default function ExtraFields() {
   const [tags, setTags] = useState(["Tea"]);
   const [submitted, setSubmitted] = useState("");
   const [cancel, setCancel] = useState(true);
+  const inline = new URLSearchParams(location.search).has("inline");
+  const extras = (
+    <TagInput
+      label="Extras"
+      name="extra"
+      form={inline ? undefined : "extras"}
+      required
+      maxTags={2}
+      defaultValue={["Oats"]}
+    />
+  );
   return (
     <>
       <button type="button" onClick={() => setCancel(!cancel)}>
@@ -35,11 +46,12 @@ export default function ExtraFields() {
           </Field>
         </Fieldset>
         <TagInput label="Fixed" readOnly name="fixed" defaultValue={["Milk"]} />
+        {inline && extras}
         <Button type="submit">Save order</Button>
         <output aria-label="Order">{submitted}</output>
         <Button type="reset">Clear fields</Button>
       </Form>
-      <TagInput label="Extras" name="extra" form="extras" defaultValue={["Oats"]} />
+      {!inline && extras}
     </>
   );
 }

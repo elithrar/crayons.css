@@ -42,13 +42,15 @@ export function SensitiveInput({
     >
       <Base.Group className="cr cr-input cr-input-group cr-sensitive" data-crayon={crayon}>
         <Base.Input className={part("cr cr-input", className)} data-crayon={crayon} {...props} />
+        {/* Keep both visible commands in the name. aria-pressed announces the state. */}
         <Base.Toggle
-          aria-label={showLabel}
-          render={<Button size="sm" variant="ghost" color={crayon} />}
-        >
-          <Base.ToggleIndicator match="off">{showLabel}</Base.ToggleIndicator>
-          <Base.ToggleIndicator match="on">{hideLabel}</Base.ToggleIndicator>
-        </Base.Toggle>
+          aria-label={showLabel === hideLabel ? showLabel : showLabel + " / " + hideLabel}
+          render={(button, state) => (
+            <Button {...button} size="sm" variant="ghost" color={crayon}>
+              {state.revealed ? hideLabel : showLabel}
+            </Button>
+          )}
+        />
       </Base.Group>
     </Base.Root>
   );

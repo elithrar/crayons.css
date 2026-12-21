@@ -74,11 +74,13 @@ test("a reveal toggle, external tags and controlled tags respect native form beh
         .locator("form")
         .evaluate((form: HTMLFormElement) => Array.from(new FormData(form).entries()));
     const secret = page.getByLabel("Secret", { exact: true });
-    const show = page.getByRole("button", { name: "Show", exact: true });
+    const show = page.getByRole("button", { name: "Show / Hide", exact: true });
     await expect(secret).toHaveAttribute("type", "password");
     await expect(show.last()).toBeDisabled();
+    await expect(show.first()).toHaveText("Show");
     await show.first().click();
     await expect(secret).toHaveAttribute("type", "text");
+    await expect(show.first()).toHaveText("Hide");
     await expect(show.first()).toHaveAttribute("aria-pressed", "true");
     await secret.fill("stamps");
     await expect(input("Snacks")).toBeDisabled();
@@ -93,8 +95,19 @@ test("a reveal toggle, external tags and controlled tags respect native form beh
     await expect(input("Drinks")).toBeFocused();
     await input("Drinks").fill("Cola");
     await input("Drinks").press("Enter");
-    await input("Extras").fill("Honey");
-    await input("Extras").press("Enter");
+    const extras = input("Extras");
+    await extras.press("Backspace");
+    await submit.click();
+    await expect(submitted).toBeEmpty();
+    await expect(extras).toBeFocused();
+    await extras.fill("Oats, Honey, Cinnamon");
+    await extras.press("Enter");
+    await expect(extras).toHaveValue("Cinnamon");
+    await expect(page.getByRole("alert")).toContainText("2 tags");
+    await submit.click();
+    await expect(submitted).toBeEmpty();
+    await expect(extras).toBeFocused();
+    await extras.fill("");
     await submit.click();
     const order = async () => JSON.parse((await submitted.textContent()) || "null");
     await expect.poll(order).toEqual({

@@ -212,7 +212,7 @@
   background: transparent;
   font: inherit;
 }
-.cr-chip-input:focus-visible {
+.cr-chips .cr-chip-input:focus-visible {
   outline: none;
 }
 .cr-chip-input::placeholder {

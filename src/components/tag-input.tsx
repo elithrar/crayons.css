@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { Field } from "@base-ui/react/field";
-import { useDisabled } from "../form-context.js";
+import { useFormControl } from "../form-context.js";
 import { cx, type Painted } from "../shared.js";
 import { Icon } from "./icon.js";
 import { useCrayon } from "./palette.js";
@@ -70,7 +70,7 @@ export function TagInput({
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const tags = [...new Set(value ?? local)].filter((tag) => tag.trim().length > 0);
-  const disabled = useDisabled(disabledProp);
+  const { disabled, revision } = useFormControl(disabledProp);
   const editable = !disabled && !readOnly;
   const crayon = useCrayon(color);
 
@@ -84,15 +84,17 @@ export function TagInput({
       setDraft("");
       setError("");
     };
-    input.ownerDocument.addEventListener("reset", reset);
-    return () => input.ownerDocument.removeEventListener("reset", reset);
-  }, [defaultValue]);
+    const root = input.getRootNode();
+    root.addEventListener("reset", reset);
+    return () => root.removeEventListener("reset", reset);
+  }, [defaultValue, revision]);
 
   useEffect(() => {
-    // Native forms use the constraint API. Crayons Form runs Field validation.
+    // Native forms and fields associated by ID use the constraint API.
+    // Descendants of a Crayons Form already register their Field validator.
     const input = frame.current?.querySelector("input");
-    if (input?.form && !input.form.noValidate) input.setCustomValidity(error);
-  }, [error, form]);
+    if (input?.form && (form || !input.form.noValidate)) input.setCustomValidity(error);
+  }, [error, form, revision]);
 
   function update(next: string[]) {
     if (value === undefined) setLocal(next);
@@ -134,6 +136,7 @@ export function TagInput({
 
   return (
     <Field.Root
+      key={revision}
       className="cr cr-field cr-tags"
       data-crayon={crayon}
       disabled={disabled}
@@ -167,7 +170,7 @@ export function TagInput({
         ))}
         <Field.Control
           {...props}
-          data-cr-tags={name}
+          data-cr-tags={name ?? ""}
           type="text"
           id={inputId}
           form={form}

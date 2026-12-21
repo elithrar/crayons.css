@@ -299,4 +299,10 @@ test("system colors keep the track name, button glyphs and range handles distinc
   await expect(play).toHaveCSS("background-image", "none");
   await expect(thumb).toHaveCSS("border-top-width", "2px");
   await expect(main.getByRole("radio", { name: "Medium", exact: true })).toBeChecked();
+  const fields = await visit(page, "forms");
+  const lineup = fields.getByRole("combobox", { name: "Band lineup" });
+  await lineup.press("ArrowDown");
+  await expect(fields.locator(".cr-chips")).toHaveCSS("background-image", "none");
+  await expect(fields.locator(".cr-chips")).toHaveCSS("outline-style", "dashed");
+  await expect(lineup).toHaveCSS("outline-style", "none");
 });

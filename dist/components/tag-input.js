@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useId, useRef, useState, } from "react";
 import { Field } from "@base-ui/react/field";
-import { useDisabled } from "../form-context.js";
+import { useFormControl } from "../form-context.js";
 import { cx } from "../shared.js";
 import { Icon } from "./icon.js";
 import { useCrayon } from "./palette.js";
@@ -18,7 +18,7 @@ export function TagInput({ label, description, value, defaultValue = noTags, onV
     const [draft, setDraft] = useState("");
     const [error, setError] = useState("");
     const tags = [...new Set(value ?? local)].filter((tag) => tag.trim().length > 0);
-    const disabled = useDisabled(disabledProp);
+    const { disabled, revision } = useFormControl(disabledProp);
     const editable = !disabled && !readOnly;
     const crayon = useCrayon(color);
     useEffect(() => {
@@ -33,15 +33,17 @@ export function TagInput({ label, description, value, defaultValue = noTags, onV
             setDraft("");
             setError("");
         };
-        input.ownerDocument.addEventListener("reset", reset);
-        return () => input.ownerDocument.removeEventListener("reset", reset);
-    }, [defaultValue]);
+        const root = input.getRootNode();
+        root.addEventListener("reset", reset);
+        return () => root.removeEventListener("reset", reset);
+    }, [defaultValue, revision]);
     useEffect(() => {
-        // Native forms use the constraint API. Crayons Form runs Field validation.
+        // Native forms and fields associated by ID use the constraint API.
+        // Descendants of a Crayons Form already register their Field validator.
         const input = frame.current?.querySelector("input");
-        if (input?.form && !input.form.noValidate)
+        if (input?.form && (form || !input.form.noValidate))
             input.setCustomValidity(error);
-    }, [error, form]);
+    }, [error, form, revision]);
     function update(next) {
         if (value === undefined)
             setLocal(next);
@@ -81,7 +83,7 @@ export function TagInput({ label, description, value, defaultValue = noTags, onV
     const help = [describedBy, description && generated + "-help", error && generated + "-error"]
         .filter(Boolean)
         .join(" ") || undefined;
-    return (_jsxs(Field.Root, { className: "cr cr-field cr-tags", "data-crayon": crayon, disabled: disabled, validate: () => error || null, children: [_jsx("label", { className: "cr-label", htmlFor: inputId, children: label }), _jsxs("div", { ref: frame, className: "cr cr-input cr-chips cr-chip-list", "data-disabled": disabled || undefined, "data-invalid": error ? "" : undefined, children: [tags.map((tag, index) => (_jsxs("span", { className: "cr cr-chip", "data-crayon": crayon, children: [_jsx("span", { children: tag }), !readOnly && (_jsx("button", { className: "cr cr-chip-remove", type: "button", "aria-label": labels?.remove?.(tag) ?? "Remove " + tag, disabled: disabled, onMouseDown: (e) => e.preventDefault(), onClick: () => remove(index), children: _jsx(Icon, { name: "close" }) }))] }, tag))), _jsx(Field.Control, { ...props, "data-cr-tags": name, type: "text", id: inputId, form: form, className: cx("cr cr-chip-input", className), disabled: disabled, readOnly: readOnly, required: required && tags.length === 0, value: draft, "aria-describedby": help, "aria-invalid": error ? true : props["aria-invalid"], onCompositionStart: (event) => {
+    return (_jsxs(Field.Root, { className: "cr cr-field cr-tags", "data-crayon": crayon, disabled: disabled, validate: () => error || null, children: [_jsx("label", { className: "cr-label", htmlFor: inputId, children: label }), _jsxs("div", { ref: frame, className: "cr cr-input cr-chips cr-chip-list", "data-disabled": disabled || undefined, "data-invalid": error ? "" : undefined, children: [tags.map((tag, index) => (_jsxs("span", { className: "cr cr-chip", "data-crayon": crayon, children: [_jsx("span", { children: tag }), !readOnly && (_jsx("button", { className: "cr cr-chip-remove", type: "button", "aria-label": labels?.remove?.(tag) ?? "Remove " + tag, disabled: disabled, onMouseDown: (e) => e.preventDefault(), onClick: () => remove(index), children: _jsx(Icon, { name: "close" }) }))] }, tag))), _jsx(Field.Control, { ...props, "data-cr-tags": name ?? "", type: "text", id: inputId, form: form, className: cx("cr cr-chip-input", className), disabled: disabled, readOnly: readOnly, required: required && tags.length === 0, value: draft, "aria-describedby": help, "aria-invalid": error ? true : props["aria-invalid"], onCompositionStart: (event) => {
                             composing.current = true;
                             props.onCompositionStart?.(event);
                         }, onCompositionEnd: (event) => {
@@ -124,5 +126,5 @@ export function TagInput({ label, description, value, defaultValue = noTags, onV
                                 paste +
                                 text.slice(selectionEnd ?? text.length));
                         } })] }), name &&
-                tags.map((tag) => (_jsx("input", { type: "hidden", name: name, form: form, disabled: disabled, value: tag }, tag))), description && (_jsx("span", { className: "cr-description", id: generated + "-help", children: description })), !error && _jsx(Field.Error, { className: "cr-error" }), error && (_jsx("span", { className: "cr-error", id: generated + "-error", role: "alert", children: error })), _jsx("span", { className: "cr-sr-only", role: "status", children: labels?.count?.(tags.length) ?? (tags.length === 1 ? "1 tag" : tags.length + " tags") })] }));
+                tags.map((tag) => (_jsx("input", { type: "hidden", name: name, form: form, disabled: disabled, value: tag }, tag))), description && (_jsx("span", { className: "cr-description", id: generated + "-help", children: description })), !error && _jsx(Field.Error, { className: "cr-error" }), error && (_jsx("span", { className: "cr-error", id: generated + "-error", role: "alert", children: error })), _jsx("span", { className: "cr-sr-only", role: "status", children: labels?.count?.(tags.length) ?? (tags.length === 1 ? "1 tag" : tags.length + " tags") })] }, revision));
 }
