@@ -104,6 +104,10 @@
   position: relative;
   isolation: isolate;
 }
+/* Reserve the checkmark's space even on the widest unchecked choice. */
+.cr-selected:not([data-checked], [data-selected]) {
+  visibility: hidden;
+}
 .cr-selected::before {
   inset: -14%;
   mask-image: var(--cr-scrawl-square);

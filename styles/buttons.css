@@ -81,6 +81,18 @@
   font-size: 1.28em;
   translate: 0 -0.07em;
 }
+/* Keep the label in layout and in the accessible name while the spinner covers it. */
+.cr-button[aria-busy="true"]:has(> .cr-spin) {
+  color: transparent;
+  forced-color-adjust: none;
+}
+.cr-button[aria-busy="true"]:has(> .cr-spin) > :not(.cr-spin) {
+  opacity: 0;
+}
+.cr-button[aria-busy="true"] > .cr-spin {
+  position: absolute;
+  color: var(--cr-ink);
+}
 .cr-icon-button[data-size] {
   padding: 0;
   inline-size: var(--cr-height);

@@ -53,6 +53,93 @@ test("nonmodal dialogs and drawers leave the page interactive", async ({ page })
   }
 });
 
+test("a loading spinner keeps the button and its neighbors in place", async ({ page }) => {
+  await page.goto(url + "#motion");
+  const save = page.getByRole("button", { name: "Save" });
+  await expect(save).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const layout = () =>
+    page
+      .locator(".cr-group > button")
+      .evaluateAll((buttons: HTMLButtonElement[]) =>
+        buttons.map((button) => [
+          button.offsetLeft,
+          button.offsetTop,
+          button.offsetWidth,
+          button.offsetHeight,
+        ]),
+      );
+  const before = await layout();
+  await save.press("Enter");
+  await expect(save).toBeDisabled();
+  await expect(save.locator(".cr-spin")).toBeVisible();
+  expect(await layout()).toEqual(before);
+});
+
+for (const [trigger, popup, item] of [
+  ["Playback", "menu", "menuitemcheckbox"],
+  ["Tracks", "listbox", "option"],
+] as const) {
+  test(`a checkmark doesn't resize an open ${popup}`, async ({ page }) => {
+    await page.goto(url + "#motion");
+    await page
+      .getByRole(popup === "menu" ? "button" : "combobox", { name: trigger })
+      .press("Enter");
+    const panel = page.getByRole(popup);
+    const choice = page.getByRole(item);
+    await expect(panel).toHaveCSS("opacity", "1");
+    await page.evaluate(() => document.fonts.ready);
+    const size = () => panel.evaluate((el: HTMLElement) => [el.offsetWidth, el.offsetHeight]);
+    const before = await size();
+    await choice.click();
+    await expect(choice.locator(".cr-selected")).toBeVisible();
+    expect(await size()).toEqual(before);
+    await choice.click();
+    await expect(choice.locator(".cr-selected")).toBeHidden();
+    expect(await size()).toEqual(before);
+  });
+}
+
+for (const { query, closing, before, after } of [
+  {
+    query: "",
+    closing: "Take 3",
+    before: ["Take 4", "Take 3", "Take 2"],
+    after: ["Take 4", "Take 2", "Take 1"],
+  },
+  { query: "?single", closing: "Take 4", before: ["Take 4"], after: ["Take 3"] },
+]) {
+  test(`a closing toast reserves its row until it leaves (limit ${before.length})`, async ({
+    page,
+  }) => {
+    await page.goto(url + query + "#queue");
+    // Hold the exit open so the assertion doesn't race a 140ms transition on CI.
+    await page.addStyleTag({
+      content: ".cr-toast[data-ending-style] { transition-duration: 30s; }",
+    });
+    const add = page.getByRole("button", { name: "Queue a take" });
+    for (let i = 0; i < 4; i++) await add.click();
+    const stack = page.locator(".cr-toasts");
+    const visible = stack.locator(".cr-toast:visible .cr-label");
+    const outgoing = stack.locator(".cr-toast").filter({ hasText: closing });
+    const queued = stack.locator(".cr-toast").filter({ hasText: after.at(-1) });
+    await expect(visible).toHaveText(before);
+    await expect(outgoing).toHaveCSS("opacity", "1");
+    const height = await stack.evaluate((el) => el.clientHeight);
+
+    await outgoing.getByRole("button", { name: "Dismiss" }).click();
+    await expect(outgoing).toHaveAttribute("data-ending-style", "");
+    expect(await stack.evaluate((el) => el.clientHeight)).toBe(height);
+    expect(await visible.allTextContents()).toEqual(before);
+    await expect(queued).toHaveJSProperty("inert", true);
+
+    await outgoing.evaluate((el) => el.getAnimations().forEach((animation) => animation.finish()));
+    await expect(outgoing).not.toBeAttached();
+    await expect(visible).toHaveText(after);
+    await expect(queued).toHaveJSProperty("inert", false);
+  });
+}
+
 test("a stack of notifications stays reachable at large text sizes", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 390 });
   await page.emulateMedia({ reducedMotion: "reduce" });

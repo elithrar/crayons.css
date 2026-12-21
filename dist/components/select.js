@@ -17,7 +17,7 @@ function Popup({ color, className, container, positionerProps, width = "anchor",
     return (_jsx(Scope, { color: color, children: _jsx(Base.Portal, { container: container, children: _jsx(Base.Positioner, { className: "cr-positioner", alignItemWithTrigger: false, sideOffset: 6, align: "start", ...positionerProps, children: _jsx(Base.Popup, { className: part("cr cr-popup cr-listbox", className), "data-crayon": useCrayon(color), "data-width": width, ...props, children: _jsx(Base.List, { className: "cr-options", children: children }) }) }) }) }));
 }
 function Item({ children, ...props }) {
-    return (_jsxs(Base.Item, { ...props, children: [_jsx(Base.ItemText, { children: children }), _jsx(Base.ItemIndicator, { className: "cr-selected", children: _jsx(Icon, { name: "check" }) })] }));
+    return (_jsxs(Base.Item, { ...props, children: [_jsx(Base.ItemText, { children: children }), _jsx(Base.ItemIndicator, { keepMounted: true, className: "cr-selected", children: _jsx(Icon, { name: "check" }) })] }));
 }
 function GroupLabel(props) {
     return _jsx(Base.GroupLabel, { ...props, className: part("cr-group-label", props.className) });

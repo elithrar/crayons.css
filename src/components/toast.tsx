@@ -10,16 +10,17 @@ export type ToastProviderProps = Base.Provider.Props &
     closeLabel?: string;
   };
 
-function Viewport({ closeLabel }: { closeLabel: string }) {
+function Viewport({ closeLabel, limit }: { closeLabel: string; limit: number }) {
   const { toasts } = Base.useToastManager();
   const color = useCrayon();
   return (
     <Base.Portal>
       <Base.Viewport className="cr cr-toasts">
-        {toasts.map((toast) => (
+        {/* Base UI frees a slot on close. In a flex stack the row stays until the fade ends. */}
+        {toasts.map((toast, index) => (
           <Base.Root
             key={toast.id}
-            toast={toast}
+            toast={index >= limit && !toast.limited ? { ...toast, limited: true } : toast}
             data-crayon={color}
             className="cr cr-popup cr-toast"
           >
@@ -40,12 +41,18 @@ function Viewport({ closeLabel }: { closeLabel: string }) {
   );
 }
 
-function Provider({ color, closeLabel = "Dismiss", children, ...props }: ToastProviderProps) {
+function Provider({
+  color,
+  closeLabel = "Dismiss",
+  limit = 3,
+  children,
+  ...props
+}: ToastProviderProps) {
   return (
     <Scope color={color}>
-      <Base.Provider {...props}>
+      <Base.Provider {...props} limit={limit}>
         {children}
-        <Viewport closeLabel={closeLabel} />
+        <Viewport closeLabel={closeLabel} limit={limit} />
       </Base.Provider>
     </Scope>
   );

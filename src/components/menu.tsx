@@ -68,7 +68,7 @@ function CheckboxItem({ children, ...props }: ComponentPropsWithRef<typeof Base.
   return (
     <Base.CheckboxItem closeOnClick={false} {...props}>
       {children}
-      <Base.CheckboxItemIndicator className="cr-selected">
+      <Base.CheckboxItemIndicator keepMounted className="cr-selected">
         <Icon name="check" />
       </Base.CheckboxItemIndicator>
     </Base.CheckboxItem>
@@ -79,7 +79,7 @@ function RadioItem({ children, ...props }: ComponentPropsWithRef<typeof Base.Rad
   return (
     <Base.RadioItem {...props}>
       {children}
-      <Base.RadioItemIndicator className="cr-selected">
+      <Base.RadioItemIndicator keepMounted className="cr-selected">
         <Icon name="check" />
       </Base.RadioItemIndicator>
     </Base.RadioItem>
