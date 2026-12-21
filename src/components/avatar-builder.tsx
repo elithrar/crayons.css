@@ -12,6 +12,7 @@ import {
   optionsFor,
   shuffled,
   type AvatarDesign,
+  type ResolvedDesign,
   type Trait,
 } from "../avatar/design.js";
 import { download } from "../avatar/download.js";
@@ -47,7 +48,7 @@ export type AvatarBuilderProps = Painted<
 const panels = {
   Face: ["face", "skinTone", "cheeks"],
   Hair: ["hair", "hairColor", "beard"],
-  Features: ["eyes", "nose", "mouth"],
+  Features: ["eyes", "brows", "nose", "mouth"],
   Extras: ["glasses", "shirt", "background"],
 } as const;
 
@@ -59,6 +60,7 @@ const labels = {
   hairColor: "Hair color",
   beard: "Facial hair",
   eyes: "Eyes",
+  brows: "Eyebrows",
   nose: "Nose",
   mouth: "Mouth",
   glasses: "Glasses",
@@ -73,23 +75,25 @@ function Options<K extends Trait>({
   disabled,
 }: {
   trait: K;
-  design: AvatarDesign;
-  change: (next: AvatarDesign) => void;
+  design: ResolvedDesign;
+  change: (next: ResolvedDesign) => void;
   disabled?: boolean;
 }) {
   const { skinTone, hairColor } = design;
+  const eyes = trait === "brows" ? design.eyes : initial.eyes;
   const options = useMemo(
     () =>
       optionsFor(trait).map((value) => {
-        const sample = { ...initial, skinTone, hairColor, [trait]: value };
+        const sample = { ...initial, skinTone, hairColor, eyes, [trait]: value };
+        const color = swatch(trait, sample);
         return {
           value,
           title: optionLabel(trait, value),
-          color: swatch(trait, sample),
-          src: thumbnail(trait, sample),
+          color,
+          src: color ? undefined : thumbnail(trait, sample),
         };
       }),
-    [trait, skinTone, hairColor],
+    [trait, skinTone, hairColor, eyes],
   );
   return (
     <div className="cr-av-trait">
@@ -97,7 +101,7 @@ function Options<K extends Trait>({
         <span>{labels[trait]}</span>
         <span>{optionLabel(trait, design[trait])}</span>
       </div>
-      <RadioGroup<AvatarDesign[K]>
+      <RadioGroup<ResolvedDesign[K]>
         className="cr cr-av-choices"
         data-trait={trait}
         aria-label={labels[trait]}
@@ -128,9 +132,9 @@ function Options<K extends Trait>({
   );
 }
 
-type History = { past: AvatarDesign[]; present: AvatarDesign; future: AvatarDesign[] };
+type History = { past: ResolvedDesign[]; present: ResolvedDesign; future: ResolvedDesign[] };
 
-function start(present: AvatarDesign): History {
+function start(present: ResolvedDesign): History {
   return { past: [], present, future: [] };
 }
 
@@ -164,7 +168,7 @@ function Editor({
     onValueChange?.({ ...next.present });
   }
 
-  function change(next: AvatarDesign) {
+  function change(next: ResolvedDesign) {
     commit({ past: [...past.slice(-29), present], present: next, future: [] });
   }
 

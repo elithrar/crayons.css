@@ -18,7 +18,7 @@ import { Tabs } from "./tabs.js";
 const panels = {
     Face: ["face", "skinTone", "cheeks"],
     Hair: ["hair", "hairColor", "beard"],
-    Features: ["eyes", "nose", "mouth"],
+    Features: ["eyes", "brows", "nose", "mouth"],
     Extras: ["glasses", "shirt", "background"],
 };
 const labels = {
@@ -29,6 +29,7 @@ const labels = {
     hairColor: "Hair color",
     beard: "Facial hair",
     eyes: "Eyes",
+    brows: "Eyebrows",
     nose: "Nose",
     mouth: "Mouth",
     glasses: "Glasses",
@@ -37,15 +38,17 @@ const labels = {
 };
 function Options({ trait, design, change, disabled, }) {
     const { skinTone, hairColor } = design;
+    const eyes = trait === "brows" ? design.eyes : initial.eyes;
     const options = useMemo(() => optionsFor(trait).map((value) => {
-        const sample = { ...initial, skinTone, hairColor, [trait]: value };
+        const sample = { ...initial, skinTone, hairColor, eyes, [trait]: value };
+        const color = swatch(trait, sample);
         return {
             value,
             title: optionLabel(trait, value),
-            color: swatch(trait, sample),
-            src: thumbnail(trait, sample),
+            color,
+            src: color ? undefined : thumbnail(trait, sample),
         };
-    }), [trait, skinTone, hairColor]);
+    }), [trait, skinTone, hairColor, eyes]);
     return (_jsxs("div", { className: "cr-av-trait", children: [_jsxs("div", { className: "cr-av-label", "aria-hidden": "true", children: [_jsx("span", { children: labels[trait] }), _jsx("span", { children: optionLabel(trait, design[trait]) })] }), _jsx(RadioGroup, { className: "cr cr-av-choices", "data-trait": trait, "aria-label": labels[trait], value: design[trait], disabled: disabled, onValueChange: (value) => change({ ...design, [trait]: value }), children: options.map(({ value, title, src, color }) => (_jsxs(Radio.Root, { value: value, className: "cr cr-av-option", "aria-label": title, title: title, children: [color ? (_jsx("span", { className: "cr-av-swatch", style: { color } })) : (_jsx("img", { draggable: false, src: src, alt: "" })), _jsx(Radio.Indicator, { className: "cr-av-tick", children: _jsx(Icon, { name: "check" }) })] }, value))) })] }));
 }
 function start(present) {

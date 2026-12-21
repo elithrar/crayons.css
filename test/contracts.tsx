@@ -84,6 +84,15 @@ const input = createRef<HTMLInputElement>();
   ref={createRef<HTMLDivElement>()}
 />;
 <AvatarPortrait alt="Sal" value={{ glasses: "round", hairColor: "blue" }} />;
+// A complete portrait saved before the eyebrow picker is still an AvatarDesign.
+declare const savedPortrait: Omit<AvatarDesign, "brows">;
+const restored: AvatarDesign = savedPortrait;
+<AvatarPortrait alt="Pat" value={{ ...restored, face: "chiseled", brows: "angled" }} />;
+<AvatarBuilder
+  defaultValue={{ hair: "sideBraid", beard: "walrus", mouth: "braces", shirt: "floral" }}
+/>;
+// @ts-expect-error Eyes and eyebrows are independent choices.
+<AvatarBuilder value={{ brows: "wink" }} />;
 // @ts-expect-error Only known haircuts have artwork.
 <AvatarBuilder value={{ hair: "unlisted" }} />;
 // @ts-expect-error A portrait needs an alt, even when it's decorative.

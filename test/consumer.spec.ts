@@ -25,6 +25,10 @@ test("controlled and uncontrolled avatar editors remain independent inside a for
   const preview = profile.getByRole("img", { name: "Avatar preview" });
   await profile.getByRole("radio", { name: "Heart" }).click();
   await expect(preview).toHaveAccessibleDescription(/Heart.*Buzz cut/);
+  await profile.getByRole("tab", { name: "Features" }).click();
+  await profile.getByRole("radio", { name: "One raised" }).click();
+  await expect(preview).toHaveAccessibleDescription(/Eyebrows – One raised/);
+  await profile.getByRole("tab", { name: "Face" }).click();
   await expect(saved).toHaveAttribute(
     "src",
     await preview.evaluate((el: HTMLImageElement) => el.src),
@@ -40,6 +44,7 @@ test("controlled and uncontrolled avatar editors remain independent inside a for
   await expect(profile.getByRole("radio", { name: "Heart" })).toBeChecked();
   await page.getByRole("button", { name: "Load another profile" }).click();
   await expect(profile.getByRole("radio", { name: "Angular" })).toBeChecked();
+  await expect(preview).toHaveAccessibleDescription(/Eyebrows – Natural/);
   await expect(profile.getByRole("button", { name: "Undo" })).toBeDisabled();
   await page.getByRole("button", { name: "Lock guest" }).click();
   await expect(guest.getByRole("button", { name: "Shuffle" })).toBeDisabled();

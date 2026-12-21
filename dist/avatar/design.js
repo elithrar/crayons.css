@@ -7,6 +7,9 @@ export const choices = {
         heart: "Heart",
         wide: "Wide",
         angular: "Angular",
+        chiseled: "Chiseled",
+        oblong: "Oblong",
+        broad: "Broad jaw",
     },
     skinTone: {
         porcelain: "Porcelain",
@@ -41,6 +44,18 @@ export const choices = {
         braids: "Braids",
         locs: "Locs",
         mohawk: "Mohawk",
+        pixie: "Pixie cut",
+        curtains: "Curtains",
+        ponytail: "High ponytail",
+        pigtails: "Pigtails",
+        topknot: "Top knot",
+        cornrows: "Cornrows",
+        puffs: "Puffs",
+        mullet: "Mullet",
+        long: "Long and straight",
+        undercut: "Undercut",
+        flatTop: "Flat top",
+        sideBraid: "Side braid",
     },
     hairColor: {
         black: "Black",
@@ -61,6 +76,10 @@ export const choices = {
         goatee: "Goatee",
         full: "Full beard",
         handlebar: "Handlebar",
+        chops: "Mutton chops",
+        walrus: "Walrus",
+        soulPatch: "Soul patch",
+        pointed: "Pointed beard",
     },
     eyes: {
         bright: "Bright",
@@ -69,6 +88,14 @@ export const choices = {
         happy: "Happy",
         sleepy: "Sleepy",
         lashes: "Lashes",
+    },
+    brows: {
+        natural: "Natural",
+        straight: "Straight",
+        angled: "Angled",
+        bold: "Bold",
+        arched: "Arched",
+        raised: "One raised",
     },
     nose: {
         button: "Button",
@@ -85,6 +112,12 @@ export const choices = {
         tongue: "Tongue out",
         surprised: "Surprised",
         frown: "Frown",
+        gap: "Gap tooth",
+        kiss: "Kiss",
+        squiggle: "Squiggle",
+        braces: "Braces",
+        fangs: "Fangs",
+        cat: "Cat smile",
     },
     glasses: {
         none: "None",
@@ -101,6 +134,12 @@ export const choices = {
         hoodie: "Hoodie",
         collar: "Collar",
         scarf: "Scarf",
+        bowTie: "Bow tie",
+        varsity: "Varsity jacket",
+        sailor: "Sailor",
+        floral: "Flower shirt",
+        biker: "Biker jacket",
+        puffer: "Puffer jacket",
     },
     background: {
         paper: "Paper",
@@ -123,6 +162,7 @@ export const initial = {
     hairColor: "espresso",
     beard: "none",
     eyes: "bright",
+    brows: "natural",
     nose: "button",
     mouth: "grin",
     glasses: "none",
@@ -161,6 +201,6 @@ export function shuffled() {
     return result;
 }
 export function optionsFor(key) {
-    // AvatarDesign maps this same key to the literal keys of its choice record.
+    // ResolvedDesign maps this same key to the literal keys of its choice record.
     return Object.keys(choices[key]);
 }

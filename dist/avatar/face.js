@@ -1,12 +1,15 @@
 import { colorIn, fill, group, ink, line, oval, paper, red, star } from "./ink.js";
-// All six silhouettes meet the ears at the same two points.
+// All silhouettes meet the ears at the same two points.
 export const faces = {
     round: "M94 216C81 137 127 83 201 82C279 81 316 138 306 216C306 276 258 318 199 317C140 318 91 273 94 216Z",
     oval: "M94 216C92 129 135 76 201 76C273 73 310 132 306 216C299 282 258 328 197 329C143 328 101 282 94 216Z",
-    square: "M94 216C85 105 103 85 198 84C298 80 312 112 306 216L304 270Q301 318 259 319L143 317Q98 315 96 270Z",
+    square: "M94 216C85 120 117 82 199 81C280 79 316 122 306 216L301 255Q298 279 278 293L254 309Q241 317 222 317L176 316Q159 316 145 307L120 291Q101 279 98 254Z",
     heart: "M94 216C63 121 127 58 201 97C278 54 339 134 306 216Q293 267 218 317Q199 333 177 316Q109 274 94 216Z",
     wide: "M94 216C82 131 129 96 203 95C277 92 317 142 306 216C340 287 266 306 201 307C124 310 63 281 94 216Z",
     angular: "M94 216L97 155Q108 78 199 80Q285 76 300 145L306 216L288 275L227 321Q217 328 181 325L112 273Z",
+    chiseled: "M94 216C86 132 126 83 201 82C276 81 314 131 306 216Q305 230 298 243L292 265Q289 277 276 286L236 314Q225 321 212 321L188 320Q175 320 163 312L125 285Q111 276 108 261L102 242Q95 229 94 216Z",
+    oblong: "M94 216C90 128 118 70 201 71C289 71 309 134 306 216L296 279Q282 336 227 339L169 338Q117 334 103 281Z",
+    broad: "M94 216C89 137 133 88 198 88C273 86 312 142 306 216L309 247Q308 273 287 287Q253 314 218 315L184 315Q148 314 111 286Q90 270 91 247Z",
 };
 export function head(face, tone) {
     const ear = colorIn("M99 204C75 173 53 202 67 231Q78 253 100 240Z", tone.base, 5, "-2 1") +
@@ -18,13 +21,12 @@ export function head(face, tone) {
         line("M275 146Q290 161 290 186", 8, paper, 0.26) +
         line("M85 196L72 209M74 203L61 219M63 229L76 217M319 190L302 205M332 198L321 206", 4, tone.base, 0.65));
 }
-export function eyes(style, dark, hairColor = ink) {
-    const brow = dark ? "#160f19" : ink;
+export function eyes(style, dark) {
     const shine = oval(153, 203, 3, 3.8, paper);
     const eye = (dark ? oval(156, 208, 14, 18, paper, 0.91) : "") + oval(156, 208, 10, 14.5) + shine;
     const lashes = line("M145 206L136 198M149 199L143 188M155 196L154 187", 4);
     function lid(d) {
-        return (dark ? line(d, 10, "#ed9f76", 0.7) : "") + line(d, 6, brow);
+        return (dark ? line(d, 10, "#ed9f76", 0.7) : "") + line(d, 6, dark ? "#160f19" : ink);
     }
     const crescent = lid("M139 214Q153 187 171 210");
     const left = {
@@ -36,14 +38,23 @@ export function eyes(style, dark, hairColor = ink) {
         lashes: eye + lashes,
     }[style];
     const right = style === "wink" ? lid("M144 202L165 208L146 216") : left;
-    const brows = style === "sleepy"
-        ? "M142 185L166 191M231 189L255 183"
-        : "M137 185Q150 175 164 180M233 179Q247 170 259 180";
-    return ((dark ? line(brows, 10, "#ed9f76", 0.45) : "") +
-        line(brows, 7.5, brow) +
-        line(brows, 3.4, hairColor, 0.82) +
-        left +
-        group("translate(400 -2) scale(-1 1)", right));
+    return left + group("translate(400 -2) scale(-1 1)", right);
+}
+const browStrokes = {
+    natural: ["M137 185Q150 175 164 180M233 179Q247 170 259 180", 7.5, 3.4],
+    sleepy: ["M142 185L166 191M231 189L255 183", 7.5, 3.4],
+    straight: ["M132 180L173 181M227 179L268 177", 9, 5],
+    angled: ["M131 177L145 171L174 183M226 182L254 169L268 174", 10, 6],
+    bold: ["M132 182Q144 172 171 180M229 178Q254 170 268 179", 15, 10],
+    arched: ["M133 183Q147 155 174 179M228 177Q252 154 266 181", 6.5, 3],
+    raised: ["M133 176Q148 159 170 172M229 184L250 178L266 183", 8.5, 4.5],
+};
+export function eyebrows(style, expression, dark, hairColor) {
+    const brow = style ?? "natural";
+    const [path, width, pigment] = browStrokes[brow === "natural" && expression === "sleepy" ? "sleepy" : brow];
+    return ((dark ? line(path, width + 2.5, "#ed9f76", 0.45) : "") +
+        line(path, width, dark ? "#160f19" : ink) +
+        line(path, pigment, hairColor, 0.82));
 }
 export function cheeks(style, dark) {
     const blush = oval(136, 236, 22, 12, "#ff5b64", 0.72) +
@@ -84,24 +95,61 @@ export function nose(style, tone) {
     return fill(shadow, tone.shade, 0.92) + line(contour, 4.2);
 }
 export function mouth(style, dark) {
-    const grin = "M168 260Q201 267 233 256Q228 286 201 286Q178 286 168 260Z";
     function lip(d) {
         return (dark ? line(d, 10, "#ee9074", 0.82) : "") + line(d, 5.5, dark ? "#150e17" : ink);
     }
-    return {
-        grin: fill(grin, ink) +
-            fill("M184 279Q198 269 213 280Q200 290 184 279", red) +
-            fill("M169 260Q199 267 232 256L225 267Q202 276 176 269Z", paper) +
-            line(grin, 4.8),
-        smile: lip("M171 262Q199 292 229 259M167 266L175 259"),
-        smirk: lip("M181 273Q214 279 220 264L225 266"),
-        tongue: fill("M176 261Q200 269 224 258Q225 282 201 282Q184 281 176 261", ink) +
-            colorIn("M192 274Q205 268 218 272Q218 292 204 292Q192 291 192 274Z", red, 4, "0 0") +
-            line("M205 272V281", 3.5) +
-            line("M174 260Q201 271 226 257", 5),
-        surprised: oval(200, 272, 13, 14) + line("M194 279L202 278", 4, red),
-        frown: lip("M179 278Q201 254 224 276"),
-    }[style];
+    switch (style) {
+        case "grin": {
+            const grin = "M168 260Q201 267 233 256Q228 286 201 286Q178 286 168 260Z";
+            return (fill(grin, ink) +
+                fill("M184 279Q198 269 213 280Q200 290 184 279", red) +
+                fill("M169 260Q199 267 232 256L225 267Q202 276 176 269Z", paper) +
+                line(grin, 4.8));
+        }
+        case "smile":
+            return lip("M171 262Q199 292 229 259M167 266L175 259");
+        case "smirk":
+            return lip("M181 273Q214 279 220 264L225 266");
+        case "tongue":
+            return (fill("M176 261Q200 269 224 258Q225 282 201 282Q184 281 176 261", ink) +
+                colorIn("M192 274Q205 268 218 272Q218 292 204 292Q192 291 192 274Z", red, 4, "0 0") +
+                line("M205 272V281", 3.5) +
+                line("M174 260Q201 271 226 257", 5));
+        case "surprised":
+            return oval(200, 272, 13, 14) + line("M194 279L202 278", 4, red);
+        case "frown":
+            return lip("M179 278Q201 254 224 276");
+        case "gap": {
+            const teeth = "M168 262Q194 269 232 260Q229 284 202 286Q175 288 168 262Z";
+            return (fill(teeth, paper) +
+                fill("M189 264L202 263L201 278L190 279Z", ink) +
+                line("M180 264L182 273M217 263L215 272", 2.6) +
+                line(teeth, 5));
+        }
+        case "kiss":
+            return (colorIn("M176 270Q191 253 200 264Q211 251 226 269Q215 287 201 286Q187 286 176 270Z", red, 4, "1 1") +
+                line("M176 270L193 270Q200 277 207 270L225 269", 3.5) +
+                line("M194 279L201 280", 3, paper));
+        case "squiggle":
+            return lip("M169 272Q176 256 187 272Q195 285 204 270Q213 257 220 270Q225 279 233 268");
+        case "braces": {
+            const teeth = "M169 280Q160 257 181 260L221 259Q238 261 231 280Q212 286 169 280Z";
+            return (fill(teeth, paper) +
+                line("M181 261L183 281M199 262L199 281M217 260L215 282", 2.5, ink, 0.72) +
+                line("M169 269Q197 274 232 268", 3.5) +
+                line("M175 267V273M191 268V275M207 267V274M224 266V272", 7, "#467cf3") +
+                line(teeth, 4.5));
+        }
+        case "fangs": {
+            const smile = "M167 261Q197 269 233 260Q227 288 201 288Q176 289 167 261Z";
+            return (fill(smile, ink) +
+                fill("M174 262L190 264L183 279ZM210 264L227 261L217 279Z", paper) +
+                fill("M186 284Q198 271 214 284Q204 290 186 284", red) +
+                line(smile, 4.8));
+        }
+        case "cat":
+            return lip("M170 264C171 282 193 285 200 266C204 283 227 282 231 263");
+    }
 }
 export function glasses(style) {
     if (style === "none")
