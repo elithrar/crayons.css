@@ -115,8 +115,13 @@ export function AudioPlayer({
     const element = audio.current;
     if (!element) return;
     pendingSkip.current = null;
-    if (element.paused) void play(element);
-    else element.pause();
+    if (element.paused) {
+      void play(element);
+    } else {
+      element.pause();
+      // Home or Page Up can arrive before the queued timeupdate from pause().
+      setPosition(element.currentTime);
+    }
   }
 
   function skip(callback: () => void) {

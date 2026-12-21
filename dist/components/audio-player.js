@@ -71,10 +71,14 @@ export function AudioPlayer({ src, title, artist, labels = {}, captions, color, 
         if (!element)
             return;
         pendingSkip.current = null;
-        if (element.paused)
+        if (element.paused) {
             void play(element);
-        else
+        }
+        else {
             element.pause();
+            // Home or Page Up can arrive before the queued timeupdate from pause().
+            setPosition(element.currentTime);
+        }
     }
     function skip(callback) {
         // A second skip can arrive before the first track's queued play event.

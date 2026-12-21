@@ -48,6 +48,27 @@ test("play, pause, seek, volume and skip use real audio and keep the mix", async
   await expect(main.getByRole("button", { name: "Play", exact: true })).toBeVisible();
 });
 
+test("Home works when pausing before the first timeupdate reaches the slider", async ({ page }) => {
+  const main = await visit(page, "player");
+  const audio = main.locator("audio");
+  const seek = main.getByRole("slider", { name: "Seek" });
+  const time = () => audio.evaluate((track: HTMLAudioElement) => track.currentTime);
+  await expect(seek).toBeEnabled();
+  // Keep the real media clock running but hold back its queued notifications.
+  await audio.evaluate((track: HTMLAudioElement) => {
+    track.muted = true;
+    track.addEventListener("timeupdate", (event) => event.stopImmediatePropagation(), true);
+  });
+  await main.getByRole("button", { name: "Play", exact: true }).click();
+  await expect.poll(time).toBeGreaterThan(0.1);
+  await expect(seek).toHaveAttribute("aria-valuenow", "0");
+  await main.getByRole("button", { name: "Pause", exact: true }).click();
+  await seek.press("Home");
+  await expect.poll(time).toBeCloseTo(0, 1);
+  await seek.press("PageUp");
+  await expect.poll(time).toBeCloseTo(5, 1);
+});
+
 test("changing the visible title and ink level updates the live examples", async ({ page }) => {
   const main = await visit(page);
   await main.getByRole("textbox", { name: "Track title" }).fill("Felt Tips");
