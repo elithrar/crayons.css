@@ -30,6 +30,7 @@ import {
 } from "crayons.css";
 import "crayons.css/styles.css";
 import { song } from "../../docs/radio.js";
+import Portraits from "./avatar.js";
 import ExtraFields from "./extra-fields.js";
 import Calendar from "./date-picker.js";
 import Navigation from "./sidebar.js";
@@ -224,6 +225,8 @@ function Queue() {
 
 function Example() {
   switch (location.hash) {
+    case "#portraits":
+      return <Portraits />;
     case "#extra-fields":
       return <ExtraFields />;
     case "#date-picker":

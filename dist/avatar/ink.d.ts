@@ -1,0 +1,21 @@
+import type { AvatarDesign } from "./design.js";
+export declare const ink = "#191f30";
+export declare const paper = "#fffaf0";
+export declare const red = "#fa4360";
+export declare const blue = "#2665e7";
+export declare const yellow = "#ffda34";
+export type Paint = {
+    base: string;
+    shade: string;
+};
+export declare const skin: Record<AvatarDesign["skinTone"], Paint>;
+export declare function darkSkin(tone: AvatarDesign["skinTone"]): tone is "brown" | "deep" | "umber";
+export declare const hair: Record<AvatarDesign["hairColor"], Paint>;
+export declare const sky: Record<AvatarDesign["background"], string>;
+export declare const texture: string;
+export declare function line(d: string, width?: number, color?: string, opacity?: number): string;
+export declare function fill(d: string, color: string, opacity?: number): string;
+export declare function oval(cx: number, cy: number, rx: number, ry: number, color?: string, opacity?: number): string;
+export declare function group(transform: string, parts: string): string;
+export declare function colorIn(d: string, color: string, width?: number, shift?: string): string;
+export declare function star(x: number, y: number, size: number, color?: string): string;

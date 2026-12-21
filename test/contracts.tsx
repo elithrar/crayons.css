@@ -2,6 +2,9 @@ import { createRef } from "react";
 import {
   AudioPlayer,
   Autocomplete,
+  AvatarBuilder,
+  AvatarPortrait,
+  type AvatarDesign,
   CommandPalette,
   ClipboardText,
   Collapsible,
@@ -71,6 +74,22 @@ const input = createRef<HTMLInputElement>();
     },
   }}
 />;
+<AvatarBuilder
+  defaultValue={{ hair: "locs", beard: "stubble", cheeks: "stars", skinTone: "sienna" }}
+  onValueChange={(design) => check<Equal<typeof design, AvatarDesign>>()}
+  onExportError={(error, format) => {
+    check<Equal<typeof error, unknown>>();
+    check<Equal<typeof format, "png" | "svg">>();
+  }}
+  ref={createRef<HTMLDivElement>()}
+/>;
+<AvatarPortrait alt="Sal" value={{ glasses: "round", hairColor: "blue" }} />;
+// @ts-expect-error Only known haircuts have artwork.
+<AvatarBuilder value={{ hair: "unlisted" }} />;
+// @ts-expect-error A portrait needs an alt, even when it's decorative.
+<AvatarPortrait value={{ eyes: "wink" }} />;
+// @ts-expect-error Custom markup and arbitrary colors cannot enter the exported drawing.
+<AvatarPortrait alt="Sam" value={{ skinTone: "#ffee55" }} />;
 <Input ref={input} name="track" />;
 <Textarea ref={createRef<HTMLTextAreaElement>()} rows={5} />;
 <IconButton icon="help" aria-labelledby="help-heading" />;

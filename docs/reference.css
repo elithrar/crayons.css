@@ -144,6 +144,9 @@
   > div {
   width: 100%;
 }
+.ref-demo[data-component="AvatarBuilder"] {
+  width: 100%;
+}
 .ref-demo[data-component="Grid"],
 .ref-demo[data-component="CodeBlock"] {
   width: min(100%, 34rem);

@@ -1,5 +1,7 @@
 import {
   Avatar,
+  AvatarBuilder,
+  AvatarPortrait,
   Badge,
   Card,
   Heading,
@@ -76,6 +78,30 @@ export default function Content() {
             </tr>
           </tbody>
         </Table>
+      </section>
+      <section>
+        <h2>Band photos</h2>
+        <div className="example-row">
+          <AvatarPortrait
+            alt="Maxine"
+            size={88}
+            value={{ hair: "mohawk", hairColor: "pink", shirt: "tee", background: "blue" }}
+          />
+          <AvatarPortrait
+            alt="Kara"
+            size={88}
+            value={{ skinTone: "umber", hair: "buns", glasses: "round", background: "teal" }}
+          />
+          <AvatarPortrait
+            alt="Lou"
+            size={88}
+            value={{ hair: "quiff", hairColor: "ginger", beard: "full", background: "purple" }}
+          />
+        </div>
+      </section>
+      <section style={{ gridColumn: "1 / -1" }}>
+        <h2>Avatar builder</h2>
+        <AvatarBuilder sketchIn />
       </section>
     </>
   );

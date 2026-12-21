@@ -168,6 +168,15 @@ export default function Gallery({ initialPage = "sampler" }: { initialPage?: Rou
                   </Kbd>
                 </Menu.Item>
                 <Menu.Separator />
+                <Menu.LinkItem
+                  closeOnClick
+                  href={componentHref("AvatarBuilder")}
+                  onClick={follow}
+                  aria-current={route === "AvatarBuilder" ? "page" : undefined}
+                >
+                  Avatar builder
+                  {route === "AvatarBuilder" && <Icon name="check" />}
+                </Menu.LinkItem>
                 {Object.entries(pages).map(([key, { label }]) => (
                   <Menu.LinkItem
                     closeOnClick
