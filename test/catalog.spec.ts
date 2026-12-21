@@ -1,5 +1,19 @@
+import { readFile } from "node:fs/promises";
 import * as library from "crayons.css";
 import { expect, test, visit } from "./browser.js";
+
+test("the install commands match the README and fit a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const main = await visit(page, "install");
+  const readme = await readFile("README.md", "utf8");
+  for (const name of ["npm", "pnpm"]) {
+    const block = main.getByRole("region", { name, exact: true });
+    const command = await block.textContent();
+    expect(command).toContain("github:elithrar/crayons.css#main");
+    expect(readme).toContain(`\n${command}\n`);
+    expect(await block.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
 
 test("search by use, build an import and follow a component to its example", async ({ page }) => {
   await visit(page);
