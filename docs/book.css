@@ -513,6 +513,12 @@ summary:focus-visible {
   font-size: 0.86em;
   overflow-wrap: anywhere;
 }
+.install-command pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.8rem, 4cqi, 0.98rem);
+  padding-inline: min(3cqi, 1rem);
+}
 .install-example {
   display: flex;
   align-items: center;
