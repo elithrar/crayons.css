@@ -8,67 +8,67 @@ export const guides = {
   buttons: {
     label: "Buttons",
     description:
-      "Use a native button for an action and a toggle for a persistent choice. Give every icon button an accessible name.",
+      "The heart and the Favorite button share the same bit of React state. Click one and keep an eye on the other.",
     sample: lazy(() => import("./pages/buttons.js")),
   },
   forms: {
     label: "Fields",
     description:
-      "Field links a control to its label, description and validation error. Select offers fixed choices. Combobox lets you search the list.",
+      "I used a Select for the three audio formats and a Combobox for the instruments so you can type “sax” to find the saxophone.",
     sample: lazy(() => import("./pages/forms.js")),
   },
   controls: {
     label: "Controls",
     description:
-      "Pass a number to a slider for one handle, or an array for a range. Set thumbLabels so each handle has a distinct name.",
+      "The same Slider takes a single number for the playback level or a pair of numbers for the start and end of a loop.",
     sample: lazy(() => import("./pages/controls.js")),
   },
   menus: {
     label: "Menus & popovers",
     description:
-      "Use arrow keys to move through the menu. Escape closes it and returns focus to the trigger. Help opens with a tap or keypress.",
+      "You can get all the way from Songs to the playback speed with the arrow keys. Escape takes you back out, one menu at a time.",
     sample: lazy(() => import("./pages/menus.js")),
   },
   dialogs: {
     label: "Dialogs",
     description:
-      "Group the trigger and popup in a Root. Add a title, description and an explicit close action.",
+      "I’d use a Dialog to rename a track and an AlertDialog to double-check that you really meant to remove it.",
     sample: lazy(() => import("./pages/dialogs.js")),
   },
   feedback: {
     label: "Feedback",
     description:
-      "Progress tracks work toward a goal. Meter shows a reading. Put a Toast.Provider around components that send notifications.",
+      "I use Progress for things that finish, like an upload, and Meter for things that go up and down, like the input level on a mic.",
     sample: lazy(() => import("./pages/feedback.js")),
   },
   navigation: {
     label: "Navigation",
     description:
-      "Group related actions in a toolbar. Use tabs for views and an accordion for sections you can open and close.",
+      "You only have to press Tab once to get past the whole toolbar. If you want to use it, the arrow keys move between buttons.",
     sample: lazy(() => import("./pages/navigation.js")),
   },
   content: {
     label: "Type & layout",
     description:
-      "Paper adds a grainy background. Card adds a crayon frame. Use Highlight on a short phrase to draw attention to it.",
+      "Paper gives you the same grainy background as this page. If you’re wondering how to stick a Card to it, there’s a tape prop.",
     sample: lazy(() => import("./pages/content.js")),
   },
   palette: {
     label: "Colors",
     description:
-      "Give a group one color with Crayons, then override individual controls using the color prop. Menus and dialogs keep the group color when they open.",
+      "You can set a color for your whole app with Crayons and still give the record button its own color prop (presumably red).",
     sample: lazy(() => import("./pages/palette.js")),
   },
   art: {
     label: "Icons & stickers",
     description:
-      "Pick a drawing to resize it and copy the JSX. You can recolor icons, too. Add a label if the drawing conveys meaning.",
+      "Pick an icon or sticker and try resizing it. The JSX you copy includes your changes, right down to the color of the icon.",
     sample: lazy(() => import("./pages/art.js")),
   },
   player: {
     label: "Music player",
     description:
-      "Give AudioPlayer a track URL and a title. Add next and previous callbacks for a playlist. Astro renders the three demo tunes when it builds the gallery.",
+      "All AudioPlayer needs is a URL and a track title. For the playlist here, I’ve hooked up onPrevious and onNext to cycle through an array of three songs.",
     sample: PlayerDemo,
   },
 };

@@ -23,7 +23,8 @@ export default function Content() {
           Draw a <Highlight>little louder</Highlight>
         </Heading>
         <Text>
-          Use <Kbd>Tab</Kbd> to visit the <Link href="#studio">postcard studio</Link> link.
+          You can get to the <Link href="#studio">postcard studio</Link> with <Kbd>Tab</Kbd> and{" "}
+          <Kbd>Enter</Kbd>.
         </Text>
       </section>
       <section>

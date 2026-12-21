@@ -95,7 +95,7 @@ export default function Fields() {
         <h2>Searchable options</h2>
         <Field label="Instrument">
           <Combobox.Root items={instruments}>
-            <Combobox.Input placeholder="Try “piano”" />
+            <Combobox.Input placeholder="Try “sax”" />
             <Combobox.Popup positionerProps={{ role: "region", "aria-label": "Instruments" }}>
               <Combobox.Empty>No matching instruments.</Combobox.Empty>
               <Combobox.List>

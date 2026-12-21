@@ -12,7 +12,10 @@ export const props = {
   AlertDialog: [
     ["Root.open", "Control whether the confirmation is visible."],
     ["Root.onOpenChange", "Update your open state when the dialog closes or opens."],
-    ["Close.onClick", "Run the confirmed action on this button. Leave Cancel without a handler."],
+    [
+      "Close.onClick",
+      "Attach the handler to the confirmation button so Cancel just closes the dialog.",
+    ],
     ["Close.render", "Use a Button with a different color for the destructive action."],
   ],
   AudioPlayer: [
@@ -21,22 +24,25 @@ export const props = {
     ["artist", "A second line for the performer."],
     [
       "onPrevious, onNext",
-      "Each callback adds a skip button. Change src in the callback to switch tracks.",
+      "Each callback adds its own skip button. Switch tracks by updating src in the callback.",
     ],
     ["captions", "Supply a WebVTT track with src, srcLang and an optional label."],
     ["labels", "Translate the controls, time announcement and playback errors."],
   ],
   Autocomplete: [
-    ["Root.items", "Supply strings or objects. Arbitrary text is also allowed."],
+    [
+      "Root.items",
+      "Suggestions can be strings or objects, and you can still type something that isn’t on the list.",
+    ],
     ["Root.itemToStringValue", "Convert each object to the text shown in the input."],
     ["Root.value, Root.onValueChange", "Control the typed string."],
     ["Root.mode", "Choose list, inline, both or none for filtering and completion."],
     ["Root.openOnInputClick", "Open the suggestions when someone clicks the input."],
   ],
   Avatar: [
-    ["name", "The accessible name. The first two words supply the fallback initials."],
-    ["src", "Optional photo URL. Initials appear while it loads or if it fails."],
-    ["size", "Diameter in pixels or a CSS length. Defaults to 3rem."],
+    ["name", "The avatar uses the first two words of this name for the initials."],
+    ["src", "The initials stand in while the photo loads or if the URL doesn’t work."],
+    ["size", "The diameter in pixels or any CSS length (3rem by default)."],
     ["color", "Sets the crayon behind the initials."],
   ],
   Badge: [
@@ -46,26 +52,35 @@ export const props = {
   Banner: [
     ["tone", "Pick info, success, warning or error. A color overrides the tone’s crayon."],
     ["title, children", "Lead with a short title and add details below."],
-    ["icon, action", "Choose a glyph or pass false. Add a link or button for the next step."],
+    [
+      "icon, action",
+      "You can add a link or button with action, or hide the icon with icon={false}.",
+    ],
     [
       "onDismiss",
       "Show a close button and update your own visibility state. Use dismissLabel to localize it.",
     ],
   ],
   Breadcrumbs: [
-    ["children", "Each child becomes one step. Set aria-current to page on the current step."],
-    ["aria-label", "Names this trail. The default is Breadcrumbs."],
+    [
+      "children",
+      'Each child is one step in the trail. Mark the current one with aria-current="page".',
+    ],
+    ["aria-label", "The name of the trail, which defaults to “Breadcrumbs”."],
   ],
   Button: [
-    ["onClick", "Run an action when the button is activated."],
-    ["variant", "Choose solid, outline or ghost. Solid is the default."],
-    ["size", "Choose sm, md or lg. The default is md."],
+    ["onClick", "The usual React click handler, which also works from the keyboard."],
+    ["variant", "solid (the default), outline or ghost."],
+    ["size", "sm, md (the default) or lg."],
     ["color", "Pick a named crayon or inherit the surrounding color."],
     ["loading", "Show a spinner and disable repeated clicks."],
-    ["type", "Defaults to button. Set submit or reset inside a form."],
+    [
+      "type",
+      "Defaults to button so you won’t accidentally submit a form. You can also pass submit or reset.",
+    ],
   ],
   ButtonGroup: [
-    ["children", "Place related buttons together. They wrap when space runs out."],
+    ["children", "The buttons wrap onto another line when they run out of room."],
     ["aria-label", "Name the group so its purpose is clear."],
     ["color", "Set a shared crayon for the buttons inside."],
   ],
@@ -98,7 +113,7 @@ export const props = {
     ["copyButtonProps", "Change the labels, appearance or error handler for the copy button."],
   ],
   CodeBlock: [
-    ["source", "The exact text to display and copy. Markup is shown literally."],
+    ["source", "The code appears exactly as you pass it in, including any HTML tags."],
     ["language", "A short label above the code, such as tsx or sh."],
     [
       "copyButtonProps",
@@ -118,12 +133,18 @@ export const props = {
   ],
   colors: [
     ["colors", "The nine names in the same order as the default ColorPicker."],
-    ["CrayonColor", "The TypeScript union of names in the palette. Use it to type state or props."],
+    [
+      "CrayonColor",
+      "The TypeScript union of all nine color names, handy for typing props or state.",
+    ],
   ],
   Combobox: [
     ["Root.items", "The collection to filter as the user types."],
     ["Root.onValueChange", "Receives the selected value, or an array in multiple mode."],
-    ["Root.multiple", "Allow several choices. Pair Chips with Chip to show removable selections."],
+    [
+      "Root.multiple",
+      "For multiple selections, use Chips and Chip to let people remove individual items.",
+    ],
     ["Input.placeholder", "A hint about what to search for."],
     ["Item.value", "The value selected when the user picks a result."],
   ],
@@ -133,10 +154,7 @@ export const props = {
       "Give each command a unique id and a label. Add an icon, description, keywords or disabled state.",
     ],
     ["onSelect", "Receives the complete command, including your extra fields."],
-    [
-      "trigger",
-      "Supply a button, or control the dialog with open and onOpenChange. Your app owns its shortcuts.",
-    ],
+    ["trigger", "Pass a button, or wire up your own keyboard shortcut with open and onOpenChange."],
     ["filter", "Replace the default all-words search with your own matching function."],
     [
       "title, placeholder, empty, closeLabel",
@@ -144,7 +162,7 @@ export const props = {
     ],
   ],
   CopyButton: [
-    ["iconOnly", "Show a compact copy icon. Its label stays available to assistive technology."],
+    ["iconOnly", "Hide the visible label but keep it available to screen readers."],
     ["text", "The plain text written to the clipboard on click."],
     ["label, copiedLabel", "Button text before and after a successful copy."],
     ["errorLabel", "Text to show if the browser blocks clipboard access."],
@@ -153,7 +171,7 @@ export const props = {
   Crayons: [
     [
       "color",
-      "Set a named crayon for descendants, including menus in portals. A child’s own color takes priority.",
+      "Nested components inherit this color, even in a portal, unless you give them a color of their own.",
     ],
     ["children", "Wrap any part of the tree without adding an HTML element."],
   ],
@@ -161,7 +179,7 @@ export const props = {
     ["label", "Names the date button and calendar."],
     [
       "value, onValueChange",
-      "Use a local date in YYYY-MM-DD form. Clearing sends an empty string.",
+      "You’ll get a local date in YYYY-MM-DD format, or an empty string if you clear it.",
     ],
     ["defaultValue", "The initial date to restore on form reset."],
     ["min, max", "Set inclusive bounds in the same date format."],
@@ -175,7 +193,10 @@ export const props = {
   Dialog: [
     ["Root.open", "Control whether the dialog is visible."],
     ["Root.onOpenChange", "Receives the next open state."],
-    ["Root.modal", "Defaults to true. Use false to keep the rest of the page interactive."],
+    [
+      "Root.modal",
+      "Dialogs are modal by default. Pass false if you want to interact with the rest of the page.",
+    ],
     ["Popup.initialFocus", "Choose which element receives focus when the dialog opens."],
   ],
   DirectionProvider: [
@@ -186,7 +207,7 @@ export const props = {
     ],
   ],
   Drawer: [
-    ["Root.side", "Choose top, right, bottom or left. The default is bottom."],
+    ["Root.side", "The drawer opens from the bottom unless you specify top, right or left."],
     ["Root.open, Root.onOpenChange", "Control the panel from your own state."],
     ["Root.modal", "Set false to keep controls outside the drawer interactive."],
     ["Popup.initialFocus", "Direct focus to a particular control on open."],
@@ -218,7 +239,10 @@ export const props = {
   ],
   Form: [
     ["onFormSubmit", "Receives the named values after validation succeeds."],
-    ["validationMode", "Validate onSubmit, onBlur or onChange. The default is onSubmit."],
+    [
+      "validationMode",
+      "Validation runs onSubmit by default, but you can opt into onBlur or onChange.",
+    ],
     ["errors", "Supply a map of field names to messages from your server."],
     ["onReset", "Handle reset or call preventDefault() to keep the current values."],
   ],
@@ -231,7 +255,7 @@ export const props = {
     ["gap, align", "Choose none, sm, md or lg for spacing. Set align for vertical alignment."],
   ],
   Heading: [
-    ["level", "A number from 1 to 6. Defaults to 2. Match the document hierarchy."],
+    ["level", "Pick the heading level that fits your page, from 1 to 6 (the default is 2)."],
     ["color", "Use a named crayon’s darker accent for the lettering."],
     ["children", "A short heading. Add Highlight for a stripe behind a phrase."],
   ],
@@ -276,11 +300,14 @@ export const props = {
     ["color", "Set a shared crayon for the field and its controls."],
   ],
   Kbd: [
-    ["children", "The name of one key. Use a Kbd for each key in a shortcut."],
+    ["children", "Wrap each key in its own Kbd, e.g. one for Shift and one for Tab."],
     ["title", "Optionally expand an abbreviation such as Esc."],
   ],
   Label: [
-    ["htmlFor", "Use the id of the control. Use Field when you also need validation or hints."],
+    [
+      "htmlFor",
+      "The id of the control you’re labeling. If you need hints or validation, Field wires these up for you.",
+    ],
     ["children", "Supply the text or place the control inside the label."],
   ],
   LayerCard: [
@@ -307,13 +334,16 @@ export const props = {
   ],
   Menu: [
     ["Root.open, Root.onOpenChange", "Control whether the menu is open."],
-    ["Popup.positionerProps", "Choose a preferred side, alignment or offset."],
+    [
+      "Popup.positionerProps",
+      "Where to open the menu relative to the trigger, including side, alignment and offset.",
+    ],
     ["Item.onClick", "Run an action when someone picks the item."],
-    ["CheckboxItem.checked", "Keep a setting on or off. Use onCheckedChange to update it."],
+    ["CheckboxItem.checked", "Pair this with onCheckedChange for settings like Repeat."],
     ["RadioGroup.value", "Pair with onValueChange for one choice among several RadioItems."],
     [
       "RadioItem.closeOnClick",
-      "Close the menu after a selection. Radio items stay open by default.",
+      "By default, selecting a radio item leaves the menu open. Pass true to close it.",
     ],
   ],
   Meter: [
@@ -326,14 +356,14 @@ export const props = {
   NumberField: [
     ["min, max", "Limit the accepted range."],
     ["step", "Amount to add or subtract with each button press."],
-    ["value, onValueChange", "Control a number. The value can be null when the input is empty."],
+    ["value, onValueChange", "The value is a number, or null when the field is empty."],
     ["inputProps", "Pass input-specific attributes such as a placeholder."],
     ["incrementLabel, decrementLabel", "Name the two step buttons in your language."],
   ],
   Pagination: [
     ["page", "The current page, starting at 1."],
-    ["pageCount", "Total number of pages. Set this to zero to hide the navigation."],
-    ["onPageChange", "Receives the requested page number. Update page in response."],
+    ["pageCount", "The total page count, or zero to hide the navigation."],
+    ["onPageChange", "Receives the page number you can pass straight to your state setter."],
     ["getPageLabel", "Return the accessible label for each numbered button."],
     ["previousLabel, nextLabel", "Rename the two arrow buttons."],
   ],
@@ -382,7 +412,7 @@ export const props = {
     ["Root.defaultValue", "Set the initial selection to an Item value."],
     [
       "Root.value, Root.onValueChange",
-      "Control the selection. With multiple enabled, use an array.",
+      "Pass a single value, or an array if you’ve enabled multiple.",
     ],
     ["Root.items", "Map values to labels if the trigger should display a different name."],
     ["Trigger.placeholder", "A prompt for an empty selection."],
@@ -399,17 +429,17 @@ export const props = {
       "showLabel, hideLabel",
       "Translate the reveal button. Its pressed state tells screen readers when the text is visible.",
     ],
-    ["autoComplete", "Provide an autofill hint for your form. The example uses made-up text."],
+    ["autoComplete", "A browser autofill hint, e.g. current-password or new-password."],
   ],
   Separator: [
     ["orientation", "Choose horizontal or vertical. Vertical lines stretch in a flex row."],
-    ["color", "Set the stroke color. Omit it for dark ink."],
+    ["color", "The line defaults to dark ink unless you pick another crayon."],
   ],
   Sidebar: [
     ["Root.label", "Name the navigation and its mobile button."],
     [
       "Root.mobile",
-      "Choose drawer to move navigation into a drawer on small screens. Adjust the breakpoint with mobileQuery.",
+      "Set mobile to drawer for smaller screens and use mobileQuery to choose the breakpoint.",
     ],
     [
       "Group",
@@ -425,7 +455,7 @@ export const props = {
     ["defaultValue", "Pass one number for a single handle or an array for a range."],
     ["value, onValueChange", "Control the current number or array as the handles move."],
     ["min, max, step", "Set the endpoints and the size of each step."],
-    ["thumbLabels", "Give each handle a distinct accessible name."],
+    ["thumbLabels", "Give each handle its own accessible name, e.g. Start and End for a loop."],
     ["minStepsBetweenValues", "Keep a minimum distance between handles, measured in steps."],
     ["showValue", "Print the current value next to the label."],
   ],
@@ -451,7 +481,7 @@ export const props = {
   ],
   Table: [
     ["caption", "A required title for the table and its scrollable region."],
-    ["children", "Use thead, tbody and the usual table elements. Set scope on header cells."],
+    ["children", "Use the usual HTML table elements, including scope on your header cells."],
     ["color", "Tint the header row."],
   ],
   TableOfContents: [
@@ -470,16 +500,16 @@ export const props = {
     ["label, description", "Name the input and add optional instructions."],
     [
       "value, onValueChange",
-      "Control the list of strings. Enter, comma and blur commit the draft.",
+      "Pressing Enter, typing a comma or leaving the field adds valid tags to the list.",
     ],
-    ["defaultValue", "Initial tags for an uncontrolled input. The form reset restores them."],
+    ["defaultValue", "The tags an uncontrolled input starts with and returns to on reset."],
     [
       "name",
-      "Submit one form entry per tag. Form’s onFormSubmit receives an array, even when empty.",
+      "Each tag gets its own form entry under this name. In onFormSubmit you’ll get an array, even if it’s empty.",
     ],
     [
       "validate, maxTags",
-      "Return a message for a rejected tag or limit the list. Unaccepted text stays in the input.",
+      "If validate returns an error or you hit maxTags, the rejected text stays in the input so you can edit it.",
     ],
     ["labels", "Translate the remove, count and limit messages."],
   ],
@@ -488,26 +518,26 @@ export const props = {
     ["color", "Use a named crayon’s darker accent instead of the default ink."],
   ],
   Textarea: [
-    ["rows", "Number of visible lines. Defaults to 3."],
+    ["rows", "The number of lines visible before scrolling (3 by default)."],
     ["value, onChange", "Read event.currentTarget.value to keep the text in state."],
     ["maxLength", "Limit how much text can be entered."],
     ["name", "The key for this text in a submitted form."],
   ],
   Toast: [
-    ["Provider.limit", "Maximum visible notifications. Defaults to 3."],
+    ["Provider.limit", "How many toasts can appear at once (3 by default)."],
     [
       "Provider.timeout",
-      "Milliseconds before dismissal. The default is 5000. Use 0 to keep toasts open.",
+      "How long a toast stays open in milliseconds (5000 by default), or 0 to wait for someone to dismiss it.",
     ],
     ["Provider.closeLabel", "Translate the dismiss button."],
     ["useToastManager()", "Call inside the provider to get add, update and close."],
     [
       "add({ title })",
-      "Send a notification. Include description for a second line or actionProps for a button.",
+      "You can include a description or add a button (e.g. Undo) with actionProps.",
     ],
   ],
   ToggleButton: [
-    ["pressed, onPressedChange", "Control a boolean that stays set after the click."],
+    ["pressed, onPressedChange", "Whether the button stays pressed, e.g. while Shuffle is on."],
     ["defaultPressed", "Set the initial state of an uncontrolled toggle."],
     ["value", "Identifies this button inside a ToggleGroup."],
     ["variant", "Choose outline, solid or ghost. The default is outline."],
@@ -523,18 +553,18 @@ export const props = {
   ],
   Toolbar: [
     ["Root.orientation", "Arrange tools horizontally or vertically."],
-    ["Root.loopFocus", "Wrap arrow-key focus from the last tool to the first. Defaults to true."],
+    ["Root.loopFocus", "The arrow keys wrap around by default. Pass false to stop at either end."],
     ["Root.aria-label", "Name the set of tools."],
     ["Button.render", "Use your own button, such as an IconButton with an accessible name."],
   ],
   Tooltip: [
     ["content", "A short hint shown on hover or keyboard focus."],
     ["children", "One focusable trigger that forwards props and a ref."],
-    ["delay", "Wait this many milliseconds on hover. Defaults to 350."],
+    ["delay", "How long to hover before the hint appears (350 ms by default)."],
     ["side", "Choose the preferred side. Defaults to top."],
   ],
   useCrayon: [
-    ["useCrayon()", "Read the nearest Crayons color. Returns undefined if no color was set."],
+    ["useCrayon()", "Returns the nearest Crayons color, or undefined if you haven’t set one."],
     [
       "useCrayon(color)",
       "Pass an optional color to give a local choice priority over the surrounding group.",

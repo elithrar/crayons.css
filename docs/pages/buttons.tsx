@@ -20,7 +20,7 @@ export default function Buttons() {
   return (
     <>
       <section>
-        <h2>Three finishes</h2>
+        <h2>Solid, outline &amp; ghost</h2>
         <ButtonGroup aria-label="Tally">
           <Button onClick={() => add(1)}>Add one</Button>
           <Button variant="outline" onClick={() => setScores([0])}>
@@ -61,7 +61,7 @@ export default function Buttons() {
             onClick={() => setSaved(!saved)}
           />
         </ButtonGroup>
-        <p>This controls the button state. The player example plays audio.</p>
+        <p>For a play button that actually plays music, have a look at the AudioPlayer example.</p>
       </section>
       <section>
         <h2>Independent toggle</h2>

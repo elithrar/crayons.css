@@ -103,7 +103,7 @@ function Directory({ name }: { name: ComponentName }) {
           </li>
         ))}
       </ul>
-      {!matches.length && <p role="status">No matches. Try “slider” or “music”.</p>}
+      {!matches.length && <p role="status">No matches for that search.</p>}
     </nav>
   );
 }

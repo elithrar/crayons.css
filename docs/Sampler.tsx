@@ -57,7 +57,7 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
       <section className="sample-block sample-buttons">
         <Label href="#buttons" name="Buttons" sticker="star" />
         <div className="sample-row">
-          <Button onClick={() => add({ title: "High five!", description: "Nice work, thumb." })}>
+          <Button onClick={() => add({ title: "Well, that worked." })}>
             <Icon name="bolt" /> Press me
           </Button>
           <Dialog.Root>
@@ -68,8 +68,8 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
             <Dialog.Popup>
               <Dialog.Title>Try the crayons</Dialog.Title>
               <Dialog.Description>
-                Pick a color, then try a button. Use the slider to fill the ink gauge. The record
-                player plays three tiny tunes.
+                While the music’s playing, try changing the track title or picking a different
+                crayon. You can even take the tape off the player (it’ll stay put).
               </Dialog.Description>
               <Dialog.Actions>
                 <Dialog.Close render={<Button />}>Got it!</Dialog.Close>
@@ -98,7 +98,9 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
               onClick={() => change((index + 1) % 3)}
             />
           </Tooltip>
-          <Help label="Button sizes">Try small, medium and large buttons on the Buttons page.</Help>
+          <Help label="Button sizes">
+            These buttons use the default size (md), but you can also pass sm or lg.
+          </Help>
         </div>
       </section>
 
@@ -184,19 +186,19 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
               </Menu.CheckboxItem>
             </Menu.Popup>
           </Menu.Root>
-          <Button
-            variant="outline"
-            onClick={() => add({ title: "Fresh toast", description: "Still warm!" })}
-          >
+          <Button variant="outline" onClick={() => add({ title: "Toast, as requested." })}>
             Show toast
           </Button>
         </div>
         <div className="sample-row">
-          <Tooltip content="You found a tooltip!">
+          <Tooltip content="Tab works, too.">
             <Button variant="ghost">Hover here</Button>
           </Tooltip>
           <Sticker className="sample-pointer" name="arrow" size={54} />
-          <Help label="What's this?">A popover you can open by tapping the question mark.</Help>
+          <Help label="What's this?">
+            If you’ve ever tried hovering over a tooltip on your phone, you’ll know why I like these
+            little popovers.
+          </Help>
         </div>
       </section>
 

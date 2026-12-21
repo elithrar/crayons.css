@@ -201,7 +201,7 @@ export default function Gallery({ initialPage = "sampler" }: { initialPage?: Rou
           open={search}
           onOpenChange={setSearch}
           onSelect={({ id }) => navigate(componentHref(id))}
-          empty="No matches. Try “slider” or “music”."
+          empty="No matching components."
         />
         <main
           className="book-main"

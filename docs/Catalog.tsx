@@ -41,7 +41,10 @@ export default function Catalog({ selection, onSelect }: CatalogProps) {
             onChange={(e) => setQuery(e.target.value)}
           />
         </InputGroup>
-        <p>Follow a name to its example. Check a few boxes to build one import.</p>
+        <p>
+          Click through for a working example, or check the components you want and copy the import
+          below.
+        </p>
         <CodeBlock language="tsx" source={source} />
         <div className="catalog-status">
           <output>

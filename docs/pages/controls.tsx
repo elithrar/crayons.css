@@ -102,7 +102,7 @@ export default function Controls() {
             showValue
           />
         </DirectionProvider>
-        <p>Match the text direction and the arrow keys. Left turns the volume up.</p>
+        <p>With the slider running right to left, the left arrow turns the volume up.</p>
       </section>
     </>
   );

@@ -1,6 +1,6 @@
 # [Crayons](https://crayons.questionable.services/)
 
-It started with a crayon play button. Then I needed a slider. And a dropdown. Anyway, here’s a React component library.
+I got a little carried away with the buttons & sliders in Button Jam and ended up with a React component library.
 
 [![Crayons sampler with buttons, music and form controls](docs/screenshots/sampler.jpg)](https://crayons.questionable.services/)
 
@@ -12,7 +12,7 @@ It started with a crayon play button. Then I needed a slider. And a dropdown. An
 
 ## Install
 
-You’ll need React 19 and an ESM bundler with CSS imports. Either command installs from the tip of `main`.
+With React 19 and an ESM bundler that supports CSS imports, install from the tip of `main`.
 
 ```sh
 npm install github:elithrar/crayons.css

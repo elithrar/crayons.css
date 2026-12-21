@@ -73,7 +73,7 @@ export default function Menus() {
             onClick={() => setRepeat(!repeat)}
           />
         </Tooltip>
-        <p>Focus the button or hover to read the hint.</p>
+        <p>The hint changes with the Repeat button, whether you hover over it or tab to it.</p>
       </section>
       <section>
         <h2>Tap for help</h2>
