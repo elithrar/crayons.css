@@ -14,6 +14,8 @@ test("search by use, build an import and follow a component to its example", asy
   expect((await links.allInnerTexts()).map((name) => name.trim()).sort()).toEqual(all);
   const top = () => search.evaluate((input) => input.getBoundingClientRect().top);
   const before = await top();
+  await search.fill("sketchIn");
+  await expect(links).toHaveText(["Checkbox", "SegmentedControl", "Tabs"]);
   await search.fill("  DropDOWN  ");
   await expect(links).toHaveText(["Combobox", "Menu", "Select"]);
   expect(Math.abs((await top()) - before)).toBeLessThan(2);

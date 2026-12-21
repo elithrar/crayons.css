@@ -4,6 +4,59 @@ import { expect, test, visitExample } from "./browser.js";
 
 const origin = "https://crayons.questionable.services";
 
+for (const [name, target, layer] of [
+  ["Tabs", ".cr-tab", "::before"],
+  ["Checkbox", ".cr-check", "::after"],
+  ["SegmentedControl", ".cr-segment", "::before"],
+] as const) {
+  test(`${name} sketches only the incoming fill and respects reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const demo = await visitExample(page, name);
+    await expect(page.locator(".ref-props dt").filter({ hasText: "sketchIn" })).toHaveCount(1);
+    await expect(page.locator(".ref-body pre code")).toContainText("sketchIn");
+    await page.evaluate(() => document.fonts.ready);
+    const choice = demo.locator(target).nth(name === "Tabs" ? 1 : 0);
+    const size = () => choice.evaluate((el: HTMLElement) => [el.offsetWidth, el.offsetHeight]);
+    const before = await size();
+    const select = () =>
+      choice.evaluate(async (el: HTMLElement) => {
+        el.click();
+        await new Promise(requestAnimationFrame);
+        const motion = el.getAnimations({ subtree: true });
+        for (const animation of motion) animation.pause();
+        return motion.map((animation) => animation.effect?.getComputedTiming().endTime);
+      });
+    const frame = async (time: number) => {
+      await choice.evaluate((el, ms) => {
+        for (const animation of el.getAnimations({ subtree: true })) animation.currentTime = ms;
+      }, time);
+      return choice.screenshot();
+    };
+    expect(await select()).toContain(300);
+    if (name === "Checkbox") await expect(choice.locator(".cr-check-mark")).toBeVisible();
+    // A browser can advance mask-position while painting a single, squashed frame.
+    const first = await frame(70);
+    const last = await frame(210);
+    expect(first.equals(last)).toBe(false);
+    const finished = await frame(300);
+    expect(await size()).toEqual(before);
+    const layers = await choice.evaluate(
+      (el, pseudo) => getComputedStyle(el, pseudo).maskImage,
+      layer,
+    );
+    expect(layers.match(/url\(/g)).toHaveLength(1);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // Compare the same element before resetting the demo, which remounts its controls.
+    expect(finished.equals(await choice.screenshot())).toBe(true);
+    await page.getByRole("button", { name: "Reset example" }).click();
+    expect(await select()).toEqual([]);
+    await expect(choice).toHaveAttribute(
+      name === "Tabs" ? "aria-selected" : "aria-checked",
+      "true",
+    );
+  });
+}
+
 test("every public export has its own static demo, source and share image", async ({ request }) => {
   const slugs = new Set(componentNames.map(componentSlug));
   expect(slugs.size).toBe(componentNames.length);

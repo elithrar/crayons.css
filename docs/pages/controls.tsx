@@ -59,7 +59,7 @@ export default function Controls() {
         </Checkbox>
         <CheckboxGroup value={tracks} onValueChange={setTracks} aria-label="Tracks">
           {names.map((name) => (
-            <Checkbox key={name} value={name}>
+            <Checkbox key={name} value={name} sketchIn>
               {name}
             </Checkbox>
           ))}
@@ -81,6 +81,7 @@ export default function Controls() {
       <section>
         <h2>Segmented control</h2>
         <SegmentedControl
+          sketchIn
           defaultValue="notes"
           aria-label="Display"
           options={[

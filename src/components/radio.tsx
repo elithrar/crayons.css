@@ -4,7 +4,7 @@ import { Radio as Base } from "@base-ui/react/radio";
 import { RadioGroup as BaseGroup } from "@base-ui/react/radio-group";
 import type { ReactNode } from "react";
 import { useFormControl } from "../form-context.js";
-import { part, type Painted } from "../shared.js";
+import { part, type Painted, type SketchProps } from "../shared.js";
 import { Scope } from "../scope.js";
 import { useCrayon } from "./palette.js";
 
@@ -43,15 +43,17 @@ export function Radio<Value = string>({ children, color, className, ...props }: 
 export type SegmentedControlProps<Value extends string = string> = Omit<
   RadioGroupProps<NoInfer<Value>>,
   "children"
-> & {
-  options: readonly { value: Value; label: ReactNode; disabled?: boolean }[];
-};
+> &
+  SketchProps & {
+    options: readonly { value: Value; label: ReactNode; disabled?: boolean }[];
+  };
 
 /** A single choice that keeps the selected option when pressed again. */
 export function SegmentedControl<Value extends string>({
   options,
   color,
   className,
+  sketchIn,
   ...props
 }: SegmentedControlProps<Value>) {
   const control = useFormControl(props.disabled);
@@ -61,6 +63,7 @@ export function SegmentedControl<Value extends string>({
         key={control.revision}
         className={part("cr cr-segments", className)}
         data-crayon={useCrayon(color)}
+        data-sketch-in={sketchIn || undefined}
         {...props}
         disabled={control.disabled}
       >

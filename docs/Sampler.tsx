@@ -147,7 +147,7 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
           color={picked ?? "blue"}
         />
         <div className="sample-row">
-          <Checkbox checked={doodles} onCheckedChange={setDoodles}>
+          <Checkbox sketchIn checked={doodles} onCheckedChange={setDoodles}>
             Doodles
           </Checkbox>
           <Switch color={picked ?? "green"} checked={tape} onCheckedChange={setTape}>
@@ -155,6 +155,7 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
           </Switch>
         </div>
         <SegmentedControl
+          sketchIn
           aria-label="Doodle size"
           value={size}
           onValueChange={setSize}

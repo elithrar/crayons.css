@@ -1,12 +1,12 @@
 import { Radio as Base } from "@base-ui/react/radio";
 import { RadioGroup as BaseGroup } from "@base-ui/react/radio-group";
 import type { ReactNode } from "react";
-import { type Painted } from "../shared.js";
+import { type Painted, type SketchProps } from "../shared.js";
 export type RadioGroupProps<Value = string> = Painted<BaseGroup.Props<Value>>;
 export declare function RadioGroup<Value = string>({ color, className, ...props }: RadioGroupProps<Value>): import("react").JSX.Element;
 export type RadioProps<Value = string> = Painted<Base.Root.Props<Value>>;
 export declare function Radio<Value = string>({ children, color, className, ...props }: RadioProps<Value>): import("react").JSX.Element;
-export type SegmentedControlProps<Value extends string = string> = Omit<RadioGroupProps<NoInfer<Value>>, "children"> & {
+export type SegmentedControlProps<Value extends string = string> = Omit<RadioGroupProps<NoInfer<Value>>, "children"> & SketchProps & {
     options: readonly {
         value: Value;
         label: ReactNode;
@@ -14,4 +14,4 @@ export type SegmentedControlProps<Value extends string = string> = Omit<RadioGro
     }[];
 };
 /** A single choice that keeps the selected option when pressed again. */
-export declare function SegmentedControl<Value extends string>({ options, color, className, ...props }: SegmentedControlProps<Value>): import("react").JSX.Element;
+export declare function SegmentedControl<Value extends string>({ options, color, className, sketchIn, ...props }: SegmentedControlProps<Value>): import("react").JSX.Element;

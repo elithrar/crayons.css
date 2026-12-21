@@ -4,6 +4,7 @@ import "crayons.css/styles.css";
 export default function BeatLength() {
   return (
     <SegmentedControl
+      sketchIn
       aria-label="Beats per bar"
       defaultValue="four"
       options={[

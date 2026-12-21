@@ -82,10 +82,16 @@ const input = createRef<HTMLInputElement>();
 </Field>;
 <Form<{ band: string }> onFormSubmit={(data) => check<Equal<typeof data.band, string>>()} />;
 <Checkbox
+  sketchIn
   className={(state) => (state.checked ? "chosen" : undefined)}
   onCheckedChange={(value) => check<Equal<typeof value, boolean>>()}
 />;
+<Tabs.Root sketchIn={false} />;
 <Tabs.Tab value="one" className={(state) => (state.active ? "current" : undefined)} />;
+// @ts-expect-error Enable the fill on Tabs.Root.
+<Tabs.Tab sketchIn value="one" />;
+// @ts-expect-error A duration is not a boolean.
+<Checkbox sketchIn={300} />;
 <ColorPicker onValueChange={(value) => check<Equal<typeof value, CrayonColor>>()} />;
 <Slider defaultValue={12} onValueChange={(value) => check<Equal<typeof value, number>>()} />;
 <Slider
@@ -111,6 +117,7 @@ const choices = [
   { value: "right", label: "Right" },
 ] as const;
 <SegmentedControl
+  sketchIn
   options={choices}
   onValueChange={(value) => check<Equal<typeof value, "left" | "right">>()}
 />;

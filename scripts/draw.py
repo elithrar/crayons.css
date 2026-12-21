@@ -5,6 +5,7 @@ the illustrations. Run it with Python 3.13 and the packages in requirements.txt.
 """
 
 import math
+from itertools import pairwise
 from pathlib import Path
 
 import cv2
@@ -380,6 +381,39 @@ def wax():
     save_art(tile, folder / "wax.webp", quality=85, method=4)
 
 
+def sketch():
+    """One diagonal per frame. The last frame reveals the original wax in full."""
+    # Keep the turns a little uneven, just as in scrawl(). Each cell is 144 x 72.
+    turns = [
+        (-30, 75),
+        (21, -3),
+        (-7, 72),
+        (41, 3),
+        (10, 73),
+        (59, -2),
+        (33, 75),
+        (83, -4),
+        (53, 68),
+        (105, -2),
+        (71, 74),
+        (124, 4),
+        (94, 75),
+        (146, -3),
+        (114, 71),
+        (168, 0),
+    ]
+    ink = np.zeros((72, 144), np.uint8)
+    frames = []
+    for start, end in pairwise(turns):
+        cv2.line(ink, start, end, 255, 21, cv2.LINE_AA)
+        frames.append(ink.copy())
+    frames.append(np.full_like(ink, 255))
+    alpha = Image.fromarray(np.hstack(frames))
+    sheet = Image.new("RGBA", alpha.size)
+    sheet.putalpha(alpha)
+    save_art(sheet, folder / "sketch.webp", lossless=True, method=6)
+
+
 def scrawl(name, width, seed):
     """Run a crayon back and forth. Uneven turns leave little wedges of paper."""
     p = Pad(width, 84, seed, 4)
@@ -482,6 +516,7 @@ def textures():
     p.save("mark", 1.45, True)
     scrawl("scrawl", 246, 451)
     scrawl("scrawl-square", 86, 122)
+    sketch()
     # Two layers let the crayon keep its wax, wrapper and cross-hatched folds
     # even when the palette is overridden with a custom CSS color.
     path = "M7 48 L7 130 Q6 136 14 136 L50 136 Q57 136 57 129 L57 48 L50 39 L42 14 Q39 5 32 5 Q25 5 22 14 L14 39 Z"

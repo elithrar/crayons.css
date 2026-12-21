@@ -2,7 +2,7 @@ import type { GuideName } from "./Guide.js";
 import type { MouseEvent } from "react";
 
 // A new public export needs a home in the guide, too.
-type Entry = [guide: GuideName | "install", description: string];
+type Entry = [guide: GuideName | "install", description: string, ...keywords: string[]];
 export const directory = {
   Accordion: ["navigation", "Expand and collapse a list of sections."],
   AlertDialog: ["dialogs", "Ask for confirmation before deleting a track."],
@@ -16,7 +16,11 @@ export const directory = {
   ButtonGroup: ["buttons", "Keep related actions together."],
   Callout: ["feedback", "Draw attention to a warning or a tip."],
   Card: ["content", "Frame a note and tape it to the page."],
-  Checkbox: ["controls", "Check one item or show a mixed state when only some are selected."],
+  Checkbox: [
+    "controls",
+    "Check one item or show a mixed state when only some are selected.",
+    "sketchIn",
+  ],
   CheckboxGroup: ["controls", "Pick several items from a list."],
   ClipboardText: ["content", "A file path, code or other bit of text with its own copy button."],
   CodeBlock: ["install", "Show a snippet with a copy button."],
@@ -60,7 +64,7 @@ export const directory = {
   Progress: ["feedback", "Track how much work is done."],
   Radio: ["controls", "Offer one choice in a group."],
   RadioGroup: ["controls", "Select exactly one option."],
-  SegmentedControl: ["controls", "Switch between adjacent choices."],
+  SegmentedControl: ["controls", "Switch between adjacent choices.", "sketchIn"],
   Select: ["forms", "Choose from a dropdown of fixed options."],
   SensitiveInput: ["forms", "A password field with a button to show or hide what you’ve typed."],
   Separator: ["content", "Draw a line between two sections."],
@@ -73,7 +77,7 @@ export const directory = {
   Switch: ["controls", "Turn a setting on or off."],
   Table: ["content", "Line up rows of data under a caption."],
   TableOfContents: ["navigation", "Jump to a heading on the current page."],
-  Tabs: ["navigation", "Flip between views in the same space."],
+  Tabs: ["navigation", "Flip between views in the same space.", "sketchIn"],
   TagInput: ["forms", "Turn typed or pasted text into removable tags."],
   Text: ["content", "A paragraph in the same lettering you’re reading now."],
   Textarea: ["forms", "Enter several lines of text."],
