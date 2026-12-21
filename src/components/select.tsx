@@ -88,7 +88,7 @@ function Item({ children, ...props }: ComponentPropsWithRef<typeof Base.Item>) {
   return (
     <Base.Item {...props}>
       <Base.ItemText>{children}</Base.ItemText>
-      <Base.ItemIndicator className="cr-selected">
+      <Base.ItemIndicator keepMounted className="cr-selected">
         <Icon name="check" />
       </Base.ItemIndicator>
     </Base.Item>

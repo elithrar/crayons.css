@@ -184,6 +184,29 @@ function Modeless() {
   );
 }
 
+function Motion() {
+  const [saving, setSaving] = useState(false);
+  return (
+    <ButtonGroup>
+      <Button loading={saving} onClick={() => setSaving(true)}>
+        Save
+      </Button>
+      <Menu.Root>
+        <Menu.Trigger>Playback</Menu.Trigger>
+        <Menu.Popup>
+          <Menu.CheckboxItem>Repeat the entire recording</Menu.CheckboxItem>
+        </Menu.Popup>
+      </Menu.Root>
+      <Select.Root multiple>
+        <Select.Trigger aria-label="Tracks" placeholder="Tracks" />
+        <Select.Popup width="content">
+          <Select.Item value="drums">Drums and percussion</Select.Item>
+        </Select.Popup>
+      </Select.Root>
+    </ButtonGroup>
+  );
+}
+
 function Queue() {
   const { add } = Toast.useToastManager();
   const take = useRef(0);
@@ -209,9 +232,11 @@ function Example() {
       return <Navigation />;
     case "#social":
       return <Social />;
+    case "#motion":
+      return <Motion />;
     case "#queue":
       return (
-        <Toast.Provider timeout={0}>
+        <Toast.Provider timeout={0} limit={location.search === "?single" ? 1 : undefined}>
           <Queue />
         </Toast.Provider>
       );

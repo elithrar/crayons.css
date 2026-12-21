@@ -21,7 +21,7 @@ function Chip({ color, className, children, removeLabel, ...props }) {
     return (_jsxs(Base.Chip, { ...props, "data-crayon": useCrayon(color), className: part("cr cr-chip", className), children: [_jsx("span", { children: children }), _jsx(Base.ChipRemove, { "aria-label": removeLabel, className: "cr cr-chip-remove", children: _jsx(Icon, { name: "close" }) })] }));
 }
 function Item({ children, ...props }) {
-    return (_jsxs(Base.Item, { ...props, children: [children, _jsx(Base.ItemIndicator, { className: "cr-selected", children: _jsx(Icon, { name: "check" }) })] }));
+    return (_jsxs(Base.Item, { ...props, children: [children, _jsx(Base.ItemIndicator, { keepMounted: true, className: "cr-selected", children: _jsx(Icon, { name: "check" }) })] }));
 }
 export const Combobox = {
     Root,
