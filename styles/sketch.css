@@ -1,0 +1,35 @@
+/* The empty pseudo-element keeps a starting position between selections.
+   Only the incoming color moves. Text, outlines and checkmarks stay put. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-composite: intersect) and (transition-behavior: allow-discrete) {
+    .cr-tabs[data-sketch-in] > .cr-tab-list > .cr-tab::before,
+    .cr-segments[data-sketch-in] > .cr-segment::before,
+    .cr-check[data-sketch-in]::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      /* Only the 16-frame strip is wider than the fill, so only it travels. */
+      --cr-sketch-layers: var(--cr-sketch-shape, var(--cr-scrawl)), url("../assets/sketch.webp");
+      mask-image: var(--cr-sketch-layers);
+      mask-size:
+        100% 100%,
+        1600% 100%;
+      mask-position: 0% 0%;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
+    }
+    .cr-check[data-sketch-in]::after {
+      --cr-sketch-shape: var(--cr-scrawl-square);
+    }
+    .cr-tabs[data-sketch-in] > .cr-tab-list > .cr-tab[data-active]::before,
+    .cr-segments[data-sketch-in] > .cr-segment[data-checked]::before,
+    .cr-check[data-sketch-in]:is([data-checked], [data-indeterminate])::after {
+      /* Drop the strip at the end so the original edges stay intact. */
+      --cr-sketch-layers: var(--cr-sketch-shape, var(--cr-scrawl));
+      mask-position: 100% 0%;
+      transition:
+        mask-position 300ms steps(15),
+        --cr-sketch-layers 0s 300ms allow-discrete;
+    }
+  }
+}

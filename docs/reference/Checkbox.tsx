@@ -3,7 +3,7 @@ import "crayons.css/styles.css";
 
 export default function Soundcheck() {
   return (
-    <Checkbox name="tuned" defaultChecked>
+    <Checkbox name="tuned" sketchIn>
       Tune the kazoo
     </Checkbox>
   );

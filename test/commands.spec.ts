@@ -60,6 +60,8 @@ test("gallery shortcuts and the Components menu search all routes in the picked 
   await expect(search).toBeFocused();
   await expect(dialog).toHaveAttribute("data-crayon", "purple");
   await expect(dialog).toBeInViewport({ ratio: 0.98 });
+  await search.fill("sketch in");
+  await expect(dialog.getByRole("option")).toHaveCount(3);
   await search.fill("music play");
   await expect(dialog.getByRole("option")).toHaveCount(1);
   await search.press("Enter");

@@ -25,6 +25,7 @@ const {
   PlayButton,
   Radio,
   RadioGroup,
+  SegmentedControl,
   Slider,
   Sticker,
   Table,
@@ -33,6 +34,20 @@ const {
   ToggleGroup,
   Tooltip,
 } = Crayons;
+
+test("only an explicit sketchIn emits the selection animation attribute", () => {
+  for (const control of [
+    (props) => h(Checkbox, props, "Tune"),
+    (props) => h(Tabs.Root, props),
+    (props) => h(SegmentedControl, { options: [{ value: "a", label: "A" }], ...props }),
+  ]) {
+    assert.doesNotMatch(render(control({})), /sketch/i);
+    assert.doesNotMatch(render(control({ sketchIn: false })), /sketch/i);
+    const enabled = render(control({ sketchIn: true }));
+    assert.match(enabled, /data-sketch-in="true"/);
+    assert.doesNotMatch(enabled, /sketchin=/i);
+  }
+});
 
 test("component paths and the package root export the same implementations", async () => {
   const components = readdirSync("src/components").filter((path) => path.endsWith(".tsx"));

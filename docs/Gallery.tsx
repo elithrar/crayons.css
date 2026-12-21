@@ -42,12 +42,10 @@ const pages = {
   studio: { label: "Postcard studio" },
   install: { label: "Install" },
 };
-const commands = componentNames.map((name) => ({
-  id: name,
-  label: name,
-  description: directory[name][1],
-  keywords: [directory[name][0]],
-}));
+const commands = componentNames.map((name) => {
+  const [group, description, ...keywords] = directory[name];
+  return { id: name, label: name, description, keywords: [group, ...keywords] };
+});
 
 type Route = keyof typeof pages | ComponentName;
 function isPage(key: string): key is keyof typeof pages {

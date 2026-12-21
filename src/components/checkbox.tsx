@@ -4,14 +4,14 @@ import { Checkbox as Base } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseGroup } from "@base-ui/react/checkbox-group";
 import type { ComponentPropsWithRef } from "react";
 import { useFormControl } from "../form-context.js";
-import { part, type Painted } from "../shared.js";
+import { part, type Painted, type SketchProps } from "../shared.js";
 import { Icon } from "./icon.js";
 import { Scope } from "../scope.js";
 import { useCrayon } from "./palette.js";
 
-export type CheckboxProps = Painted<ComponentPropsWithRef<typeof Base.Root>>;
+export type CheckboxProps = Painted<ComponentPropsWithRef<typeof Base.Root>> & SketchProps;
 
-export function Checkbox({ children, color, className, ...props }: CheckboxProps) {
+export function Checkbox({ children, color, className, sketchIn, ...props }: CheckboxProps) {
   const control = useFormControl(props.disabled);
   return (
     <label className="cr cr-choice">
@@ -19,6 +19,7 @@ export function Checkbox({ children, color, className, ...props }: CheckboxProps
         key={control.revision}
         className={part("cr cr-check", className)}
         data-crayon={useCrayon(color)}
+        data-sketch-in={sketchIn || undefined}
         {...props}
         disabled={control.disabled}
       >

@@ -96,6 +96,10 @@ export const props = {
   ],
   Checkbox: [
     ["children", "The visible, clickable label."],
+    [
+      "sketchIn",
+      "When true, the check appears right away and the crayon fills in behind it over 300 ms. Defaults to false.",
+    ],
     ["defaultChecked", "Start checked and let the checkbox manage later changes."],
     ["checked, onCheckedChange", "Provide a boolean and receive the next checked state."],
     ["indeterminate", "Show a mixed selection, such as some tracks in a group."],
@@ -404,6 +408,7 @@ export const props = {
   ],
   SegmentedControl: [
     ["options", "An array of objects with value, label and an optional disabled flag."],
+    ["sketchIn", "Set to true to color in the new choice over 300 ms. Defaults to false."],
     ["defaultValue", "The initially selected option."],
     ["value, onValueChange", "Control the selection using a string from options."],
     ["aria-label", "Describe what the choice changes."],
@@ -492,6 +497,10 @@ export const props = {
   ],
   Tabs: [
     ["Root.defaultValue", "Choose the tab shown at first."],
+    [
+      "Root.sketchIn",
+      "Set to true to scribble behind the new tab over 300 ms. Defaults to false and respects reduced motion.",
+    ],
     ["Root.value, Root.onValueChange", "Control the current tab."],
     ["Tab.value, Panel.value", "Use matching values to connect a tab and its content."],
     ["Root.orientation", "Choose horizontal or vertical for the layout and arrow keys."],

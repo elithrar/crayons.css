@@ -18,7 +18,7 @@ export default function Navigation() {
     <>
       <section>
         <h2>Tabs</h2>
-        <Tabs.Root defaultValue="music">
+        <Tabs.Root sketchIn defaultValue="music">
           <Tabs.List aria-label="Library">
             <Tabs.Tab value="music">Music</Tabs.Tab>
             <Tabs.Tab value="notes">Notes</Tabs.Tab>
