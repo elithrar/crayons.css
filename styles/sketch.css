@@ -4,29 +4,47 @@
   display: none;
 }
 
+.cr-track-sketch {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  /* A thin crayon stroke reaches the thumb immediately. A heavier pass follows
-     inside the same crop, so pulling back never leaves a trail. */
+  /* Draw along the zigzag only where the interval grows. The outer crop
+     follows both thumbs immediately, so pulling back never leaves a trail. */
   .cr-track-fill[data-sketch-in] {
     background: none;
   }
-  .cr-track-fill[data-sketch-in]::before,
+  .cr-track-sketch {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--cr-paint);
+    stroke-linejoin: round;
+    mask:
+      linear-gradient(black 0 0),
+      var(--cr-wax) center / 148px;
+    mask-composite: subtract;
+  }
+  .cr-track-fill:is([data-rtl], :dir(rtl)):not([data-orientation="vertical"]) .cr-track-sketch {
+    rotate: 180deg;
+  }
+  .cr-track-sketch path {
+    stroke-width: 2;
+    stroke-dasharray: 0 var(--cr-from) var(--cr-length) 100%;
+    transition: stroke-dasharray 65ms cubic-bezier(0.2, 0.72, 0.36, 1);
+  }
+  .cr-track-sketch path + path {
+    stroke-width: 3.5;
+    transition: stroke-dasharray 220ms cubic-bezier(0.26, 0.36, 0.32, 1);
+  }
+  /* Settle on the exact same wax as the unanimated control. */
   .cr-track-fill[data-sketch-in]::after {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--cr-stroke);
-  }
-  .cr-track-fill[data-sketch-in]::before {
-    mask: var(--cr-rail) center / 100% 73% no-repeat;
-  }
-  .cr-slider-fill[data-sketch-in][data-orientation="vertical"]::before {
-    mask: var(--cr-vertical-rail) center / 73% 100% no-repeat;
-  }
-  .cr-gauge-fill[data-sketch-in]::before {
-    mask-size: 100% 196%;
-  }
-  .cr-track-fill[data-sketch-in]::after {
     clip-path: inherit;
     transition: clip-path 300ms cubic-bezier(0.26, 0.35, 0.34, 1);
   }

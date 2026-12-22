@@ -492,7 +492,7 @@ export const props = {
     ["defaultValue", "Pass one number for a single handle or an array for a range."],
     [
       "sketchIn",
-      "Fill in the line behind the handle as you drag. Pull it back and the color cuts off immediately. Off by default.",
+      "Shade in the space behind the handle with short up-and-down strokes as you drag. Off by default.",
     ],
     ["value, onValueChange", "Control the current number or array as the handles move."],
     ["min, max, step", "Set the endpoints and the size of each step."],

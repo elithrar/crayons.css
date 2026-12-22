@@ -13,7 +13,33 @@ async function patch(track: Locator, start: number, vertical = false) {
   const clip = vertical
     ? { x, y: y + height * start, width, height: height * 0.12 }
     : { x: x + width * start, y, width: width * 0.12, height };
-  return track.page().screenshot({ clip });
+  const png = await track.page().screenshot({ clip });
+  return track.page().evaluate(async (data) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + data;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d")!;
+    ctx.drawImage(image, 0, 0);
+    return Array.from(ctx.getImageData(0, 0, image.width, image.height).data);
+  }, png.toString("base64"));
+}
+
+// WebKit can resample the grain when a thumb gets focus. Average the largest
+// channel change at each pixel to allow for small antialiasing differences.
+function difference(a: number[], b: number[]) {
+  expect(a.length).toBe(b.length);
+  let delta = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    delta += Math.max(
+      Math.abs(a[i]! - b[i]!),
+      Math.abs(a[i + 1]! - b[i + 1]!),
+      Math.abs(a[i + 2]! - b[i + 2]!),
+    );
+  }
+  return delta / (a.length / 4);
 }
 
 test("the slider, progress bar and meter reveal the same wax as their values change", async ({
@@ -33,11 +59,11 @@ test("the slider, progress bar and meter reveal the same wax as their values cha
   }
   await slider.press("End");
   for (const { track, partial } of samples) {
-    expect(partial.equals(await patch(track, 0.18))).toBe(true);
+    expect(difference(partial, await patch(track, 0.18))).toBeLessThan(9);
   }
   await slider.press("Home");
   for (const { track, partial } of samples) {
-    expect(partial.equals(await patch(track, 0.18))).toBe(false);
+    expect(difference(partial, await patch(track, 0.18))).toBeGreaterThan(16);
   }
 });
 
@@ -83,9 +109,9 @@ test("vertical and right-to-left tracks keep the same origin", async ({ page }) 
     const filled = await sample();
     const box = await track.boundingBox();
     await slider.press("End");
-    expect(filled.equals(await sample())).toBe(true);
+    expect(difference(filled, await sample())).toBeLessThan(9);
     await slider.press("Home");
-    expect(filled.equals(await sample())).toBe(false);
+    expect(difference(filled, await sample())).toBeGreaterThan(16);
     expect(await track.boundingBox()).toEqual(box);
   }
 });
@@ -118,14 +144,18 @@ test("sketchIn shades the new part without delaying the crop or animating by def
   );
   await level.press("End");
   await expect.poll(() => durations(fill)).toContain(300);
+  const sketch = fill.locator(".cr-track-sketch");
+  await expect(sketch).toBeVisible();
+  expect(await durations(sketch)).toHaveLength(2);
   expect(await durations(disabled)).toEqual([]);
-  expect(original.equals(await sample())).toBe(true);
+  expect(difference(original, await sample())).toBeLessThan(9);
   await level.press("Home");
   const empty = await sample();
-  expect(original.equals(empty)).toBe(false);
+  expect(difference(original, empty)).toBeGreaterThan(16);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(empty.equals(await sample())).toBe(true);
+  await expect(sketch).toBeHidden();
+  expect(difference(empty, await sample())).toBeLessThan(9);
   await level.press("End");
   expect(await durations(fill)).toEqual([]);
-  expect(original.equals(await sample())).toBe(true);
+  expect(difference(original, await sample())).toBeLessThan(9);
 });
