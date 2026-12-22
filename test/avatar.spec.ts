@@ -84,7 +84,8 @@ test("every row of the expanded picker is available on a phone", async ({ page }
   };
   await select("Face shape", 9, "Broad jaw");
   await demo.getByRole("tab", { name: "Hair" }).click();
-  await select("Hairstyle", 24, "Flat top");
+  await select("Hairstyle", 27, "Side-swept curls");
+  await select("Hair color", 11, "Soft black");
   await select("Facial hair", 10, "Mutton chops");
   await demo.getByRole("tab", { name: "Features" }).click();
   await select("Eyebrows", 6, "Straight");
@@ -95,9 +96,10 @@ test("every row of the expanded picker is available on a phone", async ({ page }
   await expect(angled).toBeChecked();
   await select("Mouth", 12, "Cat smile");
   await demo.getByRole("tab", { name: "Extras" }).click();
-  await select("Shirt", 12, "Puffer jacket");
+  await select("Glasses", 9, "Amber sunglasses");
+  await select("Shirt", 15, "Blue pinstripes");
   await expect(preview).toHaveAccessibleDescription(
-    /Broad jaw.*Flat top.*Mutton chops.*Sleepy.*Angled.*Cat smile.*Puffer jacket/,
+    /Broad jaw.*Side-swept curls.*Soft black.*Mutton chops.*Sleepy.*Angled.*Cat smile.*Amber sunglasses.*Blue pinstripes/,
   );
 });
 

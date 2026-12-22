@@ -18,6 +18,39 @@ function daisy(x: number, y: number, size: number) {
 
 export function shirt(style: AvatarDesign["shirt"]) {
   switch (style) {
+    case "linen":
+    case "pinstripe": {
+      const striped = style === "pinstripe";
+      const cotton = striped ? "#378bd1" : "#fffdf2";
+      const fold = striped ? "#18518a" : "#b99879";
+      const seams =
+        "M107 356L114 386M133 343L144 385M157 348L169 386M242 349L235 385M267 340L261 386M290 348L286 384M311 361L309 383";
+      return (
+        colorIn(shoulders, cotton) +
+        (striped
+          ? line(seams, 5, paper) + group("translate(7 0)", line(seams, 2, "#f5afa0"))
+          : line(
+              "M103 367L110 385M124 355L136 385M282 358L271 382M305 366L302 383",
+              4,
+              "#e2d2bc",
+            )) +
+        line("M201 357L203 388M213 368L214 386", 3, fold) +
+        colorIn("M117 347L135 322L163 314L199 365L157 348L137 370Z", cotton, 4) +
+        colorIn("M203 365L236 313L264 321L287 344L260 370L242 347Z", cotton, 4) +
+        line("M130 346L141 333L155 328M245 328L261 333L273 345", 4, striped ? paper : "#eadaca") +
+        oval(193, 377, 5, 5, fold) +
+        oval(193, 376, 3, 3, paper)
+      );
+    }
+    case "scoop":
+      return (
+        colorIn(shoulders, "#232132") +
+        line("M111 350L119 385M288 349L284 384M132 355L140 385M269 356L263 384", 5, "#575372") +
+        line("M143 335Q198 408 255 333", 5, "#fec358") +
+        line("M164 355L177 362M220 362L233 354", 3, "#fff5b5") +
+        oval(199, 374, 9, 10, "#da893b") +
+        oval(199, 372, 6, 7, "#ffe890")
+      );
     case "stripes":
       return (
         colorIn(shoulders, blue) +

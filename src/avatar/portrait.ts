@@ -26,20 +26,23 @@ export function dataUrl(svg: string) {
 
 // Fit the margin doodles around the silhouette. Flared tips need the bottom corners.
 function doodles(cut: AvatarDesign["hair"]) {
-  const close = cut === "cornrows" || cut === "sideBraid" || cut === "long";
+  const bob = ["curlyBob", "sweptCurls", "flippedBob"].includes(cut);
+  const close = bob || ["cornrows", "sideBraid", "long"].includes(cut);
   const long = close || ["waves", "locs", "braids", "bob"].includes(cut);
   const full = ["afro", "buns", "puffs", "ponytail", "flatTop"].includes(cut);
   let left;
-  if (cut === "mullet" || cut === "pigtails") left = star(48, 59, 0.84, paper);
+  if (cut === "mullet" || cut === "pigtails" || bob) left = star(48, 59, 0.84, paper);
   else if (close) left = star(41, 179, 0.68, paper);
   else if (long) left = star(47, 190, 0.72, paper);
   else left = group("rotate(-9 53 267)", star(53, 267, 0.96, paper));
   let right;
   if (cut === "puffs") right = star(354, 174, 0.68, red);
-  else if (full) right = star(350, 44, 0.68, red);
+  else if (full || bob) right = star(350, 44, 0.68, red);
   else right = group("rotate(12 350 81)", star(350, 81, 0.78, red));
   let rays;
-  if (cut === "ponytail" || cut === "pigtails") {
+  if (cut === "sweptCurls") {
+    rays = line("M336 333L346 321M347 343L369 339M346 356L360 363", 5, blue);
+  } else if (cut === "ponytail" || cut === "pigtails") {
     rays = line("M324 313L339 295M336 326L366 314M339 341L360 346", 5, blue);
   } else if (long || cut === "mullet") {
     rays = line("M341 171L357 162M342 187L368 186M346 202L362 209", 5, blue);

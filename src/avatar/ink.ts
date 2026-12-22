@@ -25,6 +25,7 @@ export function darkSkin(tone: AvatarDesign["skinTone"]) {
 
 export const hair: Record<AvatarDesign["hairColor"], Paint> = {
   black: { base: "#242333", shade: "#576087" },
+  softBlack: { base: "#241e23", shade: "#745954" },
   espresso: { base: "#4b2a2a", shade: "#a35a39" },
   chestnut: { base: "#91472c", shade: "#ea9350" },
   ginger: { base: "#ef6322", shade: "#ffb438" },

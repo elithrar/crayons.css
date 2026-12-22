@@ -76,7 +76,7 @@
   align-content: space-evenly;
   gap: 0.75rem;
   /* The tallest tab is Hair on phones and Features in wider editors. */
-  min-block-size: calc(9.5rem + 8 * var(--cr-av-option-height));
+  min-block-size: calc(10rem + 9 * var(--cr-av-option-height));
 }
 .cr-av-label {
   display: flex;
@@ -96,12 +96,7 @@
   gap: 0.4rem 0.25rem;
   margin-block-start: 0.3rem;
 }
-.cr-av-choices:is(
-  [data-trait="skinTone"],
-  [data-trait="hairColor"],
-  [data-trait="background"],
-  [data-trait="beard"]
-) {
+.cr-av-choices:is([data-trait="skinTone"], [data-trait="background"], [data-trait="beard"]) {
   --cr-av-columns: var(--cr-av-strip, 5);
 }
 .cr-av-option {
@@ -189,14 +184,12 @@
   }
 }
 @container cr-tools (width < 23rem) {
-  .cr-av-choices:is(
-    [data-trait="face"],
-    [data-trait="cheeks"],
-    [data-trait="nose"],
-    [data-trait="glasses"]
-  ) {
+  .cr-av-choices:is([data-trait="face"], [data-trait="cheeks"], [data-trait="nose"]) {
     --cr-av-columns: 3;
     --cr-av-option-height: clamp(2.85rem, 16cqi, 3.3rem);
+  }
+  .cr-av-choices[data-trait="glasses"] {
+    --cr-av-columns: 5;
   }
   .cr-av-choices:is([data-trait="shirt"], [data-trait="mouth"]) {
     --cr-av-columns: 4;
@@ -208,11 +201,11 @@
     --cr-av-strip: 10;
     min-block-size: calc(10.25rem + 5 * var(--cr-av-option-height));
   }
-  .cr-av-choices[data-trait="face"] {
+  .cr-av-choices:is([data-trait="face"], [data-trait="hair"], [data-trait="glasses"]) {
     --cr-av-columns: 9;
   }
-  .cr-av-choices[data-trait="hair"] {
-    --cr-av-columns: 8;
+  .cr-av-choices[data-trait="hairColor"] {
+    --cr-av-columns: 11;
   }
 }
 @container cr-tools (max-width: 18rem) {
@@ -291,7 +284,7 @@
     --cr-av-columns: 3;
   }
   .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
-    min-block-size: 35.5rem;
+    min-block-size: 38.5rem;
   }
 }
 @container cr-builder (max-width: 12rem) {
@@ -306,6 +299,6 @@
     display: grid;
   }
   .cr-av-studio .cr-tab-panel:not([hidden], [data-ending-style]) {
-    min-block-size: 39.75rem;
+    min-block-size: 42.75rem;
   }
 }

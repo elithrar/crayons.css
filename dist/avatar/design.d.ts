@@ -56,9 +56,13 @@ export declare const choices: {
         undercut: string;
         flatTop: string;
         sideBraid: string;
+        curlyBob: string;
+        sweptCurls: string;
+        flippedBob: string;
     };
     hairColor: {
         black: string;
+        softBlack: string;
         espresso: string;
         chestnut: string;
         ginger: string;
@@ -126,6 +130,9 @@ export declare const choices: {
         cat: string;
         sun: string;
         hearts: string;
+        slimShades: string;
+        amber: string;
+        winged: string;
     };
     shirt: {
         stripes: string;
@@ -140,6 +147,9 @@ export declare const choices: {
         floral: string;
         biker: string;
         puffer: string;
+        linen: string;
+        pinstripe: string;
+        scoop: string;
     };
     background: {
         paper: string;

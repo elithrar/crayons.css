@@ -56,9 +56,13 @@ export const choices = {
     undercut: "Undercut",
     flatTop: "Flat top",
     sideBraid: "Side braid",
+    curlyBob: "Curly bob",
+    sweptCurls: "Side-swept curls",
+    flippedBob: "Flipped bob",
   },
   hairColor: {
     black: "Black",
+    softBlack: "Soft black",
     espresso: "Espresso",
     chestnut: "Chestnut",
     ginger: "Ginger",
@@ -126,6 +130,9 @@ export const choices = {
     cat: "Cat eye",
     sun: "Sunglasses",
     hearts: "Hearts",
+    slimShades: "Slim shades",
+    amber: "Amber sunglasses",
+    winged: "Winged shades",
   },
   shirt: {
     stripes: "Stripes",
@@ -140,6 +147,9 @@ export const choices = {
     floral: "Flower shirt",
     biker: "Biker jacket",
     puffer: "Puffer jacket",
+    linen: "Linen blouse",
+    pinstripe: "Blue pinstripes",
+    scoop: "Black scoop neck",
   },
   background: {
     paper: "Paper",

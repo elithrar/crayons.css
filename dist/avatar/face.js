@@ -154,6 +154,24 @@ export function mouth(style, dark) {
 export function glasses(style) {
     if (style === "none")
         return "";
+    if (style === "slimShades" || style === "amber" || style === "winged") {
+        const outline = {
+            slimShades: "M108 193Q123 184 169 189Q193 190 191 205C189 229 115 226 111 214Z",
+            amber: "M103 190C112 159 180 165 190 193C203 225 172 246 137 236Q101 231 103 190Z",
+            winged: "M101 179Q147 175 192 193Q187 225 171 231L136 231Q119 227 101 179Z",
+        }[style];
+        const warm = style === "amber";
+        const acetate = warm ? "#651c2c" : style === "winged" ? "#422231" : ink;
+        const lens = fill(outline, warm ? "#fa8131" : "#232439", warm ? 0.69 : 1) +
+            line(outline, warm ? 13 : 9) +
+            line(outline, warm ? 8 : 5, acetate) +
+            line(warm ? "M119 196Q122 184 143 183M129 204L144 192" : "M135 196L127 205M144 196L139 201", 4, paper, 0.78) +
+            (style === "winged" ? line("M107 186L120 187", 5, "#ffcf64") : "");
+        return (line("M92 192L111 196M289 193L308 189M188 201Q199 193 212 199", 10) +
+            line("M188 201Q199 193 212 199", 6, acetate) +
+            lens +
+            group("translate(400 -2) scale(-1 1)", lens));
+    }
     const rim = {
         round: "M121 207C118 165 185 168 186 205C189 245 125 246 121 207Z",
         square: "M122 186Q154 182 186 187L183 226Q161 238 128 229Z",
