@@ -4,6 +4,7 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Meter as BaseMeter } from "@base-ui/react/meter";
 import { cx, part } from "../shared.js";
 import { Scope } from "../scope.js";
+import { TrackFill } from "../track-fill.js";
 import { IconButton } from "./button.js";
 import { Heading, Highlight } from "./content.js";
 import { Icon, Sticker } from "./icon.js";
@@ -18,11 +19,11 @@ export function Callout({ title, children, tone = "info", color, className, ...p
     const crayon = color ?? tones[tone].color;
     return (_jsx(Scope, { color: crayon, children: _jsxs("aside", { className: cx("cr cr-callout", className), "data-crayon": crayon, ...props, children: [_jsx(Icon, { name: tones[tone].icon }), _jsxs("div", { children: [title && _jsx("strong", { className: "cr-label", children: title }), children] })] }) }));
 }
-export function Progress({ color, className, label, showValue, ...props }) {
-    return (_jsxs(BaseProgress.Root, { "data-crayon": useCrayon(color), className: part("cr cr-gauge", className), ...props, children: [_jsxs("div", { className: "cr-gauge-meta", children: [label != null && _jsx(BaseProgress.Label, { className: "cr-label", children: label }), showValue && props.value != null && _jsx(BaseProgress.Value, { className: "cr-gauge-value" })] }), _jsx(BaseProgress.Track, { className: "cr-gauge-track", children: _jsx(BaseProgress.Indicator, { className: "cr-gauge-fill" }) })] }));
+export function Progress({ color, className, label, showValue, sketchIn, ...props }) {
+    return (_jsxs(BaseProgress.Root, { "data-crayon": useCrayon(color), className: part("cr cr-gauge", className), ...props, children: [_jsxs("div", { className: "cr-gauge-meta", children: [label != null && _jsx(BaseProgress.Label, { className: "cr-label", children: label }), showValue && props.value != null && _jsx(BaseProgress.Value, { className: "cr-gauge-value" })] }), _jsx(BaseProgress.Track, { className: "cr-gauge-track", children: _jsx(BaseProgress.Indicator, { className: "cr-gauge-fill", render: _jsx(TrackFill, { sketchIn: sketchIn }) }) })] }));
 }
-export function Meter({ color, className, label, showValue, ...props }) {
-    return (_jsxs(BaseMeter.Root, { "data-crayon": useCrayon(color), className: part("cr cr-gauge cr-meter", className), ...props, children: [_jsxs("div", { className: "cr-gauge-meta", children: [label != null && _jsx(BaseMeter.Label, { className: "cr-label", children: label }), showValue && _jsx(BaseMeter.Value, { className: "cr-gauge-value" })] }), _jsx(BaseMeter.Track, { className: "cr-gauge-track", children: _jsx(BaseMeter.Indicator, { className: "cr-gauge-fill" }) })] }));
+export function Meter({ color, className, label, showValue, sketchIn, ...props }) {
+    return (_jsxs(BaseMeter.Root, { "data-crayon": useCrayon(color), className: part("cr cr-gauge cr-meter", className), ...props, children: [_jsxs("div", { className: "cr-gauge-meta", children: [label != null && _jsx(BaseMeter.Label, { className: "cr-label", children: label }), showValue && _jsx(BaseMeter.Value, { className: "cr-gauge-value" })] }), _jsx(BaseMeter.Track, { className: "cr-gauge-track", children: _jsx(BaseMeter.Indicator, { className: "cr-gauge-fill", render: _jsx(TrackFill, { sketchIn: sketchIn }) }) })] }));
 }
 export function Spinner({ color, className, label = "Loading", ...props }) {
     return (_jsxs("span", { role: "status", className: cx("cr cr-spinner", className), "data-crayon": useCrayon(color), ...props, children: [_jsx(Icon, { name: "loading", className: "cr-spin" }), _jsx("span", { className: "cr-sr-only", children: label })] }));

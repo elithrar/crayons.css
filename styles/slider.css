@@ -33,11 +33,51 @@
   position: absolute;
   inset: 0 -0.4rem;
   background: var(--cr-ink);
-  mask: var(--cr-rail) center / 100% 100% no-repeat;
+  mask: var(--cr-rail) center / 100% 84% no-repeat;
+}
+/* Sliders, progress bars and meters all crop one stationary drawing. */
+.cr-track-fill {
+  --cr-rest: calc(100% - var(--cr-from) - var(--cr-length));
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  clip-path: inset(0 var(--cr-rest) 0 var(--cr-from));
+}
+.cr-track-fill:is([data-rtl], :dir(rtl)) {
+  clip-path: inset(0 var(--cr-from) 0 var(--cr-rest));
+}
+.cr-track-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--cr-paint);
+  stroke-width: 3.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Keep enough pigment over the dark rail for the lighter crayons. */
+  mask:
+    linear-gradient(black 0 0),
+    var(--cr-wax) center / 148px,
+    linear-gradient(#0009 0 0);
+  mask-composite: subtract, intersect;
+}
+.cr-track-sketch path {
+  stroke-dasharray: 0 var(--cr-from) var(--cr-length) 100%;
+}
+.cr-track-fill:is([data-rtl], :dir(rtl)):not([data-orientation="vertical"]) .cr-track-sketch {
+  rotate: 180deg;
 }
 .cr-slider-fill {
-  background: var(--cr-paint);
-  mask: var(--cr-rail) center / 100% 140% no-repeat;
+  mask: var(--cr-rail) center / 100% 160% no-repeat;
+}
+/* Size the SVG to the rail. Scaling it can drop the whole track on a
+   partial repaint in WebKit. */
+.cr-slider-fill .cr-track-sketch {
+  height: 53%;
+  margin: auto;
 }
 .cr-slider-thumb {
   inline-size: 1.87rem;
@@ -63,6 +103,11 @@
   height: 12rem;
   min-block-size: 6rem;
 }
+.cr-slider[data-orientation="vertical"] .cr-slider-value {
+  /* Reserve space for 0–100 so the rail doesn't move sideways while dragging. */
+  min-inline-size: 3ch;
+  text-align: end;
+}
 .cr-slider[data-orientation="vertical"] .cr-slider-control {
   justify-content: center;
   flex: 1;
@@ -77,8 +122,13 @@
 }
 .cr-slider[data-orientation="vertical"] .cr-slider-track::before {
   inset: -0.4rem 0;
-  mask-image: var(--cr-vertical-rail);
+  mask: var(--cr-vertical-rail) center / 84% 100% no-repeat;
 }
 .cr-slider[data-orientation="vertical"] .cr-slider-fill {
-  mask: var(--cr-vertical-rail) center / 136% 100% no-repeat;
+  clip-path: inset(var(--cr-rest) 0 var(--cr-from));
+  mask: var(--cr-vertical-rail) center / 160% 100% no-repeat;
+}
+.cr-slider-fill[data-orientation="vertical"] .cr-track-sketch {
+  width: 53%;
+  height: 100%;
 }

@@ -19,13 +19,14 @@ export default function Controls() {
     <>
       <section>
         <h2>Slider</h2>
-        <Slider label="Playback level" showValue value={level} onValueChange={setLevel} />
+        <Slider label="Playback level" sketchIn showValue value={level} onValueChange={setLevel} />
         <Slider label="Disabled" showValue value={level} disabled />
       </section>
       <section>
         <h2>Range</h2>
         <Slider
           label="Loop points"
+          sketchIn
           color="blue"
           showValue
           defaultValue={[12, 66]}
@@ -41,6 +42,7 @@ export default function Controls() {
               key={name}
               color={name}
               orientation="vertical"
+              sketchIn
               showValue
               label={name}
               defaultValue={30 + index * 24}
@@ -96,6 +98,7 @@ export default function Controls() {
         <DirectionProvider direction="rtl">
           <Slider
             dir="rtl"
+            sketchIn
             lang="ar"
             label="مستوى الصوت"
             defaultValue={40}

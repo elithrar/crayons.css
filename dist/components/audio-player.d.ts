@@ -1,5 +1,5 @@
 import { type ComponentPropsWithRef } from "react";
-import { type Painted } from "../shared.js";
+import { type Painted, type SketchProps } from "../shared.js";
 export type AudioPlayerLabels = {
     play?: string;
     pause?: string;
@@ -14,7 +14,7 @@ export type AudioPlayerLabels = {
     playbackError?: string;
     captionsError?: string;
 };
-export type AudioPlayerProps = Omit<Painted<ComponentPropsWithRef<"div">>, "children" | "title"> & {
+export type AudioPlayerProps = Omit<Painted<ComponentPropsWithRef<"div">>, "children" | "title"> & SketchProps & {
     src: string;
     title: string;
     artist?: string;
@@ -34,4 +34,4 @@ export type AudioPlayerProps = Omit<Painted<ComponentPropsWithRef<"div">>, "chil
  * Controls a native audio element. A new src resets the timeline, preserving
  * volume and repeat. Playback continues after an explicit skip while playing.
  */
-export declare function AudioPlayer({ src, title, artist, labels, captions, color, className, onPrevious, onNext, onTrackEnd, ...props }: AudioPlayerProps): import("react").JSX.Element;
+export declare function AudioPlayer({ src, title, artist, labels, captions, color, sketchIn, className, onPrevious, onNext, onTrackEnd, ...props }: AudioPlayerProps): import("react").JSX.Element;

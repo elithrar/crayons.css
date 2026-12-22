@@ -4,7 +4,7 @@ export type Painted<Props> = Omit<Props, "color"> & {
     color?: CrayonColor;
 };
 export type SketchProps = {
-    /** Color in a new selection over 300 ms. Off by default. Respects reduced motion. */
+    /** Animate the crayon strokes. Off by default. Respects reduced motion. */
     sketchIn?: boolean;
 };
 export type AccessibleName = {

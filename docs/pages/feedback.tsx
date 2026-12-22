@@ -46,13 +46,13 @@ export default function Feedback() {
     <>
       <section>
         <h2>Progress</h2>
-        <Progress showValue color="green" value={amount} label="Upload" />
+        <Progress sketchIn showValue color="green" value={amount} label="Upload" />
         <Progress color="purple" value={null} label="Looking for files" />
-        <Slider label="Try a different value" value={amount} onValueChange={setAmount} />
+        <Slider sketchIn label="Try a different value" value={amount} onValueChange={setAmount} />
       </section>
       <section>
         <h2>Meter</h2>
-        <Meter showValue label="Input level" value={amount} color="blue" />
+        <Meter sketchIn showValue label="Input level" value={amount} color="blue" />
       </section>
       <section>
         <h2>Badges</h2>

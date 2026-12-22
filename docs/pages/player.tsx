@@ -11,6 +11,7 @@ export default function Player({ tracks }: { tracks: Track[] }) {
   return (
     <AudioPlayer
       {...track}
+      sketchIn
       onPrevious={() => setIndex((index + tracks.length - 1) % tracks.length)}
       onNext={() => setIndex((index + 1) % tracks.length)}
     />

@@ -6,8 +6,8 @@ export default function SoundLevel() {
   const [level, setLevel] = useState(65);
   return (
     <div style={{ width: "100%", display: "grid", gap: "0.75rem" }}>
-      <Meter label="Output" value={level} showValue />
-      <Slider label="Volume" value={level} onValueChange={setLevel} />
+      <Meter sketchIn label="Output" value={level} showValue />
+      <Slider sketchIn label="Volume" value={level} onValueChange={setLevel} />
     </div>
   );
 }

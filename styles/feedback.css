@@ -43,11 +43,23 @@
   border-radius: 0.58rem 0.71rem 0.54rem 0.46rem;
   overflow: hidden;
 }
-.cr-gauge-fill {
-  background: var(--cr-paint) var(--cr-wax) center / 148px;
-  height: 100%;
-  border-radius: 0.31rem;
-  mask: var(--cr-scrawl) center / 109% 126% no-repeat;
+/* Let a few turns cross the outline. Keep the moving swatch and the
+   individual meter segments inside their frames. */
+@media (forced-colors: none) {
+  .cr-gauge:not(.cr-meter, [data-indeterminate]) .cr-gauge-track {
+    overflow: visible;
+  }
+  .cr-gauge:not(.cr-meter, [data-indeterminate]) .cr-gauge-fill {
+    height: 160%;
+    top: -30%;
+  }
+}
+.cr-gauge-fill .cr-track-sketch {
+  stroke-width: 2.9;
+  mask:
+    var(--cr-mark) center / 116% 98% no-repeat,
+    var(--cr-wax) center / 148px;
+  mask-composite: subtract;
 }
 .cr-meter .cr-gauge-track {
   mask: repeating-linear-gradient(
@@ -59,7 +71,7 @@
   height: 1.36rem;
 }
 .cr-gauge[data-indeterminate] .cr-gauge-fill {
-  width: 40%;
+  --cr-length: 40%;
   animation: cr-sweep 1.2s ease-in-out infinite alternate;
 }
 @keyframes cr-sweep {
@@ -67,11 +79,11 @@
     translate: 0 0;
   }
   to {
-    translate: var(--cr-sweep, 150%) 0;
+    translate: var(--cr-sweep, var(--cr-rest)) 0;
   }
 }
-.cr-gauge:dir(rtl) .cr-gauge-fill {
-  --cr-sweep: -150%;
+.cr-gauge-fill:is([data-rtl], :dir(rtl)) {
+  --cr-sweep: calc(-1 * var(--cr-rest));
 }
 .cr-spinner {
   display: inline-flex;

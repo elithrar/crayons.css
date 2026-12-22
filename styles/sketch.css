@@ -4,9 +4,15 @@
   display: none;
 }
 
-/* The empty pseudo-element keeps a starting position between selections.
-   Only the incoming color moves. Text, outlines and checkmarks stay put. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Trace the same stroke used at rest. Give the thumb a head start,
+     but advance a little even if a drag retargets the dash every frame. */
+  .cr-track-fill[data-sketch-in] .cr-track-sketch path {
+    transition: stroke-dasharray 250ms linear -16ms;
+  }
+
+  /* The empty pseudo-element keeps a starting position between selections.
+     Only the incoming color moves. Text, outlines and checkmarks stay put. */
   @supports (mask-composite: intersect) and (transition-behavior: allow-discrete) {
     .cr-tabs[data-sketch-in] > .cr-tab-list > .cr-tab::before,
     .cr-segments[data-sketch-in] > .cr-segment::before,

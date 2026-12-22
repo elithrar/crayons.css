@@ -3,8 +3,9 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Meter as BaseMeter } from "@base-ui/react/meter";
-import { cx, part, type Painted } from "../shared.js";
+import { cx, part, type Painted, type SketchProps } from "../shared.js";
 import { Scope } from "../scope.js";
+import { TrackFill } from "../track-fill.js";
 import { IconButton } from "./button.js";
 import { Heading, Highlight, type HeadingProps } from "./content.js";
 import { Icon, Sticker, type IconName, type StickerName } from "./icon.js";
@@ -42,13 +43,20 @@ export function Callout({
   );
 }
 
-type Gauge = { label?: ReactNode; showValue?: boolean };
+type Gauge = SketchProps & { label?: ReactNode; showValue?: boolean };
 export type ProgressProps = Omit<
   Painted<ComponentPropsWithRef<typeof BaseProgress.Root>>,
   "children"
 > &
   Gauge;
-export function Progress({ color, className, label, showValue, ...props }: ProgressProps) {
+export function Progress({
+  color,
+  className,
+  label,
+  showValue,
+  sketchIn,
+  ...props
+}: ProgressProps) {
   return (
     <BaseProgress.Root
       data-crayon={useCrayon(color)}
@@ -60,7 +68,10 @@ export function Progress({ color, className, label, showValue, ...props }: Progr
         {showValue && props.value != null && <BaseProgress.Value className="cr-gauge-value" />}
       </div>
       <BaseProgress.Track className="cr-gauge-track">
-        <BaseProgress.Indicator className="cr-gauge-fill" />
+        <BaseProgress.Indicator
+          className="cr-gauge-fill"
+          render={<TrackFill sketchIn={sketchIn} />}
+        />
       </BaseProgress.Track>
     </BaseProgress.Root>
   );
@@ -68,7 +79,7 @@ export function Progress({ color, className, label, showValue, ...props }: Progr
 
 export type MeterProps = Omit<Painted<ComponentPropsWithRef<typeof BaseMeter.Root>>, "children"> &
   Gauge;
-export function Meter({ color, className, label, showValue, ...props }: MeterProps) {
+export function Meter({ color, className, label, showValue, sketchIn, ...props }: MeterProps) {
   return (
     <BaseMeter.Root
       data-crayon={useCrayon(color)}
@@ -80,7 +91,7 @@ export function Meter({ color, className, label, showValue, ...props }: MeterPro
         {showValue && <BaseMeter.Value className="cr-gauge-value" />}
       </div>
       <BaseMeter.Track className="cr-gauge-track">
-        <BaseMeter.Indicator className="cr-gauge-fill" />
+        <BaseMeter.Indicator className="cr-gauge-fill" render={<TrackFill sketchIn={sketchIn} />} />
       </BaseMeter.Track>
     </BaseMeter.Root>
   );
