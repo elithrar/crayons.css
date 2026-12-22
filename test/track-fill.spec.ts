@@ -133,6 +133,7 @@ test("sketchIn shades the new part without delaying the crop or animating by def
   await level.press("ArrowRight");
   await fill.evaluate((el) => el.getAnimations({ subtree: true }).forEach((a) => a.finish()));
   const original = await sample();
+  const start = Number(await level.inputValue()) / 100;
   await fill.evaluate((el) =>
     el.addEventListener(
       "transitionrun",
@@ -147,6 +148,16 @@ test("sketchIn shades the new part without delaying the crop or animating by def
   const sketch = fill.locator(".cr-track-sketch");
   await expect(sketch).toBeVisible();
   expect(await durations(sketch)).toHaveLength(2);
+  // Continuous input can retarget a stroke before its clock advances.
+  // The first pass should already be shading the new area on frame zero.
+  const firstFrame = await sketch.evaluate((el, start) => {
+    for (const animation of el.getAnimations({ subtree: true })) animation.currentTime = 0;
+    return Array.from(el.querySelectorAll("path"), (path) => {
+      const point = path.getPointAtLength(path.getTotalLength() * (start + (1 - start) / 3));
+      return path.isPointInStroke(point);
+    });
+  }, start);
+  expect(firstFrame).toEqual([true, false]);
   expect(await durations(disabled)).toEqual([]);
   expect(difference(original, await sample())).toBeLessThan(9);
   await level.press("Home");
