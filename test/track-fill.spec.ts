@@ -4,7 +4,7 @@ import { expect, test, visit } from "./browser.js";
 test.use({ deviceScaleFactor: 2 });
 
 // Compare an interior patch in the same browser run. Stay clear of the thumb,
-// the rounded end of the fill, and the changing value label.
+// the tip of the stroke, and the changing value label.
 async function patch(track: Locator, start: number, vertical = false) {
   await track.scrollIntoViewIfNeeded();
   const box = await track.boundingBox();
@@ -67,6 +67,25 @@ test("the slider, progress bar and meter reveal the same wax as their values cha
   }
 });
 
+test("indeterminate progress carries its swatch from one end to the other", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const main = await visit(page, "feedback");
+  const track = main.locator(".cr-gauge[data-indeterminate] .cr-gauge-track");
+  const sample = async (end: boolean) => {
+    await track.locator(".cr-gauge-fill").evaluate((el, end) => {
+      const [sweep] = el.getAnimations();
+      if (!sweep?.effect) throw new Error("Missing progress sweep");
+      sweep.pause();
+      sweep.currentTime = end ? Number(sweep.effect.getComputedTiming().duration) : 0;
+    }, end);
+    return [await patch(track, 0.15), await patch(track, 0.73)] as const;
+  };
+  const start = await sample(false);
+  const end = await sample(true);
+  expect(difference(start[0], end[0])).toBeGreaterThan(16);
+  expect(difference(start[1], end[1])).toBeGreaterThan(16);
+});
+
 test("a range crops both ends of a single drawing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const main = await visit(page, "controls");
@@ -79,8 +98,8 @@ test("a range crops both ends of a single drawing", async ({ page }) => {
     fill.evaluate((el: HTMLElement) => {
       const { x, y, width, height } = el.getBoundingClientRect();
       el.style.pointerEvents = "auto";
-      const points = [0.06, 0.4, 0.84].map(
-        (t) => document.elementFromPoint(x + t * width, y + height / 2) === el,
+      const points = [0.06, 0.4, 0.84].map((t) =>
+        el.contains(document.elementFromPoint(x + t * width, y + height / 2)),
       );
       el.style.removeProperty("pointer-events");
       return points;
@@ -116,7 +135,68 @@ test("vertical and right-to-left tracks keep the same origin", async ({ page }) 
   }
 });
 
-test("sketchIn shades the new part without delaying the crop or animating by default", async ({
+test("the strokes left behind the moving tip are the finished texture", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const main = await visit(page, "feedback");
+  const slider = main.getByRole("slider");
+  const tracks = main.locator(
+    ".cr-slider-track, .cr-gauge:not([data-indeterminate]) .cr-gauge-track",
+  );
+  const fills = tracks.locator(".cr-track-fill");
+  await expect(fills).toHaveCount(3);
+  const finish = () =>
+    fills.evaluateAll((els) => {
+      for (const el of els) el.getAnimations({ subtree: true }).forEach((a) => a.finish());
+    });
+  // Compare the same patch at 40–52% of each track. At 125 ms the tip
+  // has just passed it, so a second texture arriving later would show up.
+  const sample = async () => {
+    const result = [];
+    for (const track of await tracks.all()) result.push(await patch(track, 0.4));
+    return result;
+  };
+  const frame = (ms: number) =>
+    fills.evaluateAll((els, ms) => {
+      for (const el of els) {
+        for (const a of el.getAnimations({ subtree: true })) a.currentTime = ms;
+      }
+    }, ms);
+  await slider.press("Home");
+  await finish();
+  const bare = await sample();
+  await fills.evaluateAll((els) => {
+    for (const el of els) {
+      el.addEventListener(
+        "transitionrun",
+        () => el.getAnimations({ subtree: true }).forEach((a) => a.pause()),
+        { once: true },
+      );
+    }
+  });
+  await slider.press("End");
+  await expect
+    .poll(() =>
+      fills.evaluateAll((els) =>
+        els.every((el) =>
+          el.getAnimations({ subtree: true }).some((a) => a.playState === "paused"),
+        ),
+      ),
+    )
+    .toBe(true);
+  await frame(50);
+  const gap = await sample();
+  await frame(125);
+  const drawn = await sample();
+  await finish();
+  const finished = await sample();
+  for (const [i, before] of bare.entries()) {
+    expect(difference(before, gap[i]!)).toBeLessThan(9);
+    expect(difference(before, drawn[i]!)).toBeGreaterThan(16);
+    expect(difference(drawn[i]!, finished[i]!)).toBeLessThan(9);
+  }
+});
+
+test("sketchIn traces one stroke, crops immediately and respects reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -125,64 +205,42 @@ test("sketchIn shades the new part without delaying the crop or animating by def
   const track = main.locator(".cr-slider-track").filter({ has: level });
   const fill = track.locator(".cr-slider-fill");
   const disabled = main.locator(".cr-slider[data-disabled] .cr-slider-fill");
+  const sample = () => patch(track, 0.23);
   const durations = (target: Locator) =>
     target.evaluate((el) =>
       el.getAnimations({ subtree: true }).map((a) => a.effect?.getComputedTiming().duration),
     );
-  const sample = () => patch(track, 0.23);
-  const ahead = () => patch(track, 0.81);
   await level.press("ArrowRight");
   await fill.evaluate((el) => el.getAnimations({ subtree: true }).forEach((a) => a.finish()));
   const original = await sample();
-  const bareRail = await ahead();
-  const start = Number(await level.inputValue()) / 100;
   await fill.evaluate((el) =>
     el.addEventListener(
       "transitionrun",
-      () => {
-        for (const animation of el.getAnimations({ subtree: true })) animation.pause();
-      },
+      () => el.getAnimations({ subtree: true }).forEach((a) => a.pause()),
       { once: true },
     ),
   );
   await level.press("End");
-  await expect.poll(() => durations(fill)).toContain(300);
-  const sketch = fill.locator(".cr-track-sketch");
-  await expect(sketch).toBeVisible();
-  // A drag can retarget the strokes every frame. Each pass must make some
-  // progress immediately, while leaving a visible gap behind the thumb.
-  const frame = (ms: number) =>
-    fill.evaluate((el, ms) => {
-      for (const animation of el.getAnimations({ subtree: true })) animation.currentTime = ms;
-    }, ms);
-  await frame(0);
-  const started = await sketch.evaluate((el) =>
-    el.getAnimations({ subtree: true }).map((a) => a.effect?.getComputedTiming().progress),
-  );
-  expect(started).toHaveLength(2);
-  for (const progress of started) expect(progress).toBeGreaterThan(0);
-  await frame(50);
-  expect(difference(bareRail, await ahead())).toBeLessThan(9);
-  await frame(125);
-  const halfway = await sketch.evaluate(
-    (el, start) =>
-      Array.from(el.querySelectorAll("path"), (path) =>
-        path.isPointInStroke(path.getPointAtLength(path.getTotalLength() * ((start + 1) / 2))),
-      ),
-    start,
-  );
-  expect(halfway).toEqual([true, false]);
-  await frame(250);
-  expect(difference(bareRail, await ahead())).toBeGreaterThan(16);
+  await expect.poll(() => durations(fill)).toEqual([250]);
+  // A drag can retarget the stroke every frame. It must advance even
+  // before the clock ticks, without any other paint following behind.
+  const stroke = fill.locator("path");
+  const progress = await stroke.evaluate((path) => {
+    const [animation] = path.getAnimations();
+    if (!animation) return 0;
+    animation.currentTime = 0;
+    return animation.effect?.getComputedTiming().progress;
+  });
+  expect(progress).toBeGreaterThan(0);
+  await expect(disabled.locator("path")).toBeVisible();
   expect(await durations(disabled)).toEqual([]);
   expect(difference(original, await sample())).toBeLessThan(9);
   await level.press("Home");
   const empty = await sample();
   expect(difference(original, empty)).toBeGreaterThan(16);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(sketch).toBeHidden();
-  expect(difference(empty, await sample())).toBeLessThan(9);
   await level.press("End");
+  await expect(stroke).toBeVisible();
   expect(await durations(fill)).toEqual([]);
   expect(difference(original, await sample())).toBeLessThan(9);
 });

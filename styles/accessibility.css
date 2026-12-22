@@ -4,6 +4,7 @@
   .cr::after,
   .cr-wrapper,
   .cr-switch-thumb,
+  .cr-track-sketch path,
   .cr-gauge-fill,
   .cr-backdrop {
     animation: none !important;
@@ -87,6 +88,7 @@
   .cr-card[data-tape]::before,
   .cr-button::before,
   .cr-button::after,
+  .cr-track-sketch,
   .cr-disc::before,
   .cr-disc::after,
   .cr-check::before,

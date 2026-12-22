@@ -4,61 +4,11 @@
   display: none;
 }
 
-.cr-track-sketch {
-  display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  /* Draw along the zigzag only where the interval grows. The outer crop
-     follows both thumbs immediately, so pulling back never leaves a trail. */
-  .cr-track-fill[data-sketch-in] {
-    background: none;
-  }
-  .cr-track-sketch {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke: var(--cr-paint);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    mask:
-      linear-gradient(black 0 0),
-      var(--cr-wax) center / 148px;
-    mask-composite: subtract;
-  }
-  .cr-track-fill:is([data-rtl], :dir(rtl)):not([data-orientation="vertical"]) .cr-track-sketch {
-    rotate: 180deg;
-  }
-  /* The slider's ink is narrower than its box. Keep the turns of the
-     zigzag inside the rail so you can see the crayon change direction. */
-  .cr-slider-fill .cr-track-sketch {
-    scale: 1 0.55;
-  }
-  .cr-slider-fill[data-orientation="vertical"] .cr-track-sketch {
-    scale: 0.55 1;
-  }
-  /* Let the tip trail the thumb by about a quarter second. A positive delay
-     would restart on every pointer move, so each pass starts partway into
-     its first frame and keeps drawing even during a continuous drag. */
-  .cr-track-sketch path {
-    stroke-width: 1.85;
-    stroke-dasharray: 0 var(--cr-from) var(--cr-length) 100%;
+  /* Trace the same stroke used at rest. Give the thumb a head start,
+     but advance a little even if a drag retargets the dash every frame. */
+  .cr-track-fill[data-sketch-in] .cr-track-sketch path {
     transition: stroke-dasharray 250ms linear -16ms;
-  }
-  .cr-track-sketch path + path {
-    stroke-width: 2.75;
-    transition: stroke-dasharray 275ms cubic-bezier(0.36, 0.27, 0.7, 0.75) -12ms;
-  }
-  /* Settle on the exact same wax as the unanimated control. */
-  .cr-track-fill[data-sketch-in]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--cr-stroke);
-    clip-path: inherit;
-    transition: clip-path 300ms cubic-bezier(0.4, 0.12, 0.65, 0.6) -8ms;
   }
 
   /* The empty pseudo-element keeps a starting position between selections.

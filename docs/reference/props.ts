@@ -20,7 +20,7 @@ export const props = {
   ],
   AudioPlayer: [
     ["src", "The URL of a recording the browser can play."],
-    ["sketchIn", "Let the crayon follow the seek and volume handles as you drag. Off by default."],
+    ["sketchIn", "Trace the crayon strokes behind the seek and volume handles. Off by default."],
     ["title", "The track name, shown above the player and used as its accessible name."],
     ["artist", "A second line for the performer."],
     [
@@ -382,7 +382,7 @@ export const props = {
   ],
   Meter: [
     ["value", "The current numeric reading."],
-    ["sketchIn", "Give the crayon a second pass as the level rises. Off by default."],
+    ["sketchIn", "Trace the zigzag as the level rises. Off by default."],
     ["min, max", "Lower and upper bounds. The default range is 0 to 100."],
     ["label", "Give the reading a visible name."],
     ["showValue", "Print the current reading beside the label."],
@@ -421,7 +421,7 @@ export const props = {
   ],
   Progress: [
     ["value", "Pass a number for known progress or null while the total is unknown."],
-    ["sketchIn", "Color in just the new bit of the bar over 300 ms. Off by default."],
+    ["sketchIn", "Trace the next bit of the zigzag as progress increases. Off by default."],
     ["min, max", "Set the start and finish values. The defaults are 0 and 100."],
     ["label", "Name the task in progress."],
     ["showValue", "Show the formatted amount beside the label when progress is known."],
@@ -490,10 +490,7 @@ export const props = {
   ],
   Slider: [
     ["defaultValue", "Pass one number for a single handle or an array for a range."],
-    [
-      "sketchIn",
-      "Let the crayon trail the handle by about 250 ms as it shades in the track. Off by default.",
-    ],
+    ["sketchIn", "Trace the zigzag about 250 ms behind the handle as you drag. Off by default."],
     ["value, onValueChange", "Control the current number or array as the handles move."],
     ["min, max, step", "Set the endpoints and the size of each step."],
     ["thumbLabels", "Give each handle its own accessible name, e.g. Start and End for a loop."],
