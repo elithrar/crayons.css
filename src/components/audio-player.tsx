@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ComponentPropsWithRef } from "react";
-import { cx, type Painted } from "../shared.js";
+import { cx, type Painted, type SketchProps } from "../shared.js";
 import { Scope } from "../scope.js";
 import { IconButton, PlayButton } from "./button.js";
 import { Highlight } from "./content.js";
@@ -24,18 +24,19 @@ export type AudioPlayerLabels = {
   captionsError?: string;
 };
 
-export type AudioPlayerProps = Omit<Painted<ComponentPropsWithRef<"div">>, "children" | "title"> & {
-  src: string;
-  title: string;
-  artist?: string;
-  /** Translate the controls, slider announcement and media error messages. */
-  labels?: AudioPlayerLabels;
-  /** Display timed WebVTT cues below the transport. */
-  captions?: { src: string; srcLang: string; label?: string };
-  onPrevious?: () => void;
-  onNext?: () => void;
-  onTrackEnd?: () => void;
-};
+export type AudioPlayerProps = Omit<Painted<ComponentPropsWithRef<"div">>, "children" | "title"> &
+  SketchProps & {
+    src: string;
+    title: string;
+    artist?: string;
+    /** Translate the controls, slider announcement and media error messages. */
+    labels?: AudioPlayerLabels;
+    /** Display timed WebVTT cues below the transport. */
+    captions?: { src: string; srcLang: string; label?: string };
+    onPrevious?: () => void;
+    onNext?: () => void;
+    onTrackEnd?: () => void;
+  };
 
 function clock(seconds: number) {
   const t = Math.max(0, Math.floor(seconds));
@@ -53,6 +54,7 @@ export function AudioPlayer({
   labels = {},
   captions,
   color,
+  sketchIn,
   className,
   onPrevious,
   onNext,
@@ -152,6 +154,9 @@ export function AudioPlayer({
     if (audio.current) audio.current.volume = volume;
   }, [volume, src]);
 
+  // The handwritten digits have different widths. Keep the rail still as the clock ticks.
+  const durationText = clock(duration);
+  const clockStyle = { minInlineSize: `${durationText.length}ch` };
   return (
     <Scope color={color}>
       <div
@@ -199,8 +204,9 @@ export function AudioPlayer({
         </div>
         {artist && <div className="cr-artist">{artist}</div>}
         <div className="cr-timeline">
-          <span>{clock(position)}</span>
+          <span style={clockStyle}>{clock(position)}</span>
           <Slider
+            sketchIn={sketchIn}
             aria-label={labels.seek ?? "Seek"}
             min={0}
             max={duration || 1}
@@ -209,7 +215,7 @@ export function AudioPlayer({
             largeStep={5}
             disabled={!duration || failed}
             getAriaValueText={(_, value) =>
-              labels.seekValue?.(value, duration) ?? clock(value) + " of " + clock(duration)
+              labels.seekValue?.(value, duration) ?? clock(value) + " of " + durationText
             }
             onValueChange={(value) => {
               if (!audio.current || !duration) return;
@@ -219,7 +225,7 @@ export function AudioPlayer({
               setPosition(value);
             }}
           />
-          <span>{clock(duration)}</span>
+          <span style={clockStyle}>{durationText}</span>
         </div>
         <div className="cr-transport">
           <IconButton
@@ -264,6 +270,7 @@ export function AudioPlayer({
               dir={props.dir}
             >
               <Slider
+                sketchIn={sketchIn}
                 label={labels.volume ?? "Volume"}
                 showValue
                 value={Math.round(volume * 100)}

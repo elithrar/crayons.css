@@ -14,6 +14,7 @@ export default function RadioPlayer({
 }) {
   return (
     <AudioPlayer
+      sketchIn
       title={title?.trim() || tunes[index]!.title}
       artist="Crayons Radio"
       src={recordingURL(index)}

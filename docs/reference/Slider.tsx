@@ -5,6 +5,7 @@ export default function LoopPoints() {
   return (
     <Slider
       label="Loop points"
+      sketchIn
       thumbLabels={["Start", "End"]}
       minStepsBetweenValues={1}
       defaultValue={[8, 24]}

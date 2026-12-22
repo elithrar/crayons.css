@@ -35,8 +35,22 @@
   background: var(--cr-ink);
   mask: var(--cr-rail) center / 100% 100% no-repeat;
 }
+/* Sliders, progress bars and meters all crop one stationary drawing. */
+.cr-track-fill {
+  --cr-rest: calc(100% - var(--cr-from) - var(--cr-length));
+  --cr-stroke: var(--cr-paint);
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: var(--cr-stroke);
+  clip-path: inset(0 var(--cr-rest) 0 var(--cr-from) round var(--cr-tip, 0px));
+}
+.cr-track-fill:is([data-rtl], :dir(rtl)) {
+  clip-path: inset(0 var(--cr-from) 0 var(--cr-rest) round var(--cr-tip, 0px));
+}
 .cr-slider-fill {
-  background: var(--cr-paint);
   mask: var(--cr-rail) center / 100% 140% no-repeat;
 }
 .cr-slider-thumb {
@@ -63,6 +77,11 @@
   height: 12rem;
   min-block-size: 6rem;
 }
+.cr-slider[data-orientation="vertical"] .cr-slider-value {
+  /* Reserve space for 0–100 so the rail doesn't move sideways while dragging. */
+  min-inline-size: 3ch;
+  text-align: end;
+}
 .cr-slider[data-orientation="vertical"] .cr-slider-control {
   justify-content: center;
   flex: 1;
@@ -80,5 +99,6 @@
   mask-image: var(--cr-vertical-rail);
 }
 .cr-slider[data-orientation="vertical"] .cr-slider-fill {
+  clip-path: inset(var(--cr-rest) 0 var(--cr-from));
   mask: var(--cr-vertical-rail) center / 136% 100% no-repeat;
 }

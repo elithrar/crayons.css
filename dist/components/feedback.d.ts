@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Meter as BaseMeter } from "@base-ui/react/meter";
-import { type Painted } from "../shared.js";
+import { type Painted, type SketchProps } from "../shared.js";
 import { type HeadingProps } from "./content.js";
 import { type IconName, type StickerName } from "./icon.js";
 declare const tones: {
@@ -27,14 +27,14 @@ export type CalloutProps = Omit<Painted<ComponentPropsWithRef<"aside">>, "title"
     title?: ReactNode;
 };
 export declare function Callout({ title, children, tone, color, className, ...props }: CalloutProps): import("react").JSX.Element;
-type Gauge = {
+type Gauge = SketchProps & {
     label?: ReactNode;
     showValue?: boolean;
 };
 export type ProgressProps = Omit<Painted<ComponentPropsWithRef<typeof BaseProgress.Root>>, "children"> & Gauge;
-export declare function Progress({ color, className, label, showValue, ...props }: ProgressProps): import("react").JSX.Element;
+export declare function Progress({ color, className, label, showValue, sketchIn, ...props }: ProgressProps): import("react").JSX.Element;
 export type MeterProps = Omit<Painted<ComponentPropsWithRef<typeof BaseMeter.Root>>, "children"> & Gauge;
-export declare function Meter({ color, className, label, showValue, ...props }: MeterProps): import("react").JSX.Element;
+export declare function Meter({ color, className, label, showValue, sketchIn, ...props }: MeterProps): import("react").JSX.Element;
 export type SpinnerProps = Omit<Painted<ComponentPropsWithRef<"span">>, "children"> & {
     label?: string;
 };

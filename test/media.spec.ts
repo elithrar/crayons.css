@@ -6,10 +6,14 @@ test("play, pause, seek, volume and skip use real audio and keep the mix", async
   const audio = main.locator("audio");
   const seek = main.getByRole("slider", { name: "Seek" });
   await expect(seek).toBeEnabled();
+  const track = main.locator(".cr-timeline .cr-slider-track");
+  const initialRail = await track.boundingBox();
+  await expect(track.locator("[data-sketch-in]")).toHaveCount(1);
   await expect(main.getByText("Pocket Parade", { exact: true })).toBeVisible();
   await main.getByRole("button", { name: "Repeat" }).click();
   await main.getByRole("button", { name: "Volume" }).click();
   const popup = page.getByRole("dialog", { name: "Volume" });
+  await expect(popup.locator(".cr-slider-fill[data-sketch-in]")).toHaveCount(1);
   const level = popup.getByRole("slider", { name: "Volume" });
   await level.press("ArrowLeft");
   await expect(level).toHaveAttribute("aria-valuenow", "99");
@@ -27,6 +31,7 @@ test("play, pause, seek, volume and skip use real audio and keep the mix", async
   await expect
     .poll(() => audio.evaluate((element: HTMLAudioElement) => element.currentTime))
     .toBeCloseTo(5, 1);
+  expect(await track.boundingBox()).toEqual(initialRail);
   await main.getByRole("button", { name: "Play", exact: true }).click();
   await main.getByRole("button", { name: "Next track" }).click();
   await expect(main.getByText("Paper Planes", { exact: true })).toBeVisible();

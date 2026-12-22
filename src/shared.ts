@@ -6,7 +6,7 @@ export type Painted<Props> = Omit<Props, "color"> & {
 };
 
 export type SketchProps = {
-  /** Color in a new selection over 300 ms. Off by default. Respects reduced motion. */
+  /** Sketch in new color over 300 ms. Off by default. Respects reduced motion. */
   sketchIn?: boolean;
 };
 

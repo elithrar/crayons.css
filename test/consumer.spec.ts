@@ -379,6 +379,9 @@ test("RTL moves the slider's keyboard and visual position together", async ({ pa
   await page.goto(url + "#rtl");
   const slider = page.getByRole("slider", { name: "Tempo", exact: true });
   await expect(slider).toHaveAttribute("aria-valuenow", "80");
+  // The page uses English text with RTL direction. The first 20% is on the right.
+  const fill = page.locator(".cr-slider-track").filter({ has: slider }).locator(".cr-slider-fill");
+  await expect(fill).toHaveCSS("clip-path", /^inset\(0px 0% 0px 80%\)$/);
   const x = () => slider.evaluate((el) => el.getBoundingClientRect().left);
   const before = await x();
   await slider.press("ArrowLeft");

@@ -28,7 +28,9 @@ import {
   Icon,
   IconButton,
   Input,
+  Meter,
   NumberField,
+  Progress,
   SegmentedControl,
   Select,
   Slider,
@@ -63,6 +65,7 @@ const input = createRef<HTMLInputElement>();
 <Drawer.Root side="right" color="blue" />;
 <Drawer.Popup className={(state) => (state.swiping ? "moving" : undefined)} />;
 <AudioPlayer
+  sketchIn
   title="Salut"
   src="/salut.wav"
   labels={{
@@ -121,8 +124,18 @@ const restored: AvatarDesign = savedPortrait;
 // @ts-expect-error A duration is not a boolean.
 <Checkbox sketchIn={300} />;
 <ColorPicker onValueChange={(value) => check<Equal<typeof value, CrayonColor>>()} />;
-<Slider defaultValue={12} onValueChange={(value) => check<Equal<typeof value, number>>()} />;
+<Progress sketchIn value={72} />;
+<Progress sketchIn value={null} />;
+<Meter sketchIn={false} value={38} />;
+// @ts-expect-error The slider takes the same boolean as the other sketchable controls.
+<Slider sketchIn="true" />;
 <Slider
+  sketchIn
+  defaultValue={12}
+  onValueChange={(value) => check<Equal<typeof value, number>>()}
+/>;
+<Slider
+  sketchIn
   value={[12, 24]}
   thumbLabels={["In", "Out"]}
   onValueChange={(value) => check<Equal<typeof value, number[]>>()}

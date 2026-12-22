@@ -44,9 +44,8 @@
   overflow: hidden;
 }
 .cr-gauge-fill {
-  background: var(--cr-paint) var(--cr-wax) center / 148px;
-  height: 100%;
-  border-radius: 0.31rem;
+  --cr-stroke: var(--cr-paint) var(--cr-wax) center / 148px;
+  --cr-tip: 0.31rem;
   mask: var(--cr-scrawl) center / 109% 126% no-repeat;
 }
 .cr-meter .cr-gauge-track {
@@ -60,6 +59,9 @@
 }
 .cr-gauge[data-indeterminate] .cr-gauge-fill {
   width: 40%;
+  height: 100%;
+  background: var(--cr-stroke);
+  border-radius: var(--cr-tip);
   animation: cr-sweep 1.2s ease-in-out infinite alternate;
 }
 @keyframes cr-sweep {

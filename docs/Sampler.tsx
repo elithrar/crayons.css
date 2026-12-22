@@ -139,6 +139,7 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
       <section className="sample-block sample-controls">
         <Label href="#controls" name="Controls" sticker="bolt" />
         <Slider
+          sketchIn
           label="Ink level"
           format={{ style: "unit", unit: "percent" }}
           showValue
@@ -205,7 +206,13 @@ export default function Sampler({ picked }: { picked?: CrayonColor }) {
 
       <section className="sample-block sample-feedback">
         <Label href="#feedback" name="Feedback" sticker="sparkle" />
-        <Progress label="Ink remaining" value={level} showValue color={picked ?? "purple"} />
+        <Progress
+          sketchIn
+          label="Ink remaining"
+          value={level}
+          showValue
+          color={picked ?? "purple"}
+        />
         <div className="sample-row">
           <Badge color="green">
             <Icon name="check" /> Ready
