@@ -130,9 +130,11 @@ test("sketchIn shades the new part without delaying the crop or animating by def
       el.getAnimations({ subtree: true }).map((a) => a.effect?.getComputedTiming().duration),
     );
   const sample = () => patch(track, 0.23);
+  const ahead = () => patch(track, 0.81);
   await level.press("ArrowRight");
   await fill.evaluate((el) => el.getAnimations({ subtree: true }).forEach((a) => a.finish()));
   const original = await sample();
+  const bareRail = await ahead();
   const start = Number(await level.inputValue()) / 100;
   await fill.evaluate((el) =>
     el.addEventListener(
@@ -147,17 +149,31 @@ test("sketchIn shades the new part without delaying the crop or animating by def
   await expect.poll(() => durations(fill)).toContain(300);
   const sketch = fill.locator(".cr-track-sketch");
   await expect(sketch).toBeVisible();
-  expect(await durations(sketch)).toHaveLength(2);
-  // Continuous input can retarget a stroke before its clock advances.
-  // The first pass should already be shading the new area on frame zero.
-  const firstFrame = await sketch.evaluate((el, start) => {
-    for (const animation of el.getAnimations({ subtree: true })) animation.currentTime = 0;
-    return Array.from(el.querySelectorAll("path"), (path) => {
-      const point = path.getPointAtLength(path.getTotalLength() * (start + (1 - start) / 3));
-      return path.isPointInStroke(point);
-    });
-  }, start);
-  expect(firstFrame).toEqual([true, false]);
+  // A drag can retarget the strokes every frame. Each pass must make some
+  // progress immediately, while leaving a visible gap behind the thumb.
+  const frame = (ms: number) =>
+    fill.evaluate((el, ms) => {
+      for (const animation of el.getAnimations({ subtree: true })) animation.currentTime = ms;
+    }, ms);
+  await frame(0);
+  const started = await sketch.evaluate((el) =>
+    el.getAnimations({ subtree: true }).map((a) => a.effect?.getComputedTiming().progress),
+  );
+  expect(started).toHaveLength(2);
+  for (const progress of started) expect(progress).toBeGreaterThan(0);
+  await frame(50);
+  expect(difference(bareRail, await ahead())).toBeLessThan(9);
+  await frame(125);
+  const halfway = await sketch.evaluate(
+    (el, start) =>
+      Array.from(el.querySelectorAll("path"), (path) =>
+        path.isPointInStroke(path.getPointAtLength(path.getTotalLength() * ((start + 1) / 2))),
+      ),
+    start,
+  );
+  expect(halfway).toEqual([true, false]);
+  await frame(250);
+  expect(difference(bareRail, await ahead())).toBeGreaterThan(16);
   expect(await durations(disabled)).toEqual([]);
   expect(difference(original, await sample())).toBeLessThan(9);
   await level.press("Home");

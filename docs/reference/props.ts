@@ -20,7 +20,7 @@ export const props = {
   ],
   AudioPlayer: [
     ["src", "The URL of a recording the browser can play."],
-    ["sketchIn", "Sketch in the seek and volume bars as you drag. Off by default."],
+    ["sketchIn", "Let the crayon follow the seek and volume handles as you drag. Off by default."],
     ["title", "The track name, shown above the player and used as its accessible name."],
     ["artist", "A second line for the performer."],
     [
@@ -492,7 +492,7 @@ export const props = {
     ["defaultValue", "Pass one number for a single handle or an array for a range."],
     [
       "sketchIn",
-      "Shade in the space behind the handle with short up-and-down strokes as you drag. Off by default.",
+      "Let the crayon trail the handle by about 250 ms as it shades in the track. Off by default.",
     ],
     ["value, onValueChange", "Control the current number or array as the handles move."],
     ["min, max, step", "Set the endpoints and the size of each step."],
